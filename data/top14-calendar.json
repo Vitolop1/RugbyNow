@@ -2,7 +2,7 @@
   "sourceName": "LNR · Top 14",
   "sourceUrl": "https://top14.lnr.fr/calendrier-et-resultats",
   "season": "2026/2027",
-  "checkedAt": "2026-11-28T14:24:39.753Z",
+  "checkedAt": "2026-11-28T17:50:17.575Z",
   "fixtures": [
     {
       "sourceId": 11819,
@@ -895,7 +895,7 @@
       "home": "Aviron Bayonnais",
       "away": "Castres Olympique",
       "date": "2026-11-28",
-      "startsAt": "2026-11-28T15:35:00.000Z",
+      "startsAt": null,
       "windowFrom": "2026-11-28",
       "windowTo": "2026-11-28",
       "sourceUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j10/11882-bayonne-castres"
@@ -909,7 +909,7 @@
       "home": "Union Bordeaux-Bègles",
       "away": "Montpellier Hérault Rugby",
       "date": "2026-11-28",
-      "startsAt": "2026-11-28T13:30:00.000Z",
+      "startsAt": null,
       "windowFrom": "2026-11-28",
       "windowTo": "2026-11-28",
       "sourceUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j10/11883-bordeaux-begles-montpellier"
@@ -937,7 +937,7 @@
       "home": "Stade Rochelais",
       "away": "USA Perpignan",
       "date": "2026-11-28",
-      "startsAt": "2026-11-28T15:35:00.000Z",
+      "startsAt": null,
       "windowFrom": "2026-11-28",
       "windowTo": "2026-11-28",
       "sourceUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j10/11885-la-rochelle-perpignan"
@@ -965,7 +965,7 @@
       "home": "Stade Français Paris",
       "away": "RC Vannes",
       "date": "2026-11-28",
-      "startsAt": "2026-11-28T15:35:00.000Z",
+      "startsAt": null,
       "windowFrom": "2026-11-28",
       "windowTo": "2026-11-28",
       "sourceUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j10/11887-paris-vannes"
@@ -979,7 +979,7 @@
       "home": "Racing 92",
       "away": "Section Paloise",
       "date": "2026-11-28",
-      "startsAt": "2026-11-28T15:35:00.000Z",
+      "startsAt": null,
       "windowFrom": "2026-11-28",
       "windowTo": "2026-11-28",
       "sourceUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j10/11888-racing-92-pau"

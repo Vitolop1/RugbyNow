@@ -1,6 +1,16 @@
 {
-  "generatedAt": "2026-11-28T14:25:08.823Z",
+  "generatedAt": "2026-11-28T17:50:46.786Z",
   "items": [
+    {
+      "id": "uar:https://uar.com.ar/los-pumas-7s-invictos-a-semifinales/",
+      "title": "Los Pumas 7´s invictos a semifinales",
+      "href": "https://uar.com.ar/los-pumas-7s-invictos-a-semifinales/",
+      "publishedAt": "2026-11-28T15:55:38.000Z",
+      "sourceId": "uar",
+      "sourceName": "Unión Argentina de Rugby",
+      "language": "es",
+      "image": "https://uar.com.ar/wp-content/uploads/zf_261128_00128_M05_ARG_USA-e1795881326576.jpg"
+    },
     {
       "id": "uar:https://uar.com.ar/los-pumas-cerraran-el-ano-ante-escocia-en-twickenham/",
       "title": "Los Pumas cerrarán el año ante Escocia en Twickenham",
@@ -110,16 +120,6 @@
       "sourceName": "Unión Argentina de Rugby",
       "language": "es",
       "image": "https://uar.com.ar/wp-content/uploads/Juan-Martin-Scelzo-e1795047009132.jpg"
-    },
-    {
-      "id": "uar:https://uar.com.ar/buenos-aires-campeon-del-argentino-juvenil-m17/",
-      "title": "Buenos Aires, campeón del Argentino Juvenil M17",
-      "href": "https://uar.com.ar/buenos-aires-campeon-del-argentino-juvenil-m17/",
-      "publishedAt": "2026-11-15T21:37:29.000Z",
-      "sourceId": "uar",
-      "sourceName": "Unión Argentina de Rugby",
-      "language": "es",
-      "image": "https://uar.com.ar/wp-content/uploads/urba-1.jpeg"
     },
     {
       "id": "espn:https://www.espn.com/rugby/story/_/id/50571196/nations-championship-rugby-england-australia-new-zealand",
@@ -246,13 +246,13 @@
     {
       "sourceId": "uar",
       "ok": true,
-      "checkedAt": "2026-11-28T14:25:08.823Z",
+      "checkedAt": "2026-11-28T17:50:46.786Z",
       "count": 12
     },
     {
       "sourceId": "espn",
       "ok": false,
-      "checkedAt": "2026-11-28T14:25:08.823Z",
+      "checkedAt": "2026-11-28T17:50:46.786Z",
       "count": 0
     }
   ]

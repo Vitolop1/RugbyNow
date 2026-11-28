@@ -4,7 +4,7 @@
       "competitionSlug": "ar-urba-top14",
       "season": "2026",
       "sourceUrl": "https://urba.org.ar/",
-      "checkedAt": "2026-11-28T14:24:19.020Z",
+      "checkedAt": "2026-11-28T17:49:55.458Z",
       "roundDate": "2026-11-07",
       "rows": [
         {
@@ -210,7 +210,7 @@
       "season": "2026/2027",
       "sourceUrl": "https://prod2.lnr.fr/classement",
       "sourceName": "LNR · PRO D2",
-      "checkedAt": "2026-11-28T14:24:20.523Z",
+      "checkedAt": "2026-11-28T17:49:56.638Z",
       "roundDate": "2026-11-27",
       "phase": "regular",
       "rows": [
@@ -430,7 +430,7 @@
       "phase": "pool",
       "sourceName": "EPCR",
       "sourceUrl": "https://www.epcrugby.com/champions-cup/matches/pool-tables",
-      "checkedAt": "2026-11-28T14:24:22.698Z",
+      "checkedAt": "2026-11-28T17:49:58.923Z",
       "roundDate": null,
       "rows": [
         {
@@ -849,7 +849,7 @@
       "phase": "pool",
       "sourceName": "EPCR",
       "sourceUrl": "https://www.epcrugby.com/challenge-cup/matches/pool-tables",
-      "checkedAt": "2026-11-28T14:24:23.155Z",
+      "checkedAt": "2026-11-28T17:49:59.593Z",
       "roundDate": null,
       "rows": [
         {
@@ -1165,7 +1165,7 @@
       "season": "2026/2027",
       "sourceUrl": "https://top14.lnr.fr/classement",
       "sourceName": "LNR · TOP 14",
-      "checkedAt": "2026-11-28T14:24:21.823Z",
+      "checkedAt": "2026-11-28T17:49:57.872Z",
       "roundDate": "2026-11-28",
       "phase": "regular",
       "rows": [
@@ -1186,43 +1186,56 @@
           "position": 2,
           "team": "Section Paloise",
           "slug": "section-paloise",
-          "pts": 31,
-          "pj": 9,
+          "pts": 32,
+          "pj": 10,
           "w": 7,
           "d": 0,
-          "l": 2,
-          "bonus": 3,
-          "pf": 356,
-          "pa": 262
+          "l": 3,
+          "bonus": 4,
+          "pf": 383,
+          "pa": 291
         },
         {
           "position": 3,
-          "team": "Montpellier Hérault Rugby",
-          "slug": "montpellier-herault-rugby",
-          "pts": 27,
-          "pj": 9,
-          "w": 6,
+          "team": "Union Bordeaux-Bègles",
+          "slug": "bordeaux-begles",
+          "pts": 32,
+          "pj": 10,
+          "w": 7,
           "d": 0,
           "l": 3,
-          "bonus": 3,
-          "pf": 273,
-          "pa": 168
+          "bonus": 4,
+          "pf": 313,
+          "pa": 217
         },
         {
           "position": 4,
-          "team": "Union Bordeaux-Bègles",
-          "slug": "bordeaux-begles",
+          "team": "Montpellier Hérault Rugby",
+          "slug": "montpellier-herault-rugby",
           "pts": 27,
-          "pj": 9,
+          "pj": 10,
           "w": 6,
           "d": 0,
-          "l": 3,
+          "l": 4,
           "bonus": 3,
-          "pf": 273,
-          "pa": 207
+          "pf": 283,
+          "pa": 208
         },
         {
           "position": 5,
+          "team": "Stade Rochelais",
+          "slug": "stade-rochelais",
+          "pts": 26,
+          "pj": 10,
+          "w": 6,
+          "d": 0,
+          "l": 4,
+          "bonus": 2,
+          "pf": 243,
+          "pa": 244
+        },
+        {
+          "position": 6,
           "team": "RC Toulon",
           "slug": "toulon",
           "pts": 26,
@@ -1235,7 +1248,20 @@
           "pa": 197
         },
         {
-          "position": 6,
+          "position": 7,
+          "team": "Aviron Bayonnais",
+          "slug": "bayonne",
+          "pts": 25,
+          "pj": 10,
+          "w": 5,
+          "d": 0,
+          "l": 5,
+          "bonus": 5,
+          "pf": 290,
+          "pa": 298
+        },
+        {
+          "position": 8,
           "team": "LOU Rugby",
           "slug": "lyon",
           "pts": 24,
@@ -1248,46 +1274,33 @@
           "pa": 275
         },
         {
-          "position": 7,
-          "team": "Stade Rochelais",
-          "slug": "stade-rochelais",
-          "pts": 22,
-          "pj": 9,
-          "w": 5,
-          "d": 0,
-          "l": 4,
-          "bonus": 2,
-          "pf": 209,
-          "pa": 221
-        },
-        {
-          "position": 8,
-          "team": "Aviron Bayonnais",
-          "slug": "bayonne",
-          "pts": 20,
-          "pj": 9,
-          "w": 4,
-          "d": 0,
-          "l": 5,
-          "bonus": 4,
-          "pf": 249,
-          "pa": 286
-        },
-        {
           "position": 9,
           "team": "Stade Français Paris",
           "slug": "stade-francais",
-          "pts": 19,
-          "pj": 9,
+          "pts": 21,
+          "pj": 10,
           "w": 4,
-          "d": 0,
+          "d": 1,
           "l": 5,
           "bonus": 3,
-          "pf": 221,
-          "pa": 241
+          "pf": 249,
+          "pa": 269
         },
         {
           "position": 10,
+          "team": "Racing 92",
+          "slug": "racing-92",
+          "pts": 19,
+          "pj": 10,
+          "w": 4,
+          "d": 0,
+          "l": 6,
+          "bonus": 3,
+          "pf": 249,
+          "pa": 308
+        },
+        {
+          "position": 11,
           "team": "ASM Clermont",
           "slug": "asm-clermont-auvergne",
           "pts": 16,
@@ -1300,56 +1313,43 @@
           "pa": 254
         },
         {
-          "position": 11,
-          "team": "Racing 92",
-          "slug": "racing-92",
-          "pts": 15,
-          "pj": 9,
-          "w": 3,
-          "d": 0,
-          "l": 6,
-          "bonus": 3,
-          "pf": 220,
-          "pa": 281
-        },
-        {
           "position": 12,
           "team": "USA Perpignan",
           "slug": "usa-perpignan",
           "pts": 15,
-          "pj": 9,
+          "pj": 10,
           "w": 3,
           "d": 0,
-          "l": 6,
+          "l": 7,
           "bonus": 3,
-          "pf": 249,
-          "pa": 325
+          "pf": 272,
+          "pa": 359
         },
         {
           "position": 13,
           "team": "Castres Olympique",
           "slug": "castres-olympique",
           "pts": 14,
-          "pj": 9,
+          "pj": 10,
           "w": 3,
           "d": 0,
-          "l": 6,
+          "l": 7,
           "bonus": 2,
-          "pf": 180,
-          "pa": 260
+          "pf": 192,
+          "pa": 301
         },
         {
           "position": 14,
           "team": "RC Vannes",
           "slug": "vannes",
-          "pts": 9,
-          "pj": 9,
+          "pts": 11,
+          "pj": 10,
           "w": 2,
-          "d": 0,
+          "d": 1,
           "l": 7,
           "bonus": 1,
-          "pf": 192,
-          "pa": 264
+          "pf": 220,
+          "pa": 292
         }
       ]
     }

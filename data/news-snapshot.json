@@ -1,6 +1,16 @@
 {
-  "generatedAt": "2026-11-29T00:02:50.826Z",
+  "generatedAt": "2026-11-29T07:58:32.971Z",
   "items": [
+    {
+      "id": "uar:https://uar.com.ar/primera-jornada-a-puro-seven-en-parana/",
+      "title": "Primera jornada a puro seven en Paraná",
+      "href": "https://uar.com.ar/primera-jornada-a-puro-seven-en-parana/",
+      "publishedAt": "2026-11-29T00:29:54.000Z",
+      "sourceId": "uar",
+      "sourceName": "Unión Argentina de Rugby",
+      "language": "es",
+      "image": "https://uar.com.ar/wp-content/uploads/SEVEN-DE-LA-REP-2026-@bymaguitudor-1.jpeg"
+    },
     {
       "id": "uar:https://uar.com.ar/los-pumas-7s-invictos-a-semifinales/",
       "title": "Los Pumas 7´s invictos a semifinales",
@@ -110,16 +120,6 @@
       "sourceName": "Unión Argentina de Rugby",
       "language": "es",
       "image": "https://uar.com.ar/wp-content/uploads/DSC_1374-1-e1795110525528.jpg"
-    },
-    {
-      "id": "uar:https://uar.com.ar/los-23-de-los-pumas-para-enfrentar-a-francia/",
-      "title": "Los 23 de Los Pumas para enfrentar a Francia",
-      "href": "https://uar.com.ar/los-23-de-los-pumas-para-enfrentar-a-francia/",
-      "publishedAt": "2026-11-19T08:55:02.000Z",
-      "sourceId": "uar",
-      "sourceName": "Unión Argentina de Rugby",
-      "language": "es",
-      "image": "https://uar.com.ar/wp-content/uploads/Juan-Martin-Scelzo-e1795047009132.jpg"
     },
     {
       "id": "espn:https://www.espn.com/rugby/story/_/id/50571196/nations-championship-rugby-england-australia-new-zealand",
@@ -246,13 +246,13 @@
     {
       "sourceId": "uar",
       "ok": true,
-      "checkedAt": "2026-11-29T00:02:50.826Z",
+      "checkedAt": "2026-11-29T07:58:32.971Z",
       "count": 12
     },
     {
       "sourceId": "espn",
       "ok": false,
-      "checkedAt": "2026-11-29T00:02:50.826Z",
+      "checkedAt": "2026-11-29T07:58:32.971Z",
       "count": 0
     }
   ]

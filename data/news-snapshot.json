@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T07:58:32.971Z",
+  "generatedAt": "2026-11-29T14:27:39.661Z",
   "items": [
     {
       "id": "uar:https://uar.com.ar/primera-jornada-a-puro-seven-en-parana/",
@@ -246,13 +246,13 @@
     {
       "sourceId": "uar",
       "ok": true,
-      "checkedAt": "2026-11-29T07:58:32.971Z",
+      "checkedAt": "2026-11-29T14:27:39.661Z",
       "count": 12
     },
     {
       "sourceId": "espn",
       "ok": false,
-      "checkedAt": "2026-11-29T07:58:32.971Z",
+      "checkedAt": "2026-11-29T14:27:39.661Z",
       "count": 0
     }
   ]

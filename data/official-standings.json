@@ -4,7 +4,7 @@
       "competitionSlug": "ar-urba-top14",
       "season": "2026",
       "sourceUrl": "https://urba.org.ar/",
-      "checkedAt": "2026-11-29T14:27:10.241Z",
+      "checkedAt": "2026-11-29T18:18:03.598Z",
       "roundDate": "2026-11-07",
       "rows": [
         {
@@ -210,7 +210,7 @@
       "season": "2026/2027",
       "sourceUrl": "https://prod2.lnr.fr/classement",
       "sourceName": "LNR · PRO D2",
-      "checkedAt": "2026-11-29T14:27:11.279Z",
+      "checkedAt": "2026-11-29T18:18:04.715Z",
       "roundDate": "2026-11-27",
       "phase": "regular",
       "rows": [
@@ -430,7 +430,7 @@
       "phase": "pool",
       "sourceName": "EPCR",
       "sourceUrl": "https://www.epcrugby.com/champions-cup/matches/pool-tables",
-      "checkedAt": "2026-11-29T14:27:13.119Z",
+      "checkedAt": "2026-11-29T18:18:06.685Z",
       "roundDate": null,
       "rows": [
         {
@@ -849,7 +849,7 @@
       "phase": "pool",
       "sourceName": "EPCR",
       "sourceUrl": "https://www.epcrugby.com/challenge-cup/matches/pool-tables",
-      "checkedAt": "2026-11-29T14:27:13.802Z",
+      "checkedAt": "2026-11-29T18:18:07.450Z",
       "roundDate": null,
       "rows": [
         {
@@ -1165,7 +1165,7 @@
       "season": "2026/2027",
       "sourceUrl": "https://top14.lnr.fr/classement",
       "sourceName": "LNR · TOP 14",
-      "checkedAt": "2026-11-29T14:27:12.165Z",
+      "checkedAt": "2026-11-29T18:18:05.761Z",
       "roundDate": "2026-11-28",
       "phase": "regular",
       "rows": [

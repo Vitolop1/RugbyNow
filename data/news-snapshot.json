@@ -1,6 +1,26 @@
 {
-  "generatedAt": "2026-11-29T14:27:39.661Z",
+  "generatedAt": "2026-11-29T18:18:48.423Z",
   "items": [
+    {
+      "id": "uar:https://uar.com.ar/medalla-de-plata-para-los-pumas-7s-en-dubai/",
+      "title": "Medalla de plata para Los Pumas 7´s en Dubái",
+      "href": "https://uar.com.ar/medalla-de-plata-para-los-pumas-7s-en-dubai/",
+      "publishedAt": "2026-11-29T16:48:01.000Z",
+      "sourceId": "uar",
+      "sourceName": "Unión Argentina de Rugby",
+      "language": "es",
+      "image": "https://uar.com.ar/wp-content/uploads/zf_261129_00111_M15_ARG_FRA.jpg"
+    },
+    {
+      "id": "uar:https://uar.com.ar/los-pumas-cerraron-el-2026-con-triunfo/",
+      "title": "Los Pumas cerraron el 2026 con triunfo",
+      "href": "https://uar.com.ar/los-pumas-cerraron-el-2026-con-triunfo/",
+      "publishedAt": "2026-11-29T15:57:49.000Z",
+      "sourceId": "uar",
+      "sourceName": "Unión Argentina de Rugby",
+      "language": "es",
+      "image": "https://uar.com.ar/wp-content/uploads/Scotland-v-Los-Pumas-London-032-1.jpg"
+    },
     {
       "id": "uar:https://uar.com.ar/primera-jornada-a-puro-seven-en-parana/",
       "title": "Primera jornada a puro seven en Paraná",
@@ -100,26 +120,6 @@
       "sourceName": "Unión Argentina de Rugby",
       "language": "es",
       "image": "https://uar.com.ar/wp-content/uploads/91ac0984-cbdd-4769-a0e5-b7dbe1b9349a.jpeg"
-    },
-    {
-      "id": "uar:https://uar.com.ar/tala-y-newman-dos-campeones-en-busca-de-la-corona-nacional/",
-      "title": "Tala y Newman, dos campeones en busca de la corona nacional",
-      "href": "https://uar.com.ar/tala-y-newman-dos-campeones-en-busca-de-la-corona-nacional/",
-      "publishedAt": "2026-11-19T19:22:02.000Z",
-      "sourceId": "uar",
-      "sourceName": "Unión Argentina de Rugby",
-      "language": "es",
-      "image": "https://uar.com.ar/wp-content/uploads/tala-vs-newman-web.jpg"
-    },
-    {
-      "id": "uar:https://uar.com.ar/los-pumas-7s-con-plantel-confirmado-para-iniciar-una-nueva-temporada/",
-      "title": "Los Pumas 7´s con plantel confirmado para iniciar una nueva temporada",
-      "href": "https://uar.com.ar/los-pumas-7s-con-plantel-confirmado-para-iniciar-una-nueva-temporada/",
-      "publishedAt": "2026-11-19T17:48:56.000Z",
-      "sourceId": "uar",
-      "sourceName": "Unión Argentina de Rugby",
-      "language": "es",
-      "image": "https://uar.com.ar/wp-content/uploads/DSC_1374-1-e1795110525528.jpg"
     },
     {
       "id": "espn:https://www.espn.com/rugby/story/_/id/50571196/nations-championship-rugby-england-australia-new-zealand",
@@ -246,13 +246,13 @@
     {
       "sourceId": "uar",
       "ok": true,
-      "checkedAt": "2026-11-29T14:27:39.661Z",
+      "checkedAt": "2026-11-29T18:18:48.423Z",
       "count": 12
     },
     {
       "sourceId": "espn",
       "ok": false,
-      "checkedAt": "2026-11-29T14:27:39.661Z",
+      "checkedAt": "2026-11-29T18:18:48.423Z",
       "count": 0
     }
   ]

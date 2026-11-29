@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T17:50:46.786Z",
+  "generatedAt": "2026-11-29T00:02:50.826Z",
   "items": [
     {
       "id": "uar:https://uar.com.ar/los-pumas-7s-invictos-a-semifinales/",
@@ -246,13 +246,13 @@
     {
       "sourceId": "uar",
       "ok": true,
-      "checkedAt": "2026-11-28T17:50:46.786Z",
+      "checkedAt": "2026-11-29T00:02:50.826Z",
       "count": 12
     },
     {
       "sourceId": "espn",
       "ok": false,
-      "checkedAt": "2026-11-28T17:50:46.786Z",
+      "checkedAt": "2026-11-29T00:02:50.826Z",
       "count": 0
     }
   ]

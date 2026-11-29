@@ -4,7 +4,7 @@
       "competitionSlug": "ar-urba-top14",
       "season": "2026",
       "sourceUrl": "https://urba.org.ar/",
-      "checkedAt": "2026-11-28T17:49:55.458Z",
+      "checkedAt": "2026-11-29T00:02:00.675Z",
       "roundDate": "2026-11-07",
       "rows": [
         {
@@ -210,7 +210,7 @@
       "season": "2026/2027",
       "sourceUrl": "https://prod2.lnr.fr/classement",
       "sourceName": "LNR · PRO D2",
-      "checkedAt": "2026-11-28T17:49:56.638Z",
+      "checkedAt": "2026-11-29T00:02:02.846Z",
       "roundDate": "2026-11-27",
       "phase": "regular",
       "rows": [
@@ -430,7 +430,7 @@
       "phase": "pool",
       "sourceName": "EPCR",
       "sourceUrl": "https://www.epcrugby.com/champions-cup/matches/pool-tables",
-      "checkedAt": "2026-11-28T17:49:58.923Z",
+      "checkedAt": "2026-11-29T00:02:04.828Z",
       "roundDate": null,
       "rows": [
         {
@@ -849,7 +849,7 @@
       "phase": "pool",
       "sourceName": "EPCR",
       "sourceUrl": "https://www.epcrugby.com/challenge-cup/matches/pool-tables",
-      "checkedAt": "2026-11-28T17:49:59.593Z",
+      "checkedAt": "2026-11-29T00:02:05.509Z",
       "roundDate": null,
       "rows": [
         {
@@ -1165,7 +1165,7 @@
       "season": "2026/2027",
       "sourceUrl": "https://top14.lnr.fr/classement",
       "sourceName": "LNR · TOP 14",
-      "checkedAt": "2026-11-28T17:49:57.872Z",
+      "checkedAt": "2026-11-29T00:02:03.910Z",
       "roundDate": "2026-11-28",
       "phase": "regular",
       "rows": [
@@ -1174,13 +1174,13 @@
           "team": "Stade Toulousain",
           "slug": "stade-toulousain",
           "pts": 32,
-          "pj": 9,
+          "pj": 10,
           "w": 7,
           "d": 0,
-          "l": 2,
+          "l": 3,
           "bonus": 4,
-          "pf": 277,
-          "pa": 209
+          "pf": 299,
+          "pa": 244
         },
         {
           "position": 2,
@@ -1210,6 +1210,19 @@
         },
         {
           "position": 4,
+          "team": "LOU Rugby",
+          "slug": "lyon",
+          "pts": 28,
+          "pj": 10,
+          "w": 6,
+          "d": 0,
+          "l": 4,
+          "bonus": 4,
+          "pf": 326,
+          "pa": 297
+        },
+        {
+          "position": 5,
           "team": "Montpellier Hérault Rugby",
           "slug": "montpellier-herault-rugby",
           "pts": 27,
@@ -1222,7 +1235,7 @@
           "pa": 208
         },
         {
-          "position": 5,
+          "position": 6,
           "team": "Stade Rochelais",
           "slug": "stade-rochelais",
           "pts": 26,
@@ -1235,7 +1248,7 @@
           "pa": 244
         },
         {
-          "position": 6,
+          "position": 7,
           "team": "RC Toulon",
           "slug": "toulon",
           "pts": 26,
@@ -1248,7 +1261,7 @@
           "pa": 197
         },
         {
-          "position": 7,
+          "position": 8,
           "team": "Aviron Bayonnais",
           "slug": "bayonne",
           "pts": 25,
@@ -1259,19 +1272,6 @@
           "bonus": 5,
           "pf": 290,
           "pa": 298
-        },
-        {
-          "position": 8,
-          "team": "LOU Rugby",
-          "slug": "lyon",
-          "pts": 24,
-          "pj": 9,
-          "w": 5,
-          "d": 0,
-          "l": 4,
-          "bonus": 4,
-          "pf": 291,
-          "pa": 275
         },
         {
           "position": 9,

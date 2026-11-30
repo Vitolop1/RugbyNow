@@ -2,7 +2,7 @@
   "sourceName": "LNR · Top 14",
   "sourceUrl": "https://top14.lnr.fr/calendrier-et-resultats",
   "season": "2026/2027",
-  "checkedAt": "2026-11-29T18:18:22.470Z",
+  "checkedAt": "2026-11-30T00:47:51.161Z",
   "fixtures": [
     {
       "sourceId": 11819,
@@ -923,7 +923,7 @@
       "home": "ASM Clermont",
       "away": "RC Toulon",
       "date": "2026-11-29",
-      "startsAt": "2026-11-29T20:05:00.000Z",
+      "startsAt": null,
       "windowFrom": "2026-11-29",
       "windowTo": "2026-11-29",
       "sourceUrl": "https://top14.lnr.fr/feuille-de-match/2026-2027/j10/11884-clermont-toulon"

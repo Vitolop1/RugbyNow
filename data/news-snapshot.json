@@ -1,6 +1,16 @@
 {
-  "generatedAt": "2026-11-30T14:27:35.499Z",
+  "generatedAt": "2026-11-30T17:08:16.680Z",
   "items": [
+    {
+      "id": "uar:https://uar.com.ar/las-cuatro-franquicias-argentinas-confirmaron-a-sus-entrenadores-para-el-super-rugby-americas-2027/",
+      "title": "Las cuatro franquicias argentinas confirmaron a sus entrenadores para el Súper Rugby Américas 2027",
+      "href": "https://uar.com.ar/las-cuatro-franquicias-argentinas-confirmaron-a-sus-entrenadores-para-el-super-rugby-americas-2027/",
+      "publishedAt": "2026-11-30T16:04:12.000Z",
+      "sourceId": "uar",
+      "sourceName": "Unión Argentina de Rugby",
+      "language": "es",
+      "image": "https://uar.com.ar/wp-content/uploads/entrenadores-franquicias-TW-1.jpg"
+    },
     {
       "id": "uar:https://uar.com.ar/buenos-aires-y-tucuman-fueron-los-mejores-en-el-seven-de-la-republica-copa-imperial/",
       "title": "Buenos Aires y Tucumán fueron los mejores en el Seven de la República Copa Imperial",
@@ -110,16 +120,6 @@
       "sourceName": "Unión Argentina de Rugby",
       "language": "es",
       "image": "https://uar.com.ar/wp-content/uploads/55666420016_db6600aff3_o.jpg"
-    },
-    {
-      "id": "uar:https://uar.com.ar/los-pumas-cayeron-ante-francia-en-paris/",
-      "title": "Los Pumas cayeron ante Francia en París",
-      "href": "https://uar.com.ar/los-pumas-cayeron-ante-francia-en-paris/",
-      "publishedAt": "2026-11-21T22:47:04.000Z",
-      "sourceId": "uar",
-      "sourceName": "Unión Argentina de Rugby",
-      "language": "es",
-      "image": "https://uar.com.ar/wp-content/uploads/France-v-Los-Pumas-Paris-034-1.jpg"
     },
     {
       "id": "espn:https://www.espn.com/rugby/story/_/id/50571196/nations-championship-rugby-england-australia-new-zealand",
@@ -246,13 +246,13 @@
     {
       "sourceId": "uar",
       "ok": true,
-      "checkedAt": "2026-11-30T14:27:35.499Z",
+      "checkedAt": "2026-11-30T17:08:16.680Z",
       "count": 12
     },
     {
       "sourceId": "espn",
       "ok": false,
-      "checkedAt": "2026-11-30T14:27:35.499Z",
+      "checkedAt": "2026-11-30T17:08:16.680Z",
       "count": 0
     }
   ]

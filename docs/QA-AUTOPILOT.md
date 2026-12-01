@@ -17,6 +17,8 @@ Fecha: 1/12/2026. Copia Linux independiente de main 7cbacd953c3e5e2a2796db817b13
 
 ## Límites honestos
 
-`pdd prove` de esta configuración puede quedar Not proved: verify.paths de Autopilot es una receta nueva y todavía no existe como receta confiada en main. Se ejercita directamente antes de proponer el PR. Tres contratos de producto son planificación futura y el lint los informa como límites no cableados; no se inventan prompts consumidores implementados para ocultar el aviso.
+`pdd prove` de esta configuración puede quedar Not proved: verify.paths de Autopilot es una receta nueva y todavía no existe como receta confiada en main. Se ejercita directamente antes de proponer el PR. Los tres contratos de producto se identifican como propuestas futuras, sin declararlos operaciones activas ni inventar prompts consumidores implementados. La receta nueva de integración verifica el recorrido real de GitHub/PDD → CLI → tablero y sus guards; no afirma haber implementado Community ni el centro de partidos.
 
 La revisión ciega final de la configuración no se declaró concluida. La integración de este PR requiere revisión humana. No se probó un reinicio de Windows ni continuidad con la máquina suspendida; se comprobaron tarea, proceso, linger, timers y un tick automático tras recuperación. No se verificaron datos deportivos en vivo, entrega/ingresos AdSense, métricas privadas ni nuevas integraciones.
+
+Verificación independiente adicional: 2/2 tests de promoción con grilla de 120 combinaciones y 16 probes negativos. Mutación temporal de state_reason==completed causó una aserción real, restaurada; proveedor y recuperación confirmados con fronteras sustituidas.

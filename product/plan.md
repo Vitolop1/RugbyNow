@@ -4,6 +4,10 @@ Through: code
 
 ## Boundaries
 
+Este roadmap no activa operaciones nuevas entre partes. E01/E02 reutilizan las lecturas existentes; una operación futura solo se adopta cuando existan su prompt consumidor, implementación y recorrido real.
+
+## Proposed future boundaries
+
 | From | To | What crosses | Contract |
 | --- | --- | --- | --- |
 | Experience | Match | match_summary.read | contracts/product-surfaces.md#match_summary |

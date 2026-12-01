@@ -68,7 +68,7 @@ La tarea Windows **RugbyNOW PDD Autopilot WSL** inicia Ubuntu al iniciar sesión
 - Base main: 137/137 tests, TypeScript, siete historias PDD contra código y lint correctos.
 - Navegador local: agenda, favoritos, noticias, TV y sitemaps, 1440/390 px, seis capturas iniciales, cero errores de página y 111 solicitudes externas bloqueadas.
 - Descubrimiento: tests de deduplicación, cap diario, fuentes admitidas y rechazo de secretos; grilla de valores inválidos y CLI real de cinco probes sin escritura.
-- `pdd prove` de la configuración nueva debe volver a ejecutarse sobre un commit limpio. Una receta nueva no es confiada hasta que una persona la integre en main; cualquier `Not proved` se conserva como límite, nunca como pase.
+- `pdd prove` de la configuración nueva debe volver a ejecutarse sobre un commit limpio. Una receta nueva no es confiada hasta que una persona la integre en main; cualquier `Not proved` se conserva como límite, nunca como pase. La integración operativa realiza sus lecturas y comprobaciones reales de acceso, sin declarar capacidades ficticias.
 - El intérprete alojado PDD no tiene acceso confirmado para esta cuenta. Las pruebas `--target code` no requieren IA ni pago. No se envían trabajos facturables para resolver esa falta de acceso.
 - No se verificaron aún precisión/latencia de un partido real, acceso privado a AdSense/CMP/Analytics, ingresos o derechos por territorio. Esas dependencias siguen explícitas en los issues.
 

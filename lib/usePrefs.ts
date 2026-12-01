@@ -97,9 +97,22 @@ export function usePrefs() {
     };
 
     const onStorage = (e: StorageEvent) => {
-      if (e.key === "tz") onTZ();
-      if (e.key === "lang") onLang();
-      if (e.key === "theme") onTheme();
+      const keys: PreferenceKey[] = e.key === null ? ["tz", "lang", "theme"]
+        : e.key === "tz" || e.key === "lang" || e.key === "theme" ? [e.key] : [];
+      try {
+        // A real change from another tab supersedes the failed local write.
+        // Re-read current storage rather than replaying a possibly older event.
+        if (e.storageArea !== window.localStorage) return;
+        for (const key of keys) {
+          const value = window.localStorage.getItem(key);
+          if (value === null) lastKnown.delete(key);
+          else lastKnown.set(key, value);
+          unsaved.delete(key);
+        }
+      } catch { return; } // Unavailable storage retains this tab's usable state.
+      if (keys.includes("tz")) onTZ();
+      if (keys.includes("lang")) onLang();
+      if (keys.includes("theme")) onTheme();
     };
 
     window.addEventListener("storage", onStorage);

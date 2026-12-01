@@ -35,7 +35,7 @@ function Glyph({name,filled=false}:{name:"star"|"left"|"right"|"calendar"|"searc
   return <svg viewBox="0 0 24 24" aria-hidden="true" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]}/></svg>;
 }
 function Crest({slug,league=false,name}:{slug?:string;league?:boolean;name:string}) {
-  const src=league?getLeagueLogo(slug):getTeamLogo(slug);
+  const src=getLeagueLogo(slug);
   const [failedSource,setFailedSource]=useState<string|null>(null);
   if (!league) return <TeamCrest slug={slug} name={name}/>;
   const fallback=src==="/icons/rugby-ball.svg"||failedSource===src;

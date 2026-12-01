@@ -11,10 +11,13 @@ test("AC1: core sitemap does not invent modification dates at request time", asy
 
 test("AC2: static pages and player source checks are not reported as content edits", () => {
   const entries = sitemap();
-  const agenda = entries.find(entry => new URL(entry.url).pathname === "/agenda")!;
-  assert.equal(agenda.lastModified, undefined);
+  const root = entries.find(entry => new URL(entry.url).pathname === "/")!;
+  assert.ok(root);
+  assert.equal(root.lastModified, undefined);
+  assert.equal(entries.some(entry => new URL(entry.url).pathname === "/agenda"), false, "only the canonical home belongs in discovery");
   const players = entries.filter(entry => new URL(entry.url).pathname.startsWith("/players/"));
-  assert.ok(players.length > 0);
+  assert.equal(players.length, 0, "basic noindex player directories are not promoted in the sitemap");
+  assert.ok(entries.every(entry => entry.lastModified === undefined), "unverified content modification dates stay omitted");
   assert.ok(players.every(entry => entry.lastModified === undefined), "player checkedAt is not a content-modification timestamp");
 });
 

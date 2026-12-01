@@ -86,3 +86,8 @@ Se retomó desde `main` af5a567 sin incorporar los PR abiertos #20–#27 ni toca
 Se añade una línea base reutilizable de lectura (`npm run audit:health`) y workflow manual con resumen/artefactos, sin otra tarea programada. La ejecución real pública de 13:08 UTC detectó el parámetro inválido aceptado, intervalos prolongados del scheduler y el feed ESPN fallido; no se ocultó la degradación detrás de HTTP 200. Resultados y límites públicos: `docs/OPERATIONAL-HEALTH.md`. Datos de cuentas Google quedan fuera de Git, entregados al dueño en un informe local privado.
 
 90 pruebas, TypeScript y build Next correctos. Cloudflare/OpenNext no cambian. El monitor productivo sigue shadow/idle/sin escrituras; falta contraste de tres partidos reales. El workflow nuevo todavía no se ejecutó en GitHub y no se activó agente semanal. Cambios preparados para PR; sin merge ni despliegue. No interpretar este apartado como publicación posterior a PR19.
+
+
+## Integración pendiente de aprobación — 1/12/2026
+
+Estado vigente: rama `release/pending-improvements-20261201`, base b0b060a. Los 11 PR20–29/84 se conciliaron localmente, incluida regresión multipestaña reproducida y corregida. Evidencia actual y límites en [RELEASE-2026-12-01.md](RELEASE-2026-12-01.md). No publicado ni integrado a main. Las secciones fechadas anteriores son evidencia histórica. Próximo paso: aprobación del dueño y pipeline Cloudflare; después verificación pública y cierre con evidencia. Autopilot conserva observe, Medium, cuota incluida y un solo actor.

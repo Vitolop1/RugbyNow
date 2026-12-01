@@ -127,3 +127,6 @@ El dueño autorizó un servicio continuo en Ubuntu WSL2, con issues y PR autóno
 ## Dirección vigente: Product Evolution 2.0
 
 Pedido explícito del 1/12/2026: priorizar transformación visual significativa, móvil y experiencia editorial; después centro de partidos, Community con autenticación/privacidad/moderación antes de UGC, y contenido/estadísticas. Investigación recurrente de Rugbyrama, Flashscore, Sofascore, RugbyPass, ESPN, All.Rugby, Statbunker y Reddit. No basta con cambios técnicos invisibles. Identidad propia, datos confiables, observe y aprobación humana se mantienen. Roadmap vigente: ROADMAP.md; detalle y límites: docs/PRODUCT-EVOLUTION-2.0.md.
+
+
+- Preferencias tras fallo transitorio de guardado: una notificación real de localStorage de otra pestaña invalida la caché temporal y relee el valor actual; clear restaura defaults y sessionStorage no interviene. RED multipestaña es≠fr y GREEN en `tests/preferences-browser.test.mjs` (integración 1/12/2026).

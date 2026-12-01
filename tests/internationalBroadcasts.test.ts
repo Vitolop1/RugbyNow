@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {createInternationalBroadcastIndex, safeBroadcastHref, dailyBroadcastQuery, getInternationalMatchBroadcasts} from "../lib/internationalBroadcasts";
+import stored from "../data/match-broadcasts.json";
 import type {ConfirmedMatchBroadcast} from "../lib/matchBroadcasts";
 import {buildDailyEntries} from "../lib/dailyAgenda";
 const listing: ConfirmedMatchBroadcast={id:"fixture-fr",competitionSlug:"fr-pro-d2",season:"2026-2027",home:"Montauban",away:"Oyonnax",startsAt:"2026-10-22T19:00:00Z",country:"FR",providerIds:["canal-plus-sport"],sourceName:"LNR",sourceUrl:"https://prod2.lnr.fr/feuille-de-match/2026-2027/j8/12068-montauban-oyonnax",checkedAt:"2026-10-20T12:00:00Z"};
@@ -31,12 +32,15 @@ test("dated editorial guide retains Argentina, publication date and exact compet
  assert.deepEqual(createInternationalBroadcastIndex([],[{...event,transmissionPending:true}])(dailyBroadcastQuery(entry)),[]);
 });
 test("existing confirmed Pro D2 data is available regardless of viewer country",()=>{
- const result=getInternationalMatchBroadcasts(query);assert.equal(result[0].id,"canal-plus-sport");assert.deepEqual(result[0].countries,["FR"]);
+ const actual=stored.listings.find(row=>row.id==="lnr-12068-fr")!;assert.ok(actual);
+ const result=getInternationalMatchBroadcasts({...actual,season:actual.season});assert.equal(result[0].id,"canal-plus-sport");assert.deepEqual(result[0].countries,["FR"]);
+ assert.deepEqual(getInternationalMatchBroadcasts({...actual,startsAt:new Date(Date.parse(actual.startsAt)+1000).toISOString()}),[],"a one-second kickoff mismatch must not acquire rights");
 });
 
 test("agenda entries carry the actual edition for TV matching without changing scores or status",()=>{
  const row={id:1,match_date:"2026-10-22",kickoff_time:"19:00:00",status:"LIVE",minute:0,home_score:0,away_score:0,home_team:{name:"Montauban",slug:"montauban"},away_team:{name:"Oyonnax",slug:"oyonnax"},season:{name:"2026-2027",competition:{name:"Pro D2",slug:"fr-pro-d2"}}};
  const [entry]=buildDailyEntries([row],[]);assert.equal(entry.season,"2026-2027");assert.equal(entry.status,"LIVE");assert.equal(entry.minute,0);assert.equal(entry.homeScore,0);
- assert.equal(getInternationalMatchBroadcasts(dailyBroadcastQuery(entry)).length,1);
- assert.deepEqual(getInternationalMatchBroadcasts({...dailyBroadcastQuery(entry),season:"2025-2026"}),[]);
+ const lookup=createInternationalBroadcastIndex([listing]);
+ assert.equal(lookup(dailyBroadcastQuery(entry)).length,1);
+ assert.deepEqual(lookup({...dailyBroadcastQuery(entry),season:"2025-2026"}),[]);
 });

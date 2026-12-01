@@ -121,3 +121,41 @@ for (const width of [1440, 390]) {
     });
   }
 }
+
+test("storage recovers cross-tab synchronization after a failed write", async () => {
+  const context = await browser.newContext();
+  try {
+    await context.route("**/*", route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+    await context.addInitScript(() => {
+      const original = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key, value) {
+        if (window.rnWriteBlocked && ["lang","theme","tz"].includes(key)) throw new DOMException("Full", "QuotaExceededError");
+        return original.call(this,key,value);
+      };
+    });
+    const first = await context.newPage();
+    await first.goto(`${base}/settings`);
+    await first.evaluate(() => { window.rnWriteBlocked = true; });
+    await first.getByRole("button", {name:"Change language"}).click();
+    await first.getByRole("button", {name:"Español"}).click();
+    assert.equal(await first.locator("html").getAttribute("lang"),"es");
+    await first.getByRole("button", {name:"Oscuro",exact:true}).click();
+    await first.getByRole("combobox").first().selectOption("Asia/Tokyo");
+    assert.equal(await first.getByRole("combobox").first().inputValue(),"Asia/Tokyo");
+    await first.evaluate(() => { window.rnWriteBlocked = false; });
+    const second = await context.newPage();
+    await second.goto(`${base}/settings`);
+    await second.evaluate(() => {
+      localStorage.setItem("lang","fr");localStorage.setItem("theme","light");localStorage.setItem("tz","UTC");
+    });
+    for (let i=0;i<40 && await first.locator("html").getAttribute("lang")!=="fr";i++) await delay(50);
+    assert.equal(await first.locator("html").getAttribute("lang"),"fr","valid cross-tab storage event must recover synchronization after failed write");
+    await first.waitForFunction(()=>document.documentElement.classList.contains("theme-light")&&document.querySelector("select")?.value==="UTC");
+    await second.evaluate(()=>sessionStorage.setItem("lang","it"));
+    await delay(100);
+    assert.equal(await first.locator("html").getAttribute("lang"),"fr","session storage must not override local preferences");
+    await second.evaluate(()=>localStorage.clear());
+    await first.waitForFunction(()=>document.documentElement.lang==="en"&&document.documentElement.classList.contains("theme-rugby"));
+    assert.notEqual(await first.getByRole("combobox").first().inputValue(),"Asia/Tokyo","clear removes stale unsaved zone");
+  } finally { await context.close(); }
+});

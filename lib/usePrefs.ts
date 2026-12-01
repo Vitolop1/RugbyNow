@@ -9,19 +9,46 @@ export type ThemeMode = "rugby" | "light" | "dark";
 const DEFAULT_LANG: Lang = "en";
 const DEFAULT_THEME: ThemeMode = "rugby";
 
+type PreferenceKey = "lang" | "theme" | "tz";
+
+// Shared by client components and retained across client-side navigation.
+const lastKnown = new Map<PreferenceKey, string>();
+const unsaved = new Set<PreferenceKey>();
+
+function readPreference(key: PreferenceKey) {
+  if (unsaved.has(key)) return lastKnown.get(key);
+  try {
+    const value = window.localStorage.getItem(key);
+    if (value === null) lastKnown.delete(key);
+    else lastKnown.set(key, value);
+    return value;
+  } catch {
+    return lastKnown.get(key);
+  }
+}
+
+function writePreference(key: PreferenceKey, value: string) {
+  lastKnown.set(key, value);
+  try {
+    window.localStorage.setItem(key, value);
+    unsaved.delete(key);
+  } catch {
+    unsaved.add(key);
+  }
+}
+
 function readLang(): Lang {
-  const v = localStorage.getItem("lang");
+  const v = readPreference("lang");
   return v === "en" || v === "es" || v === "fr" || v === "it" ? v : DEFAULT_LANG;
 }
 
-function readTZ(): string {
-  const v = localStorage.getItem("tz");
-  if (isValidTimeZone(v)) return v as string;
+function resolveTZ(v: string | null | undefined): string {
+  if (v && isValidTimeZone(v)) return v;
   return detectBrowserTimeZone() ?? DEFAULT_TZ;
 }
 
 function readTheme(): ThemeMode {
-  const v = localStorage.getItem("theme");
+  const v = readPreference("theme");
   return v === "rugby" || v === "light" || v === "dark" ? v : DEFAULT_THEME;
 }
 
@@ -46,15 +73,13 @@ export function usePrefs() {
     const mountId = window.requestAnimationFrame(() => setMounted(true));
 
     const syncPrefs = () => {
-      const nextTZ = readTZ();
+      const savedTZ = readPreference("tz");
+      const nextTZ = resolveTZ(savedTZ);
+      if (savedTZ !== undefined && !isValidTimeZone(savedTZ)) {
+        writePreference("tz", nextTZ);
+      }
       const nextLang = readLang();
       const nextTheme = readTheme();
-      const savedTZ = localStorage.getItem("tz");
-
-      if (!isValidTimeZone(savedTZ) && isValidTimeZone(nextTZ)) {
-        localStorage.setItem("tz", nextTZ);
-      }
-
       setTimeZone(nextTZ);
       setLang(nextLang);
       setTheme(nextTheme);
@@ -63,22 +88,31 @@ export function usePrefs() {
 
     const syncId = window.setTimeout(syncPrefs, 0);
 
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === "tz") setTimeZone(readTZ());
-      if (e.key === "lang") setLang(readLang());
-      if (e.key === "theme") {
-        const nextTheme = readTheme();
-        setTheme(nextTheme);
-        applyTheme(nextTheme);
-      }
-    };
-
-    const onTZ: EventListener = () => setTimeZone(readTZ());
-    const onLang: EventListener = () => setLang(readLang());
-    const onTheme: EventListener = () => {
+    const onTZ = () => setTimeZone(resolveTZ(readPreference("tz")));
+    const onLang = () => setLang(readLang());
+    const onTheme = () => {
       const nextTheme = readTheme();
       setTheme(nextTheme);
       applyTheme(nextTheme);
+    };
+
+    const onStorage = (e: StorageEvent) => {
+      const keys: PreferenceKey[] = e.key === null ? ["tz", "lang", "theme"]
+        : e.key === "tz" || e.key === "lang" || e.key === "theme" ? [e.key] : [];
+      try {
+        // A real change from another tab supersedes the failed local write.
+        // Re-read current storage rather than replaying a possibly older event.
+        if (e.storageArea !== window.localStorage) return;
+        for (const key of keys) {
+          const value = window.localStorage.getItem(key);
+          if (value === null) lastKnown.delete(key);
+          else lastKnown.set(key, value);
+          unsaved.delete(key);
+        }
+      } catch { return; } // Unavailable storage retains this tab's usable state.
+      if (keys.includes("tz")) onTZ();
+      if (keys.includes("lang")) onLang();
+      if (keys.includes("theme")) onTheme();
     };
 
     window.addEventListener("storage", onStorage);
@@ -98,19 +132,19 @@ export function usePrefs() {
 
   const setTZEverywhere = (tz: string) => {
     const nextTZ = isValidTimeZone(tz) ? tz : detectBrowserTimeZone() ?? DEFAULT_TZ;
-    localStorage.setItem("tz", nextTZ);
+    writePreference("tz", nextTZ);
     setTimeZone(nextTZ);
     window.dispatchEvent(new Event("tz-change"));
   };
 
   const setLangEverywhere = (nextLang: Lang) => {
-    localStorage.setItem("lang", nextLang);
+    writePreference("lang", nextLang);
     setLang(nextLang);
     window.dispatchEvent(new Event("lang-change"));
   };
 
   const setThemeEverywhere = (nextTheme: ThemeMode) => {
-    localStorage.setItem("theme", nextTheme);
+    writePreference("theme", nextTheme);
     setTheme(nextTheme);
     applyTheme(nextTheme);
     window.dispatchEvent(new Event("theme-change"));

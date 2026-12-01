@@ -8,16 +8,21 @@ RugbyNOW quiere ser una referencia de rugby como Promiedos lo es de fútbol: age
 
 Preferencias confirmadas:
 
-- Sección inicial compacta de Destacados: partidos reales recomendados para ver, con horario local y transmisión solo cuando esté confirmada. Selección progresiva sin agrandar la portada.
+- La raíz `/` es la agenda diaria completa: fechas, Hoy, filtros y todos los partidos válidos del día antes de recomendaciones y publicidad horizontal. Reutilizar `AgendaPageView` también en `/agenda`, que sigue siendo un alias útil con canonical en `/`; no crear una portada previa ni un botón obligatorio para acceder al listado. Respetar zona horaria y fecha explícita de URL.
+- Destacados es completamente opcional: acceso discreto «★ Ver destacados» junto a los controles, panel oculto inicialmente, sin perder fecha ni filtros al abrir/cerrar o refrescar datos. No mostrar un acceso vacío. Presentarlo como recomendación editorial, no como importancia objetiva; la agenda sigue siendo principal. En un día vacío, el acceso a próximos partidos debe indicar la fecha a la que lleva, sin excluir encuentros por estar también destacados.
+- Selección editorial de hasta dos partidos: hoy antes que fechas futuras; LIVE/HT explícitos, selecciones argentinas, URBA, preferencias y cercanía sin prioridad fija para Francia. Diversidad suave entre torneos y fin de semana en la zona elegida.
 
 - Interfaz verde, deportiva, compacta y legible, inspirada en Promiedos y El Nine: filas alineadas, horarios, marcador, escudos y competiciones reconocibles. Evitar grandes bloques decorativos y tarjetas gigantes. La noticia sí lleva tarjeta compacta con foto.
 - Referencia visual más reciente: navegación lateral de competiciones, resultados centrados y banner publicitario vertical como El Nine; mantener el verde y la densidad de Promiedos. Monetización híbrida con AdSense existente y consulta de patrocinio directo; rendimiento y entrega de anuncios todavía no verificados.
+- En la agenda general, mostrar juntos los logos de todas las transmisiones verificadas del encuentro entre países, sin exigir seleccionar territorio. Deduplicar señales y conservar país, fuente, fecha y tipo de enlace en un detalle táctil/accesible. Identidad, comienzo UTC y edición deben coincidir; no extender derechos generales de una liga a sus partidos.
 - Pro D2 de Francia es una prioridad explícita, con sus 16 clubes, partidos y tabla. Mostrar el logo de la señal real por encuentro y país (ej. Disney+, ESPN o CANAL+), sin asignar derechos por la sola pertenencia a una liga. Rugbyrama es un medio, no una señal confirmada.
 - Pelota de rugby giratoria durante carga y quieta cuando no hay encuentros; respetar movimiento reducido. Dibujar un óvalo suave con paneles rojo/azul/blanco parecido a la referencia del dueño; evitar la pelota de fútbol americano con costuras gruesas y el aplastamiento del giro 3D. Configuración lleva una tuerquita compacta en la cabecera y el selector de idioma muestra banderas. En teléfono/vertical la navegación no debe requerir desplazamiento horizontal.
 - Historial entre ambos equipos con resultados reales y cobertura explícita. El dueño también pidió formaciones: publicarlas cuando exista una fuente verificable, no como predicción inventada. Desafíos de rugby inspirados en Futbol11: primera versión con preguntas diarias, práctica y explicaciones; acceso discreto desde la agenda vacía y menú secundario. El pedido más reciente baja su protagonismo: agenda y resultados primero, interfaz minimalista para visitantes nuevos; no sumar funciones visibles por cantidad.
 - Mismo estilo entre todas las páginas. Prioridad de Los Pumas, URBA y rugby argentino junto al internacional; ES/EN/FR/IT y zona horaria independiente del país de transmisión.
+- Navegación de agenda: flechas visibles con controles de 44 px, fecha/calendario al centro y Hoy independiente en la misma barra. Evitar duplicar Ayer/Hoy/Mañana si las flechas y el retorno ya cumplen esas funciones. Al seguir Hoy, acompañar el cambio de día/zona; una fecha elegida explícitamente conserva su día civil al cambiar zona. Mantener filtros, preferencias y URL coherentes.
 - Poder seguir clubes, elegir y ordenar ligas y cambiar la apariencia desde Configuración. Temas verde/claro/oscuro, texto normal/grande y espaciado compacto/cómodo. Preferencias locales funcionales; una cuenta es opcional y todavía no hay sincronización entre dispositivos.
 - Noticias con fotografía, fecha, fuente y acceso al original; tablas de puntos y últimos resultados desplegables. No inventar cinco resultados si la edición solo tiene menos disponibles.
+- Escudos auténticos en tablas compactas: marco uniforme de 26 px, imagen contenida y contraste conservado en verde/claro/oscuro; reutilizar recursos antes de descargar. Usar `TeamCrest` también en agenda, clubes y fichas. La identidad visual actual no debe reemplazar un escudo histórico por una coincidencia de nombres.
 - El aviso de día sin partidos debe ocupar poco alto; no una tarjeta grande que empuje los próximos encuentros. Iconos de configuración y pelota con formas simétricas y limpias. En TV, radio y streams, mostrar accesos al canal original en la propia fila y el logo de YouTube cuando corresponda; no esconderlos solo dentro del desplegable de TV ni usar búsquedas como si fueran canales.
 - TV, radio y streams es el nombre de la sección. Las alternativas externas actuales fueron indicadas expresamente por el dueño; su lista canónica está en `lib/watchPlaceholderOptions.ts`. Cambiarla allí conserva todos los accesos coherentes y la medición de clics. No volver a dominios históricos de documentación antigua.
 - Respuestas en español claro con voseo, actualizaciones breves y decisiones concretas. Trabajar con autonomía dentro del pedido, conservar lo útil, comprobar el resultado y explicar pendientes reales. No detener cada decisión menor para pedir permiso.
@@ -51,8 +56,11 @@ Mapa de entrada:
 | Alternativas para ver y medición | `lib/watchPlaceholderOptions.ts`, `app/components/ExternalWatchOptions.tsx`, `lib/analytics.ts` |
 | Escudos y recursos | `lib/assets.ts`, `public/team-logos/`, `data/visual-assets.json`, `docs/VISUAL-ASSETS.md` |
 | Importación, ejecución y respaldo | `scripts/sync-flashscore.ts`, `scripts/sync-matches.ts`, `scripts/sync-live-runner.ts`, `.github/workflows/`, `scripts/export-supabase-snapshot.ts` |
+| Descubrimiento limitado y salud de fuentes | `lib/matchDiscovery.ts`, `lib/sourceRecovery.ts`, `lib/providerPolicy.ts`, `scripts/report-import-health.ts`; flujo y límites en `docs/LIVE-RELIABILITY.md` |
 
 ## Lecciones que no hay que perder
+
+- Si el navegador rechaza el acceso a `localStorage`, idioma, tema y zona horaria siguen operativos durante la navegación en la misma pestaña. La prueba de #32 ejercita errores de lectura, escritura y acceso en Chromium a 1440 y 390 px. Configuración usa textos que no dan por hecho el guardado.
 
 - GitHub había desactivado importaciones por inactividad. Un despliegue verde no demuestra actualización de datos. Revisar workflow, variables de activación, ejecución real y artefactos. Los programas que inventaban reloj/finales no deben reactivarse.
 - Una competición terminada puede abrir un cuadro de playoffs en lugar de posiciones. Esperar la tabla, seleccionar su fase regular y resolver el consentimiento que bloquee esa selección. Validar filas completas antes de reemplazar datos.
@@ -80,6 +88,8 @@ El proveedor de resultados activo usa Flashscore; hay un adaptador de evaluació
 
 La consulta de pantalla cada 15 segundos durante partidos LIVE no equivale a datos de origen cada 15 segundos: los trabajos de origen tienen una programación distinta y pueden demorarse. Una ejecución sin partidos activos no prueba un marcador cambiando. La prioridad explícita más reciente es comprobar el vivo y recomendar una arquitectura confiable, con evidencia de origen, recepción y pantalla. Ver `docs/LIVE-RELIABILITY.md` para auditoría, correcciones y la migración propuesta; no afirmar que una tarea activa o un informe verde equivalen a latencia comprobada.
 
+El dueño quiere un indicador rojo evidente junto al estado y el marcador durante un vivo confirmado, conservando texto accesible y movimiento reducido. Incidente comprobado del 23/10: cambios de selectores de estado y espera sobre un contenedor vacío pueden dejar candidatos NS sin actualizar aunque el job quede verde; comprobar también los candidatos iniciados sin observación. Detalle, regresiones y límites en LIVE-RELIABILITY.
+
 Persisten algunas identidades de escudos editoriales sin verificar y límites de historial de resultados; ver `docs/VISUAL-ASSETS.md`. La cobertura de un catálogo verificado no equivale a todos los clubes del mundo.
 
 El control del navegador volvió a estar disponible el 20 de octubre de 2026. Se comprobó la agenda vacía, la ficha con historial, el selector de idiomas y los desafíos en computadora y en una vista de 390 px; la práctica no reemplaza el progreso diario y una recarga lo recupera. Comprobar la disponibilidad actual al retomar: las verificaciones HTTP no sustituyen una revisión interactiva.
@@ -88,7 +98,11 @@ El control del navegador volvió a estar disponible el 20 de octubre de 2026. Se
 
 Actualizar este contexto cuando el dueño cambie una preferencia duradera o aparezca una lección demostrada; actualizar la documentación técnica cuando cambie el funcionamiento. Conservar decisiones actuales, referencias útiles y pendientes concretos, sin secretos, transcripciones completas ni registros redundantes por turno. No guardar inferencias como preferencias confirmadas. El pedido de recordar contexto no concede permisos permanentes para compras, publicación de cualquier cambio, mensajes ni trabajos en segundo plano.
 
+Para repetir una línea base operativa, usar `npm run audit:health`; alcance, umbrales y limitaciones en `docs/OPERATIONAL-HEALTH.md`. Separar métricas públicas de cuentas privadas y conteos del snapshot de consultas directas a la base. Un run verde no acredita éxito de cada fuente: revisar el estado individual de feeds. Una consulta HTTP 200 tampoco acredita parámetros válidos; los IDs deben validarse completos, sin aceptar prefijos numéricos como hace `parseInt`.
+
 ## Prioridad de tráfico y publicidad real
+
+Pedido del 21/10: priorizar tráfico orgánico y publicidad, trabajar con muestras representativas y consumo eficiente. Preferir menos páginas útiles a miles de fichas repetidas. Los cambios de esta etapa requieren una rama y PR para revisión del dueño: no hacer merge ni publicar código automáticamente, aunque existan autorizaciones de etapas anteriores. Métricas privadas de Google fuera de Git. Ver docs/TRAFFIC-MONETIZATION.md para decisiones, consentimiento publicitario, medición e indexación.
 
 El dueño pidió optimizar con poco crédito y priorizar visitas y monetización. Mostrar solo publicidad real: se retiró el creativo de muestra de los espacios AdSense. Si no hay entrega, se oculta el espacio y se recupera el ancho; conservar /advertise para consultas directas. No afirmar ingresos, aprobación o inventario vendido sin comprobar la cuenta. Las fichas de equipos entregan su contenido en HTML inicial usando el mismo modelo que la API; las páginas /rugby-results y /rugby-fixtures incluyen encuentros reales en servidor, con horarios UTC explícitos y acceso a zona local en Agenda. Equipos inexistentes responden 404. Las métricas privadas y capturas de cuentas no se publican en el repositorio.
 
@@ -113,3 +127,6 @@ El dueño autorizó un servicio continuo en Ubuntu WSL2, con issues y PR autóno
 ## Dirección vigente: Product Evolution 2.0
 
 Pedido explícito del 1/12/2026: priorizar transformación visual significativa, móvil y experiencia editorial; después centro de partidos, Community con autenticación/privacidad/moderación antes de UGC, y contenido/estadísticas. Investigación recurrente de Rugbyrama, Flashscore, Sofascore, RugbyPass, ESPN, All.Rugby, Statbunker y Reddit. No basta con cambios técnicos invisibles. Identidad propia, datos confiables, observe y aprobación humana se mantienen. Roadmap vigente: ROADMAP.md; detalle y límites: docs/PRODUCT-EVOLUTION-2.0.md.
+
+
+- Preferencias tras fallo transitorio de guardado: una notificación real de localStorage de otra pestaña invalida la caché temporal y relee el valor actual; clear restaura defaults y sessionStorage no interviene. RED multipestaña es≠fr y GREEN en `tests/preferences-browser.test.mjs` (integración 1/12/2026).

@@ -30,6 +30,7 @@ try {
     await page.getByRole('combobox', { name: 'Mercado de la fuente' }).selectOption('NZ');
     assert.ok(await page.getByRole('link', { name: /All Blacks/ }).count());
     await page.getByRole('combobox', { name: 'Mercado de la fuente' }).selectOption('');
+    if (!await page.locator('.rn-news-health').evaluate(node => node.open)) await page.locator('.rn-news-health > summary').click();
     assert.ok((await page.locator('.rn-news-health').innerText()).includes('ESPN'));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${name} horizontal overflow`);
     if (phase === 'after' && name === 'mobile') {

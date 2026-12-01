@@ -1,5 +1,26 @@
 # Continuación de RugbyNOW — 21/10/2026 UTC
 
+## Agenda completa al entrar — preparado para revisión
+
+Rama `codex/agenda-first-home`, base `84b1b19`; sin merge ni despliegue. El sitio público ya usa el mismo componente en `/` y `/agenda`: comparación interactiva del 17/10 devuelve los mismos 40 IDs, sin límite de vista previa. La jerarquía mostraba publicidad y dos destacados antes de fechas/listado. En el día actual no había partidos cargados; “Ver agenda” cambiaba a una fecha futura y omitía de las sugerencias los dos destacados, por lo que podía saltarse el próximo día disponible.
+
+Se conserva la implementación compartida. Título compacto, barra de fechas con Hoy y controles de 44 px, agenda completa primero; sugerencias solo en el estado vacío, luego Destacados contraído y la misma unidad publicitaria horizontal. Rail conservado. El acceso a próximos indica la fecha y no excluye encuentros destacados. Hoy sigue la zona elegida y el cambio de día; una fecha explícita/manual permanece fija. No se modificaron resultados, importadores, fuentes, IDs publicitarios, Analytics ni el algoritmo editorial pendiente del PR21.
+
+Verificación: 84 pruebas, TypeScript y build Next correctos. HTTP del build: ambos recorridos contienen 40 encuentros en el HTML inicial, títulos distintos y canonical `/`; `/agenda` sale del sitemap para listar la URL canónica sin romper la ruta. Navegador real: portada pública directa, paridad de rutas y comparación local; flechas, Hoy, búsqueda/favoritos y recarga; selección de fecha por teclado, 29/2/2028→1/3; Hoy en Auckland pasa al día 22 mientras Argentina está en 21, y una fecha manual no cambia al elegir otra zona. ES/EN/FR/IT conservados. Destacados permanece abierto al refrescar y comienza cerrado al entrar. Cuarenta filas en móvil y escritorio; sin desbordamiento a 375 y 305 px CSS (francés en la segunda), controles de 44 px, cero imágenes rotas observadas y sin errores/warnings de consola en la navegación local revisada. Capturas y evidencia SSR fuera del repo, en `research/agenda-home-2026-10-21/`.
+
+Límites: local usa el respaldo versionado sin copiar secretos; no valida una escritura LIVE ni entrega real de anuncios. Se comprueba orden de unidades después del listado y se conservan sus identificadores; no se afirma fill/ingresos. La nueva jerarquía no está publicada y requiere aprobar el PR. Los PR21/22 de Destacados/fechas siguen abiertos: esta corrección comparte archivos con ellos y reutiliza los mismos helpers previstos de `agendaNavigation`, sin fusionar ramas; revisar esos solapamientos al integrar. Los pendientes de datos y vivo pertenecen a sus PR separados.
+
+## Punto de reanudación: LIVE 2.0 preparado para revisión
+
+Trabajo nuevo aislado en `codex/live-reliability-v2`, desde main `84b1b19`; no mezcla los PR de interfaz/SEO/memoria ni el trabajo sin commit de transmisiones. Detalle y evidencia en [LIVE-RELIABILITY.md, sección LIVE 2.0](LIVE-RELIABILITY.md#live-20--correcciones-preparadas-el-21102026).
+
+- Implementado: recuperación acotada de tablas vacías, navegación/reintentos/timeout de feed, informe parcial con exportación independiente, descubrimiento limitado de fixtures sin candidatos previos y salud de observaciones LNR. No se rediseña la agenda ni se crea un recolector adicional.
+- Comprobado: 89 pruebas, TypeScript, builds Next/OpenNext, bundle Wrangler sin despliegue, runtime local del cron; SRA ocho filas, Pro D2 16 cruces elegibles, LNR ocho/siete cruces programados; resumen con los artefactos del fallo 39645508948. Lecturas sin escrituras.
+- Publicado: nada de LIVE 2.0. Cloudflare productivo mantiene el monitor shadow anterior. No se hizo merge ni deploy.
+- Pendiente: ejecución real del workflow modificado tras aprobación; tres encuentros reales en más de una competición y demora fuente→base→API→pantalla; equivalencias de IDs y exclusión de recolectores antes de diseñar/activar writer. No hay credencial API-Sports de evaluación ni cobertura LIVE validada. No se solucionan los intervalos de horas de GitHub con una mejor consulta de pantalla.
+
+Las secciones siguientes documentan la entrega previa ya publicada, no el estado de publicación de LIVE 2.0.
+
 ## Base y alcance
 
 Base main 50f8bd9, original eff631a con cambios del dueño preservada. Rama `codex/coverage-live-continuation`. Se retoman los cinco pendientes del dueño. Sin reparaciones masivas en Supabase ni traslado de entornos.
@@ -42,3 +63,31 @@ Cron productivo comprobado por `/api/live-monitor`: `scheduledAt` 05:25:23.754, 
 ## Pendientes que no se ocultan
 
 Vivo real y promoción controlada del recolector; calendarios completos y tablas oficiales de los torneos restantes; planteles/staff fuera de Francia; ampliar disponibilidad/movimientos con fuentes nuevas. Los playoffs de URBA y Francia no quedan completos por completar la fase regular. No hay cuenta sincronizada ni ingresos garantizados.
+
+
+## Rediseño compacto de agenda — 22/10/2026
+
+Implementado en `codex/agenda-competition-clarity`, basado expresamente en PR26 (`codex/agenda-first-home`), sin incorporar las ramas de SEO, vivo, fechas, escudos o selección editorial. Revisar primero PR26 y luego este cambio; no se fusionó ni desplegó código. Se reutilizó el avance local de `internationalBroadcasts.ts` conservando intacto su checkout de origen.
+
+- Competiciones con borde/espacio moderado, acento verde, logo existente, conteo, enlace al torneo y contador LIVE/HT exclusivamente confirmado por estado. Escudos proporcionados y fallback por ruta, incluida falla cacheada antes de hidratación.
+- Destacados se abre únicamente desde «Ver destacados», oculto al cargar; sin persistencia nueva. Conserva apertura al refrescar/navegar dentro de la agenda, fecha y filtros. No hay control vacío. Se conserva el selector editorial existente; el algoritmo alternativo del PR21 sigue separado.
+- Logos de todas las transmisiones verificadas en la misma fila, deduplicados por proveedor, con detalle táctil de país, fuente, fecha publicada/comprobada y tipo de enlace. Índice exacto por competición/equipos/comienzo UTC y edición compatible; se propaga la temporada existente en la lectura de agenda. Sin derechos nuevos ni cambios de importadores, esquema o escrituras de Supabase. Las fuentes editoriales sin URL siguen identificadas como guía fechada, sin inventar enlaces.
+
+Comprobado: 89 pruebas, TypeScript y build Next. Revisión interactiva local a 355/390/430/1024/1440 px (ancho útil menor por scrollbar), 40 partidos del 17/10 y ningún desborde horizontal ni imagen rota observada; un solo partido Pro D2 del 22/10 y día vacío 21/10. Apertura/cierre por clic y teclado, refresh con panel abierto, navegación y búsqueda; ES/EN/FR/IT y temas verde/claro/oscuro. Detalle Disney+ de Argentina y CANAL+ SPORT de Francia con fuente/fecha/tipo de enlace. LIVE 0–0, HT, FT, hora pendiente y fallback revisados con fixture temporal claramente rotulado en servidor local de desarrollo, retirado antes del build final; no hubo escrituras deportivas. Esto no acredita un vivo real.
+
+Capturas fuera del repo: `../research/agenda-clarity-2026-10-22/` (desktop/mobile-after y states-local-fixture); antes: `../research/agenda-home-2026-10-21/`. El inventario sigue en 212 assets, sin descargas nuevas. Sin errores/warnings observados en consola durante esta revisión. No se verificó entrega de anuncios reales en localhost; IDs y unidades existentes se conservan. Pendiente aprobación del PR y comprobación pública posterior; no llamar publicado a estas capturas locales.
+
+Comprobación adicional del build final servido con Next start: `/` y `/agenda` entregan los mismos 40 IDs de partido en HTML inicial, canonical raíz y Destacados oculto. Hidratación móvil de ese build: 40 filas visibles, panel oculto y sin desborde ni errores/warnings observados. API del día del fixture temporal comprobada sin registros de prueba.
+
+## Auditoría operativa — 22/10/2026, rama codex/operational-audit
+
+Se retomó desde `main` af5a567 sin incorporar los PR abiertos #20–#27 ni tocar las dos copias con cambios del dueño. Se reprodujo en producción que `/api/matches/16913oops` y `16913.5` devuelven el partido 16913. La rama exige ID entero completo y seguro, con regresión sobre el handler; se comprobó 400 local para ambos casos y 200 para ID válido con competición. No se alteraron datos deportivos.
+
+Se añade una línea base reutilizable de lectura (`npm run audit:health`) y workflow manual con resumen/artefactos, sin otra tarea programada. La ejecución real pública de 13:08 UTC detectó el parámetro inválido aceptado, intervalos prolongados del scheduler y el feed ESPN fallido; no se ocultó la degradación detrás de HTTP 200. Resultados y límites públicos: `docs/OPERATIONAL-HEALTH.md`. Datos de cuentas Google quedan fuera de Git, entregados al dueño en un informe local privado.
+
+90 pruebas, TypeScript y build Next correctos. Cloudflare/OpenNext no cambian. El monitor productivo sigue shadow/idle/sin escrituras; falta contraste de tres partidos reales. El workflow nuevo todavía no se ejecutó en GitHub y no se activó agente semanal. Cambios preparados para PR; sin merge ni despliegue. No interpretar este apartado como publicación posterior a PR19.
+
+
+## Integración pendiente de aprobación — 1/12/2026
+
+Estado vigente: rama `release/pending-improvements-20261201`, base b0b060a. Los 11 PR20–29/84 se conciliaron localmente, incluida regresión multipestaña reproducida y corregida. Evidencia actual y límites en [RELEASE-2026-12-01.md](RELEASE-2026-12-01.md). No publicado ni integrado a main. Las secciones fechadas anteriores son evidencia histórica. Próximo paso: aprobación del dueño y pipeline Cloudflare; después verificación pública y cierre con evidencia. Autopilot conserva observe, Medium, cuota incluida y un solo actor.

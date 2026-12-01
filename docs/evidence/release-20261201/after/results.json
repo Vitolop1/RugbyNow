@@ -1,0 +1,58 @@
+[
+  {
+    "width": 1440,
+    "name": "agenda",
+    "status": 200,
+    "overflow": false,
+    "broken": [],
+    "rows": 25
+  },
+  {
+    "width": 1440,
+    "name": "league",
+    "status": 200,
+    "overflow": false,
+    "broken": [],
+    "rows": 0
+  },
+  {
+    "width": 1440,
+    "name": "settings",
+    "status": 200,
+    "overflow": false,
+    "broken": [],
+    "rows": 0
+  },
+  {
+    "width": 1440,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "name": "agenda",
+    "status": 200,
+    "overflow": false,
+    "broken": [],
+    "rows": 25
+  },
+  {
+    "width": 390,
+    "name": "league",
+    "status": 200,
+    "overflow": false,
+    "broken": [],
+    "rows": 0
+  },
+  {
+    "width": 390,
+    "name": "settings",
+    "status": 200,
+    "overflow": false,
+    "broken": [],
+    "rows": 0
+  },
+  {
+    "width": 390,
+    "errors": []
+  }
+]

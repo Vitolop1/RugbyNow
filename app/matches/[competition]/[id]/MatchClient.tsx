@@ -1,8 +1,10 @@
 "use client";
 
+import TeamCrest from "@/app/components/TeamCrest";
 import PendingCalendar from "@/app/components/PendingCalendar";
 import type {PendingProD2Fixture} from "@/lib/proD2CalendarData";
-import {sourceStatusLabel} from "@/lib/sourceStatusDetail";
+import LiveStatusBadge from "@/app/components/LiveStatusBadge";
+import {sourceStatusLabel,readSourceStatusDetail} from "@/lib/sourceStatusDetail";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
@@ -18,7 +20,7 @@ import { useBroadcastCountry, broadcastCountryLabel } from "@/lib/useBroadcastCo
 import { getMatchTelevision } from "@/lib/matchBroadcasts";
 import { trackProductEvent } from "@/lib/analytics";
 import SuggestedWatchButton from "@/app/components/SuggestedWatchButton";
-import { getLeagueLogo, getTeamLogo } from "@/lib/assets";
+import { getLeagueLogo } from "@/lib/assets";
 import { t } from "@/lib/i18n";
 import { formatKickoffTZ, getMatchClockLabel, getMatchContextLabel } from "@/lib/matchPresentation";
 import { isScheduledMatchStatus, type MatchStatus } from "@/lib/matchStatus";
@@ -82,19 +84,7 @@ type MatchPayload = {
 };
 
 function TeamLogo({ slug, alt, size = 44 }: { slug?: string | null; alt: string; size?: number }) {
-  return (
-    <img
-      src={getTeamLogo(slug)}
-      alt={alt}
-      width={size}
-      height={size}
-      className="rounded-sm bg-white/5 object-contain"
-      onError={(e) => {
-        e.currentTarget.onerror = null;
-        e.currentTarget.src = "/team-logos/_placeholder.png";
-      }}
-    />
-  );
+  return <TeamCrest slug={slug} name={alt} size={size}/>;
 }
 
 function LeagueLogo({ slug, alt, size = 24 }: { slug?: string | null; alt: string; size?: number }) {
@@ -303,7 +293,7 @@ export default function MatchClient() {
                     <span className="text-white/50">-</span>{" "}
                     {isScheduledMatchStatus(data.match.status) ? "-" : (data.match.away_score ?? "-")}
                   </div>
-                  <div className="mt-2 text-sm font-semibold text-white/80">{clockLabel}</div>
+                  <div className="mt-2 text-sm font-semibold text-white/80">{["LIVE","HT","extra-time","shootout"].includes(readSourceStatusDetail(data.match.source_url)||data.match.status)?<LiveStatusBadge state={readSourceStatusDetail(data.match.source_url)||data.match.status} label={clockLabel}/>:clockLabel}</div>
                   <div className="mt-1 text-xs uppercase tracking-[0.16em] text-white/55">{contextLabel}</div>
                 </div>
 
@@ -418,9 +408,9 @@ export default function MatchClient() {
                             <td className="px-4 py-3">
                               <Link
                                 href={row.teamSlug ? `/teams/${row.teamSlug}` : "#"}
-                                className="font-semibold text-white hover:text-emerald-200"
+                                className="inline-flex items-center gap-2 font-semibold text-white hover:text-emerald-200"
                               >
-                                {row.team}
+                                <TeamCrest slug={row.teamSlug} name={row.team}/>{row.team}
                               </Link>
                             </td>
                             {!isCuratedStandings ? <td className="px-3 py-3 text-right">{row.pj}</td> : null}

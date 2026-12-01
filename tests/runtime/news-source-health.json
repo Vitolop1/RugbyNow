@@ -1,0 +1,141 @@
+{
+  "entry_path": "prompts/news-reconciliation.prompt.md",
+  "initial_world": {},
+  "steps": [
+    {
+      "id": "dated-fallback",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/feeds/0/status",
+          "/feeds/0/lastSuccessAt",
+          "/items/0/publishedAt"
+        ],
+        "stdin": "{\"sources\":[{\"id\":\"espn\",\"hosts\":[\"espn.com\"]}],\"previous\":{\"generatedAt\":\"2026-11-29T12:00:00Z\",\"items\":[{\"id\":\"espn:one\",\"title\":\"Rugby\",\"href\":\"https://www.espn.com/rugby/one\",\"publishedAt\":\"2026-11-27T10:00:00.000Z\",\"sourceId\":\"espn\",\"sourceName\":\"ESPN\",\"language\":\"en\"}],\"feeds\":[{\"sourceId\":\"espn\",\"ok\":true,\"checkedAt\":\"2026-11-29T12:00:00.000Z\",\"count\":1}]},\"now\":\"2026-11-30T18:00:00.000Z\",\"results\":[{\"ok\":false}]}"
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"fallback\",\"2026-11-29T12:00:00.000Z\",\"2026-11-27T10:00:00.000Z\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "valid-empty",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/feeds/0/status",
+          "/items/length"
+        ],
+        "stdin": "{\"sources\":[{\"id\":\"espn\",\"hosts\":[\"espn.com\"]}],\"previous\":{\"generatedAt\":\"2026-11-29T12:00:00Z\",\"items\":[{\"id\":\"espn:one\",\"title\":\"Rugby\",\"href\":\"https://www.espn.com/rugby/one\",\"publishedAt\":\"2026-11-27T10:00:00.000Z\",\"sourceId\":\"espn\",\"sourceName\":\"ESPN\",\"language\":\"en\"}],\"feeds\":[{\"sourceId\":\"espn\",\"ok\":true,\"checkedAt\":\"2026-11-29T12:00:00.000Z\",\"count\":1}]},\"now\":\"2026-11-30T18:00:00.000Z\",\"results\":[{\"ok\":true,\"items\":[]}]}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"empty\",0]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "unknown-success",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/feeds/0/lastSuccessAt"
+        ],
+        "stdin": "{\"sources\":[{\"id\":\"espn\",\"hosts\":[\"espn.com\"]}],\"previous\":{\"generatedAt\":\"2026-11-29T12:00:00Z\",\"items\":[{\"id\":\"espn:one\",\"title\":\"Rugby\",\"href\":\"https://www.espn.com/rugby/one\",\"publishedAt\":\"2026-11-27T10:00:00.000Z\",\"sourceId\":\"espn\",\"sourceName\":\"ESPN\",\"language\":\"en\"}],\"feeds\":[]},\"now\":\"2026-11-30T18:00:00.000Z\",\"results\":[{\"ok\":false}]}"
+      },
+      "checks": {
+        "3": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "null\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tracking-dedup",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/items/length",
+          "/items/0/href"
+        ],
+        "stdin": "{\"sources\":[{\"id\":\"espn\",\"hosts\":[\"espn.com\"]}],\"previous\":{\"generatedAt\":\"2026-11-29T12:00:00Z\",\"items\":[{\"id\":\"espn:one\",\"title\":\"Rugby\",\"href\":\"https://www.espn.com/rugby/one\",\"publishedAt\":\"2026-11-27T10:00:00.000Z\",\"sourceId\":\"espn\",\"sourceName\":\"ESPN\",\"language\":\"en\"}],\"feeds\":[{\"sourceId\":\"espn\",\"ok\":true,\"checkedAt\":\"2026-11-29T12:00:00.000Z\",\"count\":1}]},\"now\":\"2026-11-30T18:00:00.000Z\",\"results\":[{\"ok\":true,\"items\":[{\"id\":\"espn:one\",\"title\":\"Rugby\",\"href\":\"https://www.espn.com/rugby/one\",\"publishedAt\":\"2026-11-27T10:00:00.000Z\",\"sourceId\":\"espn\",\"sourceName\":\"ESPN\",\"language\":\"en\"},{\"id\":\"espn:one\",\"title\":\"Rugby\",\"href\":\"https://www.espn.com/rugby/one?fbclid=x#top\",\"publishedAt\":\"2026-11-27T10:00:00.000Z\",\"sourceId\":\"espn\",\"sourceName\":\"ESPN\",\"language\":\"en\"}]}]}"
+      },
+      "checks": {
+        "4": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[1,\"https://www.espn.com/rugby/one\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "expired-backup",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/items/length",
+          "/feeds/0/status"
+        ],
+        "stdin": "{\"sources\":[{\"id\":\"espn\",\"hosts\":[\"espn.com\"]}],\"previous\":{\"generatedAt\":\"2026-11-29T12:00:00Z\",\"items\":[{\"id\":\"espn:one\",\"title\":\"Rugby\",\"href\":\"https://www.espn.com/rugby/one\",\"publishedAt\":\"2026-10-01T10:00:00Z\",\"sourceId\":\"espn\",\"sourceName\":\"ESPN\",\"language\":\"en\"}],\"feeds\":[{\"sourceId\":\"espn\",\"ok\":true,\"checkedAt\":\"2026-11-29T12:00:00.000Z\",\"count\":1}]},\"now\":\"2026-11-30T18:00:00.000Z\",\"results\":[{\"ok\":false}]}"
+      },
+      "checks": {
+        "5": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[0,\"unavailable\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

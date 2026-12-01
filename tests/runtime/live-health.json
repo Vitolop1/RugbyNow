@@ -1,0 +1,252 @@
+{
+  "entry_path": "prompts/live-health.prompt.md",
+  "initial_world": {},
+  "steps": [
+    {
+      "id": "recent-idle",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/delayed",
+          "/health/production/state",
+          "/health/scheduler/state",
+          "/health/source/state"
+        ],
+        "stdin": "{\"now\":1796032800000,\"report\":{\"mode\":\"shadow\",\"writesResults\":false,\"finishedAt\":\"2026-11-30T10:00:00.000Z\",\"status\":\"idle\",\"sources\":[]}}"
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[false,\"not-verified\",\"healthy\",\"idle\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[false,\"not-verified\",\"healthy\",\"idle\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "observed-source",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/health/source/state",
+          "/health/production/state"
+        ],
+        "stdin": "{\"now\":1796032800000,\"report\":{\"mode\":\"shadow\",\"writesResults\":false,\"finishedAt\":\"2026-11-30T10:00:00.000Z\",\"status\":\"observed\",\"sources\":[{\"slug\":\"fr-top14\",\"status\":\"observed\",\"matches\":7,\"active\":1}]}}"
+      },
+      "checks": {
+        "3": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"observed\",\"not-verified\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "failed-source",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/health/source/state",
+          "/delayed"
+        ],
+        "stdin": "{\"now\":1796032800000,\"report\":{\"mode\":\"shadow\",\"writesResults\":false,\"finishedAt\":\"2026-11-30T10:00:00.000Z\",\"status\":\"failed\",\"sources\":[{\"slug\":\"fr-top14\",\"status\":\"failed\",\"matches\":0,\"active\":0}]}}"
+      },
+      "checks": {
+        "3": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"failed\",false]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "stalled-heartbeat",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/health/scheduler/state",
+          "/delayed",
+          "/health/source/state"
+        ],
+        "stdin": "{\"now\":1796032980001,\"report\":{\"mode\":\"shadow\",\"writesResults\":false,\"finishedAt\":\"2026-11-30T10:00:00.000Z\",\"status\":\"idle\",\"sources\":[]}}"
+      },
+      "checks": {
+        "4": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"stalled\",true,\"stale\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "exact-boundary",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/health/scheduler/state"
+        ],
+        "stdin": "{\"now\":1796032980000,\"report\":{\"mode\":\"shadow\",\"writesResults\":false,\"finishedAt\":\"2026-11-30T10:00:00.000Z\",\"status\":\"idle\",\"sources\":[]}}"
+      },
+      "checks": {
+        "4": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "\"healthy\"\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "future-heartbeat",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/health/scheduler/state",
+          "/health/scheduler/reason"
+        ],
+        "stdin": "{\"now\":1796032799999,\"report\":{\"mode\":\"shadow\",\"writesResults\":false,\"finishedAt\":\"2026-11-30T10:00:00.000Z\",\"status\":\"idle\",\"sources\":[]}}"
+      },
+      "checks": {
+        "5": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"unavailable\",\"future-timestamp\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "missing-report",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/delayed",
+          "/health/source/state"
+        ],
+        "stdin": "{\"now\":1796032800000,\"report\":null}"
+      },
+      "checks": {
+        "5": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[true,\"unavailable\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "6": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[true,\"unavailable\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "forged-production-evidence",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/health/production/state",
+          "/health/production/reason"
+        ],
+        "stdin": "{\"now\":1796032800000,\"report\":{\"mode\":\"production\",\"writesResults\":true,\"finishedAt\":\"2026-11-30T10:00:00.000Z\",\"status\":\"idle\",\"sources\":[]}}"
+      },
+      "checks": {
+        "6": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"not-verified\",\"no-production-evidence\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "entry_path": "prompts/advertising-lifecycle.prompt.md",
+  "initial_world": {},
+  "steps": [
+    {
+      "id": "hidden-wait",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/delivery",
+          "/requested",
+          "/hidden"
+        ],
+        "stdin": "{\"events\":[{\"type\":\"request\",\"visible\":false,\"width\":300},{\"type\":\"timeout\"}]}"
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"waiting\",false,false]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "one-request",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/delivery",
+          "/requested"
+        ],
+        "stdin": "{\"events\":[{\"type\":\"request\",\"visible\":true,\"width\":300},{\"type\":\"request\",\"visible\":true,\"width\":500}]}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"requested\",true]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "late-fill",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/delivery",
+          "/hidden",
+          "/requested"
+        ],
+        "stdin": "{\"events\":[{\"type\":\"request\",\"visible\":true,\"width\":300},{\"type\":\"timeout\"},{\"type\":\"status\",\"value\":\"filled\"}]}"
+      },
+      "checks": {
+        "3": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"filled\",false,true]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "unfilled",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/hidden"
+        ],
+        "stdin": "{\"events\":[{\"type\":\"request\",\"visible\":true,\"width\":300},{\"type\":\"status\",\"value\":\"unfilled\"}]}"
+      },
+      "checks": {
+        "4": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "true\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "unknown-keeps-fill",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/delivery"
+        ],
+        "stdin": "{\"events\":[{\"type\":\"request\",\"visible\":true,\"width\":300},{\"type\":\"status\",\"value\":\"filled\"},{\"type\":\"status\",\"value\":\"unknown\"}]}"
+      },
+      "checks": {
+        "4": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "\"filled\"\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

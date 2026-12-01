@@ -1,5 +1,5 @@
 """Subscription-only preflight; does not start a model turn or print secrets."""
-import json, os, queue, subprocess, threading, time
+import json, math, os, queue, subprocess, threading, time
 from pathlib import Path
 
 def evaluate(reply, threshold=95):
@@ -27,6 +27,7 @@ def evaluate(reply, threshold=95):
         resets=[w.get('resetsAt',0) for w in blocked if isinstance(w.get('resetsAt'),(int,float)) and not isinstance(w.get('resetsAt'),bool)]
         return {'ok':False,'reason':'included_quota_exhausted','retryAt':max([time.time()+300,*resets])}
     reset=bucket.get('primary',{}).get('resetsAt',time.time()+1800) if isinstance(bucket.get('primary'),dict) else time.time()+1800
+    if isinstance(reset,bool) or not isinstance(reset,(int,float)) or not math.isfinite(reset): reset=time.time()+1800
     return {'ok':True,'reason':'included_quota_available','usedPercent':max(w['usedPercent'] for w in windows),'nextResetAt':reset}
 
 def raw_probe():

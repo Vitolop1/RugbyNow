@@ -64,6 +64,29 @@
         "run": "python3 scripts/autopilot/test_quota_policy.py && python3 scripts/autopilot/test_opportunities.py && python3 scripts/autopilot/test_progress.py && python3 scripts/autopilot/opportunities.py && python3 scripts/autopilot/progress.py",
         "needs": [],
         "scope": "integration"
+      },
+      {
+        "id": "release-integration",
+        "name": "Integrated pending-PR transport and deterministic source guards",
+        "when": [
+          ".github/workflows/operational-health.yml",
+          ".github/workflows/sync-scores.yml",
+          "package.json",
+          "pages/api/**",
+          "scripts/operational-health.ts",
+          "scripts/report-import-health.ts",
+          "scripts/sync-*.ts",
+          "scripts/verify-*.mjs",
+          "app/**",
+          "lib/**",
+          "tests/**"
+        ],
+        "run": "node --import tsx --test tests/releaseIntegration.formal.test.ts tests/liveReliabilityV2.test.ts tests/flashscoreRowStatus.test.ts tests/operationalHealth.test.ts && node scripts/verify-release-journeys.mjs",
+        "needs": [
+          "browser",
+          "local-server"
+        ],
+        "scope": "integration"
       }
     ]
   },

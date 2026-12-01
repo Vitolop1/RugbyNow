@@ -206,10 +206,10 @@ async function main() {
       report.discovery={competition:discovery.compSlug,exitCode:discoveryExit,horizonDays:14,maxFeeds:1};
       if(discoveryExit!==0)failures.push("Fixture discovery failed; existing data preserved.");
     }
-    const ids=candidates.filter(row=>row.status==="LIVE"||row.status==="HT").map(row=>row.id);
+    const ids=candidates.map(row=>row.id);
     const observed=ids.length&&process.env.DRY_RUN!=="1"?await readAllRows<{id:number;updated_at:string|null}>((offset,size)=>supabase.from("matches").select("id,updated_at").in("id",ids).order("id").range(offset,offset+size-1)):[];
     const coverage=assessLiveCoverage(candidates,observed,startedAt);report.coverage=coverage;
-    if(process.env.DRY_RUN!=="1"&&coverage.unverifiedMatchIds.length)failures.push("Some source-live fixtures were not refreshed during this run.");
+    if(process.env.DRY_RUN!=="1"&&coverage.unverifiedMatchIds.length)failures.push("Some tracked fixtures were not refreshed during this run; see unverifiedMatchIds.");
     if(failures.length){report.status="degraded";throw Error(failures.join(' '));}
     report.status=!candidates.length?"discovery_only":process.env.DRY_RUN==="1"?"validated_sources":"completed";
   }catch(error){

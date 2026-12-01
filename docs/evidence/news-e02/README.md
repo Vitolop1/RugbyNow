@@ -26,3 +26,7 @@ Para regenerar las capturas de una versión, iniciá su servidor local con `RN_N
 ```sh
 RN_NEWS_TEST_URL=http://127.0.0.1:3186 RN_NEWS_SCREENSHOT_DIR=/tmp/news-e02 node --test tests/news-editorial.test.mjs
 ```
+
+## Repetí la verificación PDD local
+
+`pdd test --target code user_stories/news-editorial.md` arranca su propio servidor y ejecuta el recorrido de Noticias. Para las recetas de regresión del repositorio, iniciá el servidor con el respaldo local y el mismo preload de capturas en el puerto 3100. Con Chromium instalado, ejecutá `PDD_CAPABILITIES=browser,local-server pdd prove --base origin/main --focused` desde un worktree descartable del mismo commit con las dependencias instaladas. La receta de integración vuelve a escribir sus capturas de referencia en el worktree desde el que se ejecuta.

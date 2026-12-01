@@ -22,3 +22,7 @@ Fecha: 1/12/2026. Copia Linux independiente de main 7cbacd953c3e5e2a2796db817b13
 La revisión ciega final de la configuración no se declaró concluida. La integración de este PR requiere revisión humana. No se probó un reinicio de Windows ni continuidad con la máquina suspendida; se comprobaron tarea, proceso, linger, timers y un tick automático tras recuperación. No se verificaron datos deportivos en vivo, entrega/ingresos AdSense, métricas privadas ni nuevas integraciones.
 
 Verificación independiente adicional: 2/2 tests de promoción con grilla de 120 combinaciones y 16 probes negativos. Mutación temporal de state_reason==completed causó una aserción real, restaurada; proveedor y recuperación confirmados con fronteras sustituidas.
+
+## Revisión autorizada de PR105
+
+WORKFLOW consolidado para 0.1.57: una tarea, Codex exclusivamente, Medium habitual, una reparación. Sin saldo de créditos extra ni claves API; estado desconocido bloquea, vigilancia de cuota cada treinta segundos y pausa al 95%. PDD Cloud facturable bloqueado por origen loopback. Validación del esquema con el loader de 0.1.57 correcta; 13 tests operativos, npm test, TypeScript, siete historias contra código, integración CLI real y systemd verify correctos. La receta nueva se ejercitó directamente; su confianza de merge-base solo se adquiere con la integración autorizada, sin falsear pdd prove. #84 conserva su revisión pendiente.

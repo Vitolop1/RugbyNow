@@ -1,31 +1,52 @@
 #!/usr/bin/python3
-import json, os, sys, subprocess
+import fcntl, json, os, signal, subprocess, sys, time
 from pathlib import Path
-auth = Path.home() / '.codex/auth.json'
-try:
-    data = json.loads(auth.read_text())
-except Exception:
-    sys.exit('ChatGPT subscription login unavailable; personal sign-in required.')
-if data.get('auth_mode') != 'chatgpt' or data.get('OPENAI_API_KEY'):
-    sys.exit('Autopilot refuses API-key billing; use the authorized ChatGPT login.')
-env = dict(os.environ)
+sys.path.insert(0,str(Path.home()/'.local/lib/rugbynow-autopilot'))
+from quota_policy import probe
+
+home=Path.home()
+try: auth=json.loads((home/'.codex/auth.json').read_text())
+except Exception: sys.exit('authentication_error: ChatGPT login unavailable')
+if auth.get('auth_mode')!='chatgpt' or auth.get('OPENAI_API_KEY'):
+    sys.exit('authentication_error: subscription-only mode refuses API keys')
+env=dict(os.environ)
 for key in list(env):
-    if key in ('OPENAI_API_KEY','ANTHROPIC_API_KEY','GEMINI_API_KEY','GOOGLE_API_KEY'):
-        del env[key]
-env['PLAYWRIGHT_HOST_PLATFORM_OVERRIDE'] = 'ubuntu24.04-x64'
-env['NEXT_TELEMETRY_DISABLED'] = '1'
-env['PDD_MODEL_TIERING'] = 'true'
-env['PDD_WORKER_EFFORT'] = 'medium'
-env['PDD_REVIEWER_EFFORT'] = 'high'
-env['WRANGLER_SEND_METRICS'] = 'false'
-if 'exec' in sys.argv[1:]:
-    # Official PDD read-only usage probe; no model call and no interpreter call.
-    module = Path.home()/'.local/lib/node_modules/@promptdriven/pdd/src/codex-limits.mjs'
-    script = 'import {readCodexLimits} from '+json.dumps(str(module))+'; const r=await readCodexLimits({command:'+json.dumps(str(Path.home()/'.local/bin/codex'))+'}); process.exit(r.state==="healthy"?0:75);'
-    try:
-        result = subprocess.run([str(Path.home()/'.local/bin/node'),'--input-type=module','-e',script],env=env,capture_output=True,timeout=20)
-    except subprocess.TimeoutExpired:
-        sys.exit('Usage limit or included allowance unavailable; no extra credits authorized. Retry later.')
-    if result.returncode:
-        sys.exit('Usage limit or included allowance unavailable; no extra credits authorized. Retry later.')
-os.execve(str(Path.home()/'.local/bin/codex'), ['codex', *sys.argv[1:]], env)
+    if 'API_KEY' in key or key in ['OPENAI_BASE_URL','OPENAI_API_BASE','CODEX_API_KEY']:
+        env.pop(key,None)
+env.update(NEXT_TELEMETRY_DISABLED='1',WRANGLER_SEND_METRICS='false',PLAYWRIGHT_HOST_PLATFORM_OVERRIDE='ubuntu24.04-x64',PDD_RUNTIME_URL='https://127.0.0.1:9',PDD_MODEL_TIERING='true',PDD_WORKER_EFFORT='medium',PDD_REVIEWER_EFFORT='medium')
+def pause(result):
+    folder=home/'.local/state/rugbynow-autopilot-v57'; folder.mkdir(parents=True,exist_ok=True)
+    (folder/'quota-pause.json').write_text(json.dumps(result)+'\n')
+    print('resource_exhausted: included quota unavailable; no paid fallback; paused',file=sys.stderr)
+    raise SystemExit(75)
+is_turn='exec' in sys.argv[1:]
+if is_turn:
+    slot=home/'.local/state/rugbynow-autopilot-v57'; slot.mkdir(parents=True,exist_ok=True)
+    ai_lock=(slot/'ai.lock').open('a')
+    try: fcntl.flock(ai_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    except BlockingIOError:
+        print('resource_exhausted: local single AI slot busy',file=sys.stderr); sys.exit(75)
+    result=probe()
+    if not result['ok']: pause(result)
+child=subprocess.Popen([str(home/'.local/bin/codex'),*sys.argv[1:]],env=env,start_new_session=True)
+def stop(*args):
+    if child.poll() is None:
+        try: os.killpg(child.pid,signal.SIGTERM)
+        except ProcessLookupError: pass
+        try: child.wait(timeout=.2)
+        except subprocess.TimeoutExpired:
+            try: os.killpg(child.pid,signal.SIGKILL)
+            except ProcessLookupError: pass
+            child.wait()
+for sig in [signal.SIGTERM,signal.SIGINT,signal.SIGHUP]: signal.signal(sig,lambda *args:(stop(),sys.exit(143)))
+next_probe=time.monotonic()+30
+try:
+    while child.poll() is None:
+        time.sleep(.2)
+        if is_turn and time.monotonic()>=next_probe:
+            result=probe(); next_probe=time.monotonic()+30
+            if not result['ok']: stop(); pause(result)
+    exit_code=child.returncode
+finally:
+    stop()
+raise SystemExit(exit_code)

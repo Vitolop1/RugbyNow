@@ -1,0 +1,7 @@
+[Unit]
+Description=RugbyNOW PDD observe every ten minutes
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=10min
+[Install]
+WantedBy=timers.target

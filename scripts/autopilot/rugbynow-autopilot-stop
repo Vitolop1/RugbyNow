@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
-export PATH="/home/pc/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-systemctl --user stop rugbynow-opportunities.timer rugbynow-progress.timer
+export PATH="/home/pc/.local/bin:/usr/local/bin:/usr/bin:/bin"
+rm -f /home/pc/.local/state/rugbynow-autopilot-v57/enabled
+systemctl --user stop rugbynow-pdd-v57.timer rugbynow-pdd-v57.service rugbynow-opportunities.timer
 cd /home/pc/rugbynow
-pdd autopilot stop
+exec /home/pc/.local/bin/node /home/pc/.local/lib/pdd-next/node_modules/@promptdriven/pdd/bin/pdd.mjs autopilot stop

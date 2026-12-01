@@ -1,9 +1,9 @@
-# Reanudación focalizada
+# Reanudación vigente — 1/12/2026
 
-Cuota Codex comprobada disponible. PR84 y PR105 abiertos, CI correcto. La revisión de PR84 se relanza una sola vez en lectura; no se falsifican recibos del motor viejo.
+RugbyNOW publicado mediante PR106/main a23d178, Cloudflare y checks verdes. Los11 PR20–29/84 están resueltos; posible regresión84 reproducida/corregida y preferencias9/9 comprobadas también en producción. Evidencia y limitaciones vigentes: docs/RELEASE-2026-12-01.md y última sección de docs/CONTINUATION-2026-10-21.md.
 
-PDD0.1.56 conserva custodia huérfana que incluye systemd; su release soportado se negó a confirmar limpieza. No se borraron registros ni se detuvo systemd. 0.1.57 instalado aisladamente, sin sustituir el global, elimina el motor legado. Clasificación dry-run de #86 correcta con Codex; requiere WORKFLOW confiable aprobado antes de activar. No se declara Autopilot reactivado.
+PDD0.1.57 activo en Ubuntu WSL2. WORKFLOW.md de main es la autoridad: observe, Codex cuota incluida, una tarea y Medium para builder/revisor. Sin API keys/créditos extra/PDD Cloud facturable; guard pausa al95%/cuota desconocida y reanuda al renovar. Reserva propia interrumpida86 liberada mediante función nativa de PDD; retomó86 automáticamente tras la renovación. No modificar custodia/historia de0.1.56 que incluye systemd; el motor legado permanece detenido.
 
-Optimización: un trabajo, una reparación, builder Medium/revisor High, agentes múltiples deshabilitados, investigación IA como máximo quincenal, monitor/tablero deterministas. Las verificaciones y aprobación humana siguen obligatorias. Siguiente entrega visible: Noticias #86; portada #85 mantiene cooldown, sin reiniciar desde cero.
+Noticias86 está en ejecución en worktree independiente; no interrumpirlo ni duplicarlo. Portada85 mantiene cooldown hasta2/12/2026 12:59:18EST. Roadmap2.0 íntegro. Los futuros PR necesitan aprobación humana; la aprobación actual cubrió106, no futuros merges. Copias Windows originales preservadas.
 
-La revisión independiente de PR84 terminó y señaló posible sincronización entre pestañas tras un fallo transitorio. Una prueba de navegador añadida en el worktree pasó antes de modificar implementación: no se declara defecto reproducido ni se aplica una corrección especulativa. Se conserva el test sin commit para comprobar aislamiento del servidor en la próxima continuación. Informe privado: reports/autopilot/pr84-independent-review.txt; prueba: tests/preferences-browser.test.mjs en el worktree32. PR84 continúa pendiente de aceptación; no tiene un nuevo PASS inventado.
+PDD formal: tests reales y mutaciones correctos, pero prove conserva Not proved por clasificación spec-model-only del wrapper formal_command que ejecuta procesos hijos. Registrar la limitación; no eludir ni debilitar verificaciones. Revisar separadamente cuando no haya tareas incompatibles activas.

@@ -91,3 +91,20 @@ Se añade una línea base reutilizable de lectura (`npm run audit:health`) y wor
 ## Integración pendiente de aprobación — 1/12/2026
 
 Estado vigente: rama `release/pending-improvements-20261201`, base b0b060a. Los 11 PR20–29/84 se conciliaron localmente, incluida regresión multipestaña reproducida y corregida. Evidencia actual y límites en [RELEASE-2026-12-01.md](RELEASE-2026-12-01.md). No publicado ni integrado a main. Las secciones fechadas anteriores son evidencia histórica. Próximo paso: aprobación del dueño y pipeline Cloudflare; después verificación pública y cierre con evidencia. Autopilot conserva observe, Medium, cuota incluida y un solo actor.
+
+
+## Publicado y comprobado — 1/12/2026
+
+El dueño aprobó expresamente integrar y desplegar las mejoras verificadas. PR106 integrado mediante a23d178c67ca3903cb5e066d340d8a7a13afedd0; Application checks y Workers Builds productivos SUCCESS. Cloudflare build cb97eaca-8c04-4f27-9198-2eb3bc368050, versión e11c0578-4cc4-4d2e-ab1f-1f4285af4717. No se ejecutó un despliegue manual alternativo ni se modificaron datos productivos.
+
+Verificación directa de rugby-now.com: portada sin query con el nuevo control Hoy en1440/390px, agenda/alias con los mismos25 IDs deportivos (40filas con guía editorial) del17/10, TV, cuatro idiomas y claro/oscuro en1440/390/320px,16 escudos ProD2 de26px, sin errores de página, imágenes rotas ni overflow. API IDs inválidos400, entidades inexistentes404, PNG social200 y sitemaps sin lastmod inventado. Preferencias productivas9/9, incluidos fallos de storage y recuperación entre pestañas. Terceros publicitarios bloqueados, sin impresiones/clics simulados.
+
+Monitor público: GET200, scheduler healthy, source idle, shadow/writesResults=false/databaseWrites0 y producción not-verified. Esto prueba el endpoint y latido actual, no partidos completos ni latencia deportiva. Capturas/reportes productivos: ~/.local/state/rugbynow-integration/production/ y copia Windows .autopilot-setup/production-evidence/; antes/después revisados en docs/evidence/release-20261201/.
+
+PR20–26,28,29 y84 quedaron MERGED por su inclusión en106; PR27 se cerró con evidencia de que su head también es ancestro del merge, aunque su base dependiente no permitía marcarlo automáticamente. Se añadió evidencia de publicación a cada PR. Issue32 cerrado. Todos los11 pendientes resueltos; no quedan PR abiertos al comprobar.
+
+Autopilot0.1.57 permanece observe, Codex cuota incluida, una tarea, builder/revisor Medium y sin gastos adicionales. La pausa por cuota se respetó y se renovó automáticamente: a las23:31UTC retomó Noticias86 con un único worker; portada85 conserva cooldown hasta2/12/2026 12:59:18EST. La aprobación de106 no autoriza merges de futuros PR.
+
+Pendiente de herramientas, sin ocultar: tras adoptar recetas/verificador, pdd prove continúa Not proved porque clasifica el wrapper verify.formal_command como spec-model-only al no seguir sus procesos hijos, aunque los tests formales importan código real y las mutaciones causan aserción. No se alteró el verificador para omitir esa limitación ni se afirmó Proved. La reparación de ese reconocimiento debe revisarse separadamente sin interrumpir86. Permanecen sin acreditar vivo continuo, ingresos/entrega AdSense y métricas privadas. Noticias86 y las ligas/Sevens/campeones/estadísticas futuras no se presentan como publicados por106.
+
+Detalle de la preparación y matriz por PR: [RELEASE-2026-12-01.md](RELEASE-2026-12-01.md).

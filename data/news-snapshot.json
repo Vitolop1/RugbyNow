@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T17:08:16.680Z",
+  "generatedAt": "2026-12-01T06:07:58.618Z",
   "items": [
     {
       "id": "uar:https://uar.com.ar/las-cuatro-franquicias-argentinas-confirmaron-a-sus-entrenadores-para-el-super-rugby-americas-2027/",
@@ -246,13 +246,13 @@
     {
       "sourceId": "uar",
       "ok": true,
-      "checkedAt": "2026-11-30T17:08:16.680Z",
+      "checkedAt": "2026-12-01T06:07:58.618Z",
       "count": 12
     },
     {
       "sourceId": "espn",
       "ok": false,
-      "checkedAt": "2026-11-30T17:08:16.680Z",
+      "checkedAt": "2026-12-01T06:07:58.618Z",
       "count": 0
     }
   ]

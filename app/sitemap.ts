@@ -41,7 +41,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/news",
     "/watch",
     "/sources",
-    "/agenda",
     "/weekly",
     "/weekly/week-1",
     "/about",

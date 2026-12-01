@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+export PATH="/home/pc/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+cd /home/pc/rugbynow
+pdd autopilot status
+pdd autopilot logs
+systemctl --user list-timers --all --no-pager | grep -E "pdd-autopilot|rugbynow"

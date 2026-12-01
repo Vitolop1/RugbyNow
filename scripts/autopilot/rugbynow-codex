@@ -1,0 +1,26 @@
+#!/usr/bin/python3
+import json, os, sys, subprocess
+from pathlib import Path
+auth = Path.home() / '.codex/auth.json'
+try:
+    data = json.loads(auth.read_text())
+except Exception:
+    sys.exit('ChatGPT subscription login unavailable; personal sign-in required.')
+if data.get('auth_mode') != 'chatgpt' or data.get('OPENAI_API_KEY'):
+    sys.exit('Autopilot refuses API-key billing; use the authorized ChatGPT login.')
+env = dict(os.environ)
+for key in list(env):
+    if key in ('OPENAI_API_KEY','ANTHROPIC_API_KEY','GEMINI_API_KEY','GOOGLE_API_KEY'):
+        del env[key]
+env['PLAYWRIGHT_HOST_PLATFORM_OVERRIDE'] = 'ubuntu24.04-x64'
+if 'exec' in sys.argv[1:]:
+    # Official PDD read-only usage probe; no model call and no interpreter call.
+    module = Path.home()/'.local/lib/node_modules/@promptdriven/pdd/src/codex-limits.mjs'
+    script = 'import {readCodexLimits} from '+json.dumps(str(module))+'; const r=await readCodexLimits({command:'+json.dumps(str(Path.home()/'.local/bin/codex'))+'}); process.exit(r.state==="healthy"?0:75);'
+    try:
+        result = subprocess.run([str(Path.home()/'.local/bin/node'),'--input-type=module','-e',script],env=env,capture_output=True,timeout=20)
+    except subprocess.TimeoutExpired:
+        sys.exit('Usage limit or included allowance unavailable; no extra credits authorized. Retry later.')
+    if result.returncode:
+        sys.exit('Usage limit or included allowance unavailable; no extra credits authorized. Retry later.')
+os.execve(str(Path.home()/'.local/bin/codex'), ['codex', *sys.argv[1:]], env)

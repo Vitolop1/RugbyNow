@@ -54,7 +54,39 @@
         "needs": [
           "local-worker"
         ]
+      },
+      {
+        "id": "autopilot-discovery",
+        "name": "Bounded discovery guards and read-only live CLI audit",
+        "when": [
+          "scripts/autopilot/**"
+        ],
+        "run": "python3 scripts/autopilot/test_opportunities.py && python3 scripts/autopilot/test_progress.py && python3 scripts/autopilot/opportunities.py && python3 scripts/autopilot/progress.py",
+        "needs": [
+          "network",
+          "github-auth"
+        ]
       }
     ]
+  },
+  "autopilot": {
+    "engine": "core",
+    "mode": "observe",
+    "trust": [
+      "Vitolop1"
+    ],
+    "base": "main",
+    "label": "pdd:autopilot",
+    "runs": 1,
+    "intake": "off",
+    "decisions": "decide",
+    "report": "draft",
+    "maxRepairs": 2,
+    "quietMinutes": 45,
+    "ciStuckMinutes": 120,
+    "maxJobHours": 2,
+    "codexMultiAgent": false,
+    "strictEvidenceContract": true,
+    "ci": "github"
   }
 }

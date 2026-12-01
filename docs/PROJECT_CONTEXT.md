@@ -105,3 +105,11 @@ El dueño pidió optimizar con poco crédito y priorizar visitas y monetización
 - Cuerpo técnico de Los Pumas XV: comunicado UAR del 9/10 identifica a Contepomi como head coach y anuncia Ledesma/Edwards. Mostrar incorporaciones anunciadas como tales y restringir por disciplina; el ID compartido Argentina no autoriza mostrarlas en Seven.
 
 - PR19 publicado y refresh completo 39523515385 comprobado; calendarios y planteles nuevos persisten en el snapshot automático. El cron Cloudflare emitió informes productivos con 60 s entre 05:27:23.754 y 05:28:23.754 UTC del 21/10. Fueron idle: confirma scheduler, no un vivo deportivo ni la corrección de la irregularidad del importador principal. Mantener esta distinción al retomar. Detalle y matriz en CONTINUATION-2026-10-21.md.
+
+## Autopilot solicitado el 1/12/2026
+
+El dueño autorizó un servicio continuo en Ubuntu WSL2, con issues y PR autónomos en observe, aprobación humana antes de main y sin gastos adicionales ni operaciones destructivas productivas. La copia Linux es independiente de los checkouts Windows. Configuración y límites: WORKFLOW.md; operación y estado: docs/AUTOPILOT.md. La preparación previa sin activación ya no describe este encargo; no se autoriza auto-merge.
+
+## Dirección vigente: Product Evolution 2.0
+
+Pedido explícito del 1/12/2026: priorizar transformación visual significativa, móvil y experiencia editorial; después centro de partidos, Community con autenticación/privacidad/moderación antes de UGC, y contenido/estadísticas. Investigación recurrente de Rugbyrama, Flashscore, Sofascore, RugbyPass, ESPN, All.Rugby, Statbunker y Reddit. No basta con cambios técnicos invisibles. Identidad propia, datos confiables, observe y aprobación humana se mantienen. Roadmap vigente: ROADMAP.md; detalle y límites: docs/PRODUCT-EVOLUTION-2.0.md.

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+export PATH="/home/pc/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+systemctl --user stop rugbynow-opportunities.timer rugbynow-progress.timer
+cd /home/pc/rugbynow
+pdd autopilot stop

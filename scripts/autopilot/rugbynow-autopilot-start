@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+export PATH="/home/pc/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+cd /home/pc/rugbynow
+pdd autopilot start --mode observe --label pdd:autopilot --runs 1 --checks 1 --share 50 --agent codex --intake off --decisions decide --report draft --auto-update off
+systemctl --user enable --now rugbynow-opportunities.timer rugbynow-progress.timer

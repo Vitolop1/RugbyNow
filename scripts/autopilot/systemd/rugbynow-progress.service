@@ -1,0 +1,12 @@
+[Unit]
+Description=RugbyNOW progress and bounded nonsensitive queue promotion
+After=network-online.target
+[Service]
+Type=oneshot
+WorkingDirectory=/home/pc/rugbynow
+Environment=PATH=/home/pc/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/usr/bin/python3 /home/pc/.local/lib/rugbynow-autopilot/progress.py --promote
+TimeoutStartSec=4min
+Nice=10
+UMask=0077
+NoNewPrivileges=true

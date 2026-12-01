@@ -1,0 +1,16 @@
+[Unit]
+Description=RugbyNOW PDD 0.1.57 single subscription-only task
+After=network-online.target
+[Service]
+Type=oneshot
+WorkingDirectory=/home/pc/rugbynow
+Environment=PATH=/home/pc/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PDD_RUNTIME_URL=https://127.0.0.1:9
+Environment=NEXT_TELEMETRY_DISABLED=1
+ExecStart=/usr/bin/python3 /home/pc/.local/lib/rugbynow-autopilot/dispatch_v57.py
+TimeoutStartSec=4h
+KillMode=control-group
+Nice=10
+CPUQuota=800%
+MemoryMax=4G
+UMask=0077

@@ -1,0 +1,572 @@
+{
+  "tasks": [
+    {
+      "id": "E01",
+      "area": "visual",
+      "priority": "P0",
+      "title": "Transformar la primera pantalla de la portada con una identidad deportiva moderna",
+      "ready": true,
+      "needs": [],
+      "related": [
+        26,
+        27,
+        29,
+        84
+      ],
+      "criteria": [
+        "La portada cambia de manera apreciable en una sola entrega útil: cabecera editorial compacta, jerarquía clara del día, resultados y próximos partidos, navegación de competiciones y composición equilibrada; no se acepta únicamente retocar bordes o colores.",
+        "La agenda sigue siendo el recorrido principal. En 1440/1920 px aprovecha el ancho con regiones proporcionadas, sin vacío central ni publicidad dominante; en 390/320 px muestra contenido deportivo útil en la primera pantalla, controles táctiles de 44 px y cero desborde horizontal.",
+        "Mantiene verde propio, modos claro/oscuro consistentes, tipografía legible y formatos ES/EN/FR/IT. Conserva preferencias, filtros, favoritos, fecha/zona horaria, canónicas, anuncios existentes e IDs de partidos; no inventa LIVE, minutos, resultados ni imágenes.",
+        "Inspecciona los PR26/27/29 antes de editar. Para evitar incompatibilidades, implementa una capa visual nueva de alcance acotado con CSS Module propio, reutiliza el comportamiento existente y no reimplementa lógica propuesta por esos PR. Si un archivo compartido exige una decisión incompatible, reduce el alcance al cambio visual compatible y documenta el resto.",
+        "Incluye un prompt de pantalla y dibujo .ui.svg, pruebas de recorrido real, comparación antes/después a 1440/390 px y comprobaciones a 1920/320 px en claro/oscuro. Adjunta capturas al PR y una explicación breve del cambio visible y de lo que se conserva."
+      ]
+    },
+    {
+      "id": "E02",
+      "area": "visual",
+      "priority": "P0",
+      "title": "Convertir Noticias en una portada editorial internacional visualmente atractiva",
+      "ready": true,
+      "needs": [],
+      "related": [
+        57,
+        82
+      ],
+      "criteria": [
+        "Los titulares y noticias reales aparecen antes que los directorios extensos de fuentes y diagnósticos; el estado de cobertura sigue accesible y comprensible sin empujar todo el contenido fuera de la primera pantalla.",
+        "Presenta una noticia principal compacta y una grilla/listado editorial adaptativo con fotos de procedencia permitida, fuentes, idioma original y antigüedad real; usa fallback sobrio cuando falte una imagen autorizada.",
+        "Define estilos aislados de Noticias y no altera la portada/agenda que puede estar desarrollándose en E01. Conserva búsqueda, filtros, destinos originales y marca del idioma de cada titular; coordina con issue82 en lugar de duplicarlo.",
+        "Funciona en 1440/390/320 px, claro/oscuro, teclado y cuatro idiomas; no genera impresiones publicitarias reales en QA. Incluye capturas comparables antes/después y pruebas funcionales."
+      ]
+    },
+    {
+      "id": "E03",
+      "area": "visual",
+      "priority": "P1",
+      "title": "Rediseñar la lectura de filas de resultados y estados en vivo",
+      "ready": false,
+      "needs": [
+        "E01"
+      ],
+      "related": [
+        29,
+        34,
+        39,
+        67
+      ],
+      "criteria": [
+        "Escudos, nombres, marcador, estado observado y televisión tienen una jerarquía consistente en la agenda y acceso al partido; el marcador es fácil de localizar en escritorio y móvil sin aumentar desproporcionadamente cada fila.",
+        "Distingue visualmente NS, hora pendiente, LIVE/HT confirmado, FT y suspensión con texto accesible además de color; no calcula minutos ni estados con el reloj.",
+        "No modifica importadores ni el protocolo deportivo y conserva correcciones a cero, identidad/edición y país de televisión. Reutiliza el indicador existente de PR29 si ya está integrado; evita versiones competidoras.",
+        "Compara capturas antes/después con fixtures rotulados que cubran todos los estados, nombres largos y cuatro idiomas, más un recorrido real sobre datos disponibles. Cumple teclado, contraste, reduced motion y cero desborde."
+      ]
+    },
+    {
+      "id": "E04",
+      "area": "visual",
+      "priority": "P1",
+      "title": "Modernizar la ficha de competición como hub de calendario, tabla y equipos",
+      "ready": false,
+      "needs": [
+        "E01"
+      ],
+      "related": [
+        23,
+        61,
+        69,
+        70
+      ],
+      "criteria": [
+        "Una competición existente tiene encabezado compacto propio, edición claramente identificada y navegación visible entre calendario, clasificación y equipos sin perder contexto.",
+        "La tabla y las jornadas conservan todos los datos y su edición; el diseño mantiene nombres/escudos legibles, marcadores alineados y desplazamiento contenido cuando sea necesario.",
+        "Las ediciones incompletas y las competiciones inexistentes conservan mensajes honestos y 404. No rellena huecos con otra temporada ni fabrica estadísticas.",
+        "Incluye antes/después de una competición completa y otra parcial en escritorio/móvil y claro/oscuro, con pruebas de navegación y filtros. Reutiliza R29/R39/R40 y el trabajo del PR23."
+      ]
+    },
+    {
+      "id": "E05",
+      "area": "visual",
+      "priority": "P1",
+      "title": "Integrar publicidad y patrocinio en el nuevo diseño sin desplazar el contenido principal",
+      "ready": false,
+      "needs": [
+        "E01",
+        "E02"
+      ],
+      "related": [
+        20,
+        46,
+        47
+      ],
+      "criteria": [
+        "Los espacios existentes respetan la lectura y los controles en escritorio y móvil; un espacio sin entrega no deja un bloque desproporcionado ni provoca un salto evitable.",
+        "Conserva identificadores AdSense, una solicitud por montaje, reglas de consentimiento existentes y ausencia de anuncios ficticios; no promete entrega ni ingresos.",
+        "El acceso comercial es discreto y funcional, sin inventar audiencias, precios ni clics. La cuenta publicitaria/CMP y cualquier cambio comercial sensible siguen retenidos.",
+        "Verificación local con terceros bloqueados y cola controlada: sin entrega, entrega tardía y cambio de viewport, con capturas antes/después y medición del espacio reservado."
+      ]
+    },
+    {
+      "id": "M01",
+      "area": "match-center",
+      "priority": "P1",
+      "title": "Crear una primera ficha de partido moderna con resumen, forma reciente y TV verificados",
+      "ready": false,
+      "needs": [
+        "E01",
+        "E03"
+      ],
+      "related": [
+        34,
+        39,
+        70
+      ],
+      "criteria": [
+        "La ficha prioriza equipos, escudos, marcador/estado o inicio pendiente, competición/edición y accesos a Resumen, Forma y TV; solo muestra pestañas con contenido disponible.",
+        "Reutiliza resultados finales realmente disponibles para forma reciente y enfrentamientos, con ventana y edición explícitas; si faltan datos lo comunica en lugar de inventar cinco resultados.",
+        "Estadio, árbitro y transmisiones aparecen únicamente con evidencia existente del partido exacto; país de emisión y zona horaria siguen separados.",
+        "No agrega proveedores pagos ni cambia resultados productivos. Incluye pruebas de identidad/datos ausentes y antes/después de partido final, pendiente y observado en vivo con fixtures claramente rotulados."
+      ]
+    },
+    {
+      "id": "M02",
+      "area": "match-center",
+      "priority": "P1",
+      "title": "Mostrar formaciones verificadas y distinguir plantel de convocatoria de partido",
+      "ready": false,
+      "needs": [
+        "M01"
+      ],
+      "related": [
+        42,
+        58
+      ],
+      "criteria": [
+        "Un adaptador de lectura expone titulares, suplentes, fuente, fecha y estado de publicación para el encuentro exacto cuando existe una fuente autorizada comprobable.",
+        "El centro de partido presenta las dos formaciones de manera legible y accesible; un plantel de temporada nunca se toma como alineación ni disponibilidad.",
+        "Si no hay fuente autorizada disponible, entrega la interfaz local y el contrato verificados con fixtures propios, declara la limitación y mantiene la pestaña pública ausente; no contrata ni activa integración sensible.",
+        "Pruebas de identidad de equipos, edición, dorsales repetidos y cobertura parcial, con capturas y trazabilidad por campo."
+      ]
+    },
+    {
+      "id": "M03",
+      "area": "match-center",
+      "priority": "P1",
+      "title": "Añadir una cronología de partido y estadísticas con cobertura explícita",
+      "ready": false,
+      "needs": [
+        "M01",
+        "M02"
+      ],
+      "related": [
+        50,
+        51,
+        52
+      ],
+      "criteria": [
+        "Muestra eventos y estadísticas solo cuando su fuente autorizada corresponde al partido, edición y equipos; separa cronología parcial de completa y marcas temporales de origen/recepción.",
+        "Una corrección posterior reemplaza la observación anterior sin duplicar tries/tarjetas, conservando cero válido y sin reconstruir un reloj artificial.",
+        "No se calculan porcentajes ni totales de estadísticas ausentes ni se deduce un marcador sumando una cronología parcial; las métricas tienen etiquetas/unidades claras.",
+        "Pruebas sobre lecturas fuera de orden, eventos retirados y datos incompletos, y recorrido móvil/escritorio con capturas. Acceso privado o pago permanece retenido."
+      ]
+    },
+    {
+      "id": "M04",
+      "area": "match-center",
+      "priority": "P2",
+      "title": "Especificar cuotas informativas con fuentes autorizadas y separación comercial",
+      "ready": false,
+      "approval": true,
+      "needs": [
+        "M01"
+      ],
+      "related": [],
+      "criteria": [
+        "Documento revisable identifica fuentes autorizadas, licencia/redistribución, territorios, antigüedad y semántica de cada cuota; no presenta un catálogo como acceso validado.",
+        "El diseño distingue información de promoción y contempla ausencia o expiración. No incluye enlaces de apuestas, depósitos, afiliados, premios ni contratación.",
+        "No activa llamadas ni publica cuotas sin una autorización adicional explícita sobre la fuente e integración exactas."
+      ]
+    },
+    {
+      "id": "C01",
+      "area": "community",
+      "priority": "P1",
+      "title": "Definir el perímetro de autenticación, privacidad y moderación de RugbyNow Community",
+      "ready": false,
+      "planning": true,
+      "needs": [],
+      "related": [],
+      "criteria": [
+        "Entrega contratos y un modelo de amenazas para identidad, sesiones/revocación, roles, autorización por recurso, origen/CSRF, rate limits y protección contra spam; no habilita endpoints públicos de escritura.",
+        "Define minimización de perfil público, controles de visibilidad, eliminación/retención por decidir, bloqueo de usuarios y separación entre datos de cuenta y participación. No inventa decisiones legales del dueño.",
+        "Diseña cola de moderación, denunciar/ocultar/restaurar, auditoría de acciones y respuesta a abuso; define quién puede actuar y cómo se revisa una denuncia.",
+        "Incluye matriz de aceptación negativa y plan de pruebas contra suplantación, escalamiento de privilegios, spam, contenido hostil y acceso cruzado. Marca las decisiones y credenciales que requieren autorización antes de implementación pública."
+      ]
+    },
+    {
+      "id": "C02",
+      "area": "community",
+      "priority": "P2",
+      "title": "Prototipar el foro y comunidades por equipo o competición sin publicar contenido de usuarios",
+      "ready": false,
+      "needs": [
+        "C01",
+        "E01"
+      ],
+      "related": [],
+      "criteria": [
+        "Prototipo local o vista de preview claramente rotulada muestra foro general y comunidades de equipo/competición con navegación y estados vacíos útiles.",
+        "Usa fixtures propios identificados como demostración, sin usuarios, mensajes, reputación ni actividad falsa en producción; no añade una ruta pública de escritura.",
+        "Relaciona identidades de clubes/competiciones existentes sin mezclar disciplinas o temporadas y comprueba accesibilidad/móvil con capturas."
+      ]
+    },
+    {
+      "id": "C03",
+      "area": "community",
+      "priority": "P2",
+      "title": "Implementar cuentas y perfiles mínimos en entorno de prueba tras aprobar el contrato",
+      "ready": false,
+      "approval": true,
+      "needs": [
+        "C01"
+      ],
+      "related": [],
+      "criteria": [
+        "Tras aprobar proveedor/permisos exactos, implementa acceso, cierre de sesión, revocación y perfil mínimo en entorno de prueba; no migra producción ni habilita costos.",
+        "Los usuarios solo editan sus propios campos permitidos y los datos privados no aparecen en HTML, caché, logs ni API pública; controles servidor a servidor verificables.",
+        "Pruebas reales de autorización, sesiones inválidas y dos usuarios, además de recuperación/retención y eliminación según las decisiones aprobadas."
+      ]
+    },
+    {
+      "id": "C04",
+      "area": "community",
+      "priority": "P2",
+      "title": "Preparar publicación moderada y denuncias para foros internacionales",
+      "ready": false,
+      "approval": true,
+      "needs": [
+        "C01",
+        "C03"
+      ],
+      "related": [],
+      "criteria": [
+        "Las publicaciones pasan por reglas y roles aprobados, límites de spam y cola de revisión; estados pendiente, visible, oculto y retirado se distinguen.",
+        "Una denuncia no expone datos privados y las acciones de moderación conservan auditoría sin permitir escalamiento de privilegios; pruebas negativas de acceso cruzado.",
+        "La habilitación pública de UGC requiere autorización expresa y capacidad de moderación comprobada; idiomas y comunidades no reciben reglas inventadas por región."
+      ]
+    },
+    {
+      "id": "C05",
+      "area": "community",
+      "priority": "P2",
+      "title": "Añadir discusiones vinculadas al partido y a la noticia con moderación compartida",
+      "ready": false,
+      "approval": true,
+      "needs": [
+        "M01",
+        "C04"
+      ],
+      "related": [],
+      "criteria": [
+        "Comentarios vinculados al recurso correcto reutilizan identidad, autorización, bloqueo, denuncia y moderación del foro; no crean un segundo sistema inseguro.",
+        "La conversación permanece separada del dato deportivo/editorial y no permite que usuarios alteren resultados o contenido de la fuente.",
+        "Pruebas de recurso inexistente, usuario bloqueado, spam y contenido hostil, con UX móvil accesible. Producción retenida hasta autorización de UGC."
+      ]
+    },
+    {
+      "id": "C06",
+      "area": "community",
+      "priority": "P2",
+      "title": "Diseñar encuestas, predicciones gratuitas y reputación sin apuestas",
+      "ready": false,
+      "needs": [
+        "C01",
+        "M01"
+      ],
+      "related": [],
+      "criteria": [
+        "Define reglas revisables de voto, cierre, edición, empates y conteos sin premio monetario, dinero real, apuestas ni enlaces comerciales.",
+        "La reputación refleja participación verificable y no convierte popularidad en dato deportivo cierto; controla votos repetidos y abuso con privacidad mínima.",
+        "Primera entrega es un prototipo local rotulado y pruebas de reglas; no publica votos o participantes ficticios. Integración con cuentas públicas depende de C03/C04 y autorización."
+      ]
+    },
+    {
+      "id": "D01",
+      "area": "content",
+      "priority": "P1",
+      "title": "Ofrecer estadísticas históricas y rankings con temporada, muestra y reglas explícitas",
+      "ready": false,
+      "needs": [
+        "M01"
+      ],
+      "related": [
+        61,
+        70,
+        75
+      ],
+      "criteria": [
+        "Primera entrega útil se limita a una competición/edición con datos comprobados y muestra denominadores, cobertura y fuente; no mezcla temporadas para completar huecos.",
+        "Ranking oficial y métrica calculada están diferenciados, con regla y desempate explícitos; no se inventan posiciones por datos parciales.",
+        "La vista permite abrir equipos/jugadores reales y funciona en móvil/escritorio con pruebas de cálculo, empates, ceros y ausencia de datos."
+      ]
+    },
+    {
+      "id": "D02",
+      "area": "content",
+      "priority": "P1",
+      "title": "Presentar videos oficiales y highlights con procedencia y derechos conocidos",
+      "ready": false,
+      "needs": [
+        "E02"
+      ],
+      "related": [
+        41,
+        54
+      ],
+      "criteria": [
+        "Una lista pequeña de videos usa canales oficiales exactos y procedencia verificada; cada registro diferencia highlight, emisión y directorio.",
+        "Respeta consentimiento y carga diferida; no elude restricciones geográficas ni asume permiso por encontrar un video público. El enlace original sigue disponible si no hay embed autorizado.",
+        "La edición elimina enlaces rotos sin inventar sustituciones; pruebas sobre fuente, territorio, disponibilidad y layout móvil, con capturas."
+      ]
+    },
+    {
+      "id": "D03",
+      "area": "content",
+      "priority": "P1",
+      "title": "Integrar un panel visible de clubes seguidos sin exigir cuenta",
+      "ready": false,
+      "needs": [
+        "E01"
+      ],
+      "related": [
+        66,
+        75,
+        84
+      ],
+      "criteria": [
+        "Reutiliza las preferencias y el seguimiento de clubes/competiciones existentes para mostrar partidos y noticias realmente relacionados, con un estado inicial útil.",
+        "No promete sincronización entre dispositivos ni requiere cuenta; funciona durante la sesión si falla el almacenamiento y respeta los cambios de PR84.",
+        "Pruebas de identidades homónimas, ausencia de favoritos, almacenamiento bloqueado y filtros, con capturas comparables y cuatro idiomas."
+      ]
+    },
+    {
+      "id": "D04",
+      "area": "content",
+      "priority": "P2",
+      "title": "Diseñar notificaciones opt-in con controles y sin permisos anticipados",
+      "ready": false,
+      "approval": true,
+      "needs": [
+        "D03",
+        "C01"
+      ],
+      "related": [
+        73,
+        75
+      ],
+      "criteria": [
+        "Especifica eventos verificables, consentimiento, horarios, frecuencia y revocación; no envía notificaciones por un resultado o minuto inferido.",
+        "La primera entrega explica la utilidad antes de pedir permiso y permite seguir usando el sitio sin aceptarlo; no instala proveedores ni solicita suscripciones públicas.",
+        "Prueba local de permiso denegado, revocación y datos viejos. El proveedor/costo y la habilitación pública requieren autorización expresa."
+      ]
+    },
+    {
+      "id": "G01",
+      "area": "growth",
+      "priority": "P1",
+      "title": "Definir una medición de calidad visual y utilidad con datos y límites honestos",
+      "ready": false,
+      "needs": [
+        "E01",
+        "E02"
+      ],
+      "related": [
+        72,
+        75,
+        81
+      ],
+      "criteria": [
+        "Compara antes/después de portada y noticias con condiciones repetibles: primera pantalla útil, tareas completadas, accesibilidad, peso y tiempos locales.",
+        "No presenta pruebas sintéticas como Core Web Vitals o crecimiento real. Las métricas privadas necesitan acceso autorizado y muestran período, muestra y consentimiento.",
+        "La evolución visual tiene presupuesto de rendimiento y un procedimiento de rollback por PR, sin publicar automáticamente ni modificar Analytics o consentimiento sin contrato."
+      ]
+    },
+    {
+      "id": "R31",
+      "area": "visual",
+      "priority": "P1",
+      "title": "Teclado y foco de navegación",
+      "ready": false,
+      "needs": [
+        "E01",
+        "E02"
+      ],
+      "related": []
+    },
+    {
+      "id": "R32",
+      "area": "visual",
+      "priority": "P1",
+      "title": "Estados vacíos y carga",
+      "ready": false,
+      "needs": [
+        "E01",
+        "E02"
+      ],
+      "related": []
+    },
+    {
+      "id": "R33",
+      "area": "visual",
+      "priority": "P1",
+      "title": "Búsqueda coherente",
+      "ready": false,
+      "needs": [
+        "E01",
+        "E02"
+      ],
+      "related": []
+    },
+    {
+      "id": "R34",
+      "area": "visual",
+      "priority": "P1",
+      "title": "Filtros compartibles",
+      "ready": false,
+      "needs": [
+        "E01",
+        "E02"
+      ],
+      "related": []
+    },
+    {
+      "id": "R37",
+      "area": "visual",
+      "priority": "P1",
+      "title": "Densidad y legibilidad móvil",
+      "ready": false,
+      "needs": [
+        "E01",
+        "E02"
+      ],
+      "related": []
+    },
+    {
+      "id": "N-LANG",
+      "area": "visual",
+      "priority": "P1",
+      "title": "Idioma original de titulares accesibles",
+      "ready": false,
+      "needs": [
+        "E01",
+        "E02"
+      ],
+      "related": []
+    }
+  ],
+  "issues": {
+    "E01": {
+      "number": 85,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/85"
+    },
+    "E02": {
+      "number": 86,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/86"
+    },
+    "E03": {
+      "number": 87,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/87"
+    },
+    "E04": {
+      "number": 88,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/88"
+    },
+    "E05": {
+      "number": 89,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/89"
+    },
+    "M01": {
+      "number": 90,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/90"
+    },
+    "M02": {
+      "number": 91,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/91"
+    },
+    "M03": {
+      "number": 92,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/92"
+    },
+    "M04": {
+      "number": 93,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/93"
+    },
+    "C01": {
+      "number": 94,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/94"
+    },
+    "C02": {
+      "number": 95,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/95"
+    },
+    "C03": {
+      "number": 96,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/96"
+    },
+    "C04": {
+      "number": 97,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/97"
+    },
+    "C05": {
+      "number": 98,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/98"
+    },
+    "C06": {
+      "number": 99,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/99"
+    },
+    "D01": {
+      "number": 100,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/100"
+    },
+    "D02": {
+      "number": 101,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/101"
+    },
+    "D03": {
+      "number": 102,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/102"
+    },
+    "D04": {
+      "number": 103,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/103"
+    },
+    "G01": {
+      "number": 104,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/104"
+    },
+    "R31": {
+      "number": 62,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/62"
+    },
+    "R32": {
+      "number": 63,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/63"
+    },
+    "R33": {
+      "number": 64,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/64"
+    },
+    "R34": {
+      "number": 65,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/65"
+    },
+    "R37": {
+      "number": 67,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/67"
+    },
+    "N-LANG": {
+      "number": 82,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/82"
+    }
+  }
+}

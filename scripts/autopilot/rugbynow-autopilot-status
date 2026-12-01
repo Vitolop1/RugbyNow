@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+export PATH="/home/pc/.local/bin:/usr/local/bin:/usr/bin:/bin"
+cd /home/pc/rugbynow
+/home/pc/.local/bin/node /home/pc/.local/lib/pdd-next/node_modules/@promptdriven/pdd/bin/pdd.mjs autopilot status --json
+systemctl --user status rugbynow-pdd-v57.service --no-pager -n 8 || true

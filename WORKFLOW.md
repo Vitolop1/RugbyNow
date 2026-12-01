@@ -1,0 +1,71 @@
+---
+mode: observe
+allow_same_family_in_observe: true
+base: main
+label: pdd:autopilot
+max_concurrent: 1
+max_turns: 12
+timeout_minutes: 30
+max_cost_usd: 1
+max_repair_rounds: 1
+verify_command: "npm test && npm run typecheck && pdd lint --diff && pdd test --target code && pdd prove --base origin/main"
+merge_strategy: merge-queue
+trusted_users: ["Vitolop1"]
+protected_paths:
+  - .github/**
+  - AGENTS.md
+  - WORKFLOW.md
+  - pdd.json
+  - package.json
+  - package-lock.json
+  - supabase/**
+  - data/**
+  - scripts/autopilot/**
+  - next.config.ts
+  - wrangler.jsonc
+  - custom-worker.ts
+  - scripts/sync-*
+  - scripts/update-*
+  - scripts/export-*
+  - scripts/rebuild-*
+  - scripts/local-*
+  - tools/dev-dashboard/**
+  - scripts/verify-*
+  - tests/**
+  - .env*
+  - .dev.vars*
+hooks:
+  after_create: "npm ci --prefer-offline --no-audit --no-fund"
+  before_remove: ""
+providers:
+  default: codex
+  reviewer: codex
+  codex:
+    family: openai
+    cmd: ["/home/pc/.local/bin/rugbynow-codex", "exec", "--json", "--dangerously-bypass-approvals-and-sandbox", "-c", "model_reasoning_effort=\"medium\"", "-c", "features.multi_agent=false", "-"]
+    read_only_cmd: ["/home/pc/.local/bin/rugbynow-codex", "exec", "--sandbox", "read-only", "--ephemeral", "-c", "model_reasoning_effort=\"medium\"", "-"]
+    prompt_via: stdin
+    account_pool: none
+---
+
+# RugbyNOW: PDD Autopilot 0.1.57
+
+WORKFLOW.md de origin/main es la configuración ejecutable del motor 0.1.57. pdd.json conserva las recetas PDD y el historial de configuración 0.1.56, cuyo timer permanece detenido. No mezclar sus comandos ni reiniciar su reserva huérfana.
+
+## Ejecución y cuota
+
+Una tarea de IA simultánea, una reparación por entrega, treinta minutos por etapa y Medium habitual para implementación y revisión. High requiere una justificación de complejidad y un cambio explícito revisado; no es el valor predeterminado. Builder y revisor son sesiones independientes de Codex. Antigravity y Claude siguen instalados y excluidos.
+
+Solo se permite autenticación ChatGPT y cuota incluida. El wrapper rechaza API keys, créditos adicionales, saldo distinto de cero o estado desconocido. Revisa la cuota antes de cada etapa y cada treinta segundos durante la ejecución; al llegar al 95% detiene únicamente su proceso y pausa hasta renovación. No compra créditos, no usa resets ni cuentas alternativas. PDD Cloud facturable queda inaccesible mediante un origen loopback sin servicio. El campo max_cost_usd es un límite técnico obligatorio del esquema, no autorización de facturación; nunca sustituye esos bloqueos.
+
+El dispatcher y un lock global impiden IA paralela, incluso para investigación. Tick cada diez minutos; pausas de cuota guardadas en disco, sin repetir llamadas mientras están vigentes. Descubrimiento IA como máximo quincenal; probes, tablero y promoción son deterministas. Métricas de tokens se conservan cuando el proveedor las informa; no equivalen a un costo monetario exacto.
+
+## Cola y producto
+
+Comenzar con Noticias #86. Conservar #85 retenida hasta el 2/12/2026 a las 12:59:18 America/New_York, sin borrar su historial. PR84 queda pendiente hasta aclarar la posible regresión; no reclamar issue32. El roadmap completo permanece en ROADMAP.md y docs/PRODUCT-EVOLUTION-2.0.md. No duplicar PR existentes ni cambios activos.
+
+## Calidad y publicación
+
+Prompt propietario e historia antes de implementación; RED→GREEN para defectos, pruebas nativas, TypeScript, lint, escenarios PDD contra código y prove. No debilitar criterios ni sustituir un Not proved por PASS. Builds según alcance. Para cambios visuales: antes/después, 1440/390 px, claro/oscuro, cuatro idiomas y Playwright con publicidad externa bloqueada. Usar datos e imágenes autorizados y no inventar resultados, minutos, transmisiones ni actividad de usuarios.
+
+Observe obligatorio. Ningún PR futuro se integra automáticamente; el dueño conserva aprobación de main, publicaciones e integraciones sensibles. La autorización de integración de PR105 es excepcional para esa revisión. Sin escrituras destructivas en producción, gastos adicionales, nuevas cuentas, UGC público o apuestas por inferencia. No modificar el checkout Windows original.

@@ -1,0 +1,9 @@
+[Unit]
+Description=RugbyNOW daily audit and weekly opportunity research
+[Timer]
+OnCalendar=*-*-* 09:15:00 America/New_York
+RandomizedDelaySec=20min
+Persistent=true
+Unit=rugbynow-opportunities.service
+[Install]
+WantedBy=timers.target

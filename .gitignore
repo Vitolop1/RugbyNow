@@ -53,3 +53,7 @@ next-env.d.ts
 /logs/provider-validation/
 /.pdd/
 /.local-qa/
+
+/reports/autopilot/
+
+/scripts/autopilot/__pycache__/

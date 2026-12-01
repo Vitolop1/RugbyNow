@@ -1,0 +1,36 @@
+#!/usr/bin/python3
+"""Keep WSL attached; recover due ticks without re-enabling stopped automation."""
+import fcntl
+import json
+import os
+from pathlib import Path
+import subprocess
+import time
+
+home = Path.home()
+os.environ.setdefault('XDG_RUNTIME_DIR','/run/user/'+str(os.getuid()))
+os.environ.setdefault('DBUS_SESSION_BUS_ADDRESS','unix:path='+os.environ['XDG_RUNTIME_DIR']+'/bus')
+root = home/'rugbynow'
+state = home/'.local/state/rugbynow-opportunities'
+state.mkdir(parents=True,exist_ok=True)
+with (state/'wsl-keepalive.lock').open('a') as lock:
+    try:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    except BlockingIOError:
+        raise SystemExit(0)
+    while True:
+        try:
+            config = json.loads((root/'pdd.json').read_text()).get('autopilot',{})
+            saved = json.loads((home/'.local/state/pdd/autopilot/04eff1f0509b5191b7eb.json').read_text())
+            marker = state/'last-recovery-tick.json'
+            previous = json.loads(marker.read_text()).get('at',0) if marker.exists() else 0
+            (state/'recovery-status.json').write_text(json.dumps({'checkedAt':time.time(),'autopilotEnabled':saved.get('enabled') is True,'observe':config.get('mode')=='observe'})+'\n')
+            if saved.get('enabled') is True and saved.get('repo')=='Vitolop1/RugbyNow' and saved.get('mode')=='observe' and config.get('mode')=='observe' and time.time()-previous>=600:
+                active = subprocess.run(['systemctl','--user','is-active','pdd-autopilot-04eff1f0509b5191b7eb.timer'],capture_output=True)
+                if active.returncode==0:
+                    result = subprocess.run(['systemctl','--user','start','pdd-autopilot-04eff1f0509b5191b7eb.service'],timeout=90,capture_output=True)
+                    if result.returncode==0:
+                        marker.write_text(json.dumps({'at':time.time()})+'\n')
+        except (FileNotFoundError,ValueError,subprocess.TimeoutExpired):
+            pass
+        time.sleep(60)

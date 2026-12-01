@@ -96,6 +96,8 @@ El control del navegador volvió a estar disponible el 20 de octubre de 2026. Se
 
 Actualizar este contexto cuando el dueño cambie una preferencia duradera o aparezca una lección demostrada; actualizar la documentación técnica cuando cambie el funcionamiento. Conservar decisiones actuales, referencias útiles y pendientes concretos, sin secretos, transcripciones completas ni registros redundantes por turno. No guardar inferencias como preferencias confirmadas. El pedido de recordar contexto no concede permisos permanentes para compras, publicación de cualquier cambio, mensajes ni trabajos en segundo plano.
 
+Para repetir una línea base operativa, usar `npm run audit:health`; alcance, umbrales y limitaciones en `docs/OPERATIONAL-HEALTH.md`. Separar métricas públicas de cuentas privadas y conteos del snapshot de consultas directas a la base. Un run verde no acredita éxito de cada fuente: revisar el estado individual de feeds. Una consulta HTTP 200 tampoco acredita parámetros válidos; los IDs deben validarse completos, sin aceptar prefijos numéricos como hace `parseInt`.
+
 ## Prioridad de tráfico y publicidad real
 
 Pedido del 21/10: priorizar tráfico orgánico y publicidad, trabajar con muestras representativas y consumo eficiente. Preferir menos páginas útiles a miles de fichas repetidas. Los cambios de esta etapa requieren una rama y PR para revisión del dueño: no hacer merge ni publicar código automáticamente, aunque existan autorizaciones de etapas anteriores. Métricas privadas de Google fuera de Git. Ver docs/TRAFFIC-MONETIZATION.md para decisiones, consentimiento publicitario, medición e indexación.

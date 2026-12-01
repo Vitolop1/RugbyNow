@@ -21,6 +21,15 @@ protected_paths:
   - supabase/**
   - data/**
   - scripts/autopilot/**
+  - next.config.ts
+  - wrangler.jsonc
+  - custom-worker.ts
+  - scripts/sync-*
+  - scripts/update-*
+  - scripts/export-*
+  - scripts/rebuild-*
+  - scripts/local-*
+  - tools/dev-dashboard/**
   - scripts/verify-*
   - tests/**
   - .env*

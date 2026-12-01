@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import top14 from '../data/top14-calendar.json';
+import currentSnapshot from '../data/supabase-snapshot.json';
+import recordedTop14 from './fixtures/top14-calendar-2026-10-21.json';
 import squads from '../data/team-squads.json';
 import institutions from '../data/club-information.json';
 import {parseProD2CalendarRound,validateProD2Calendar} from '../lib/proD2Calendar';
@@ -21,9 +23,13 @@ import {getCoverageInventory} from '../lib/coverage';
 import {getTeamPageData} from '../lib/teamPageData';
 
 const source=fs.readFileSync('tests/fixtures/top14-j7.html','utf8');
-test('Top 14 official calendar contains all 182 regular fixtures and keeps 119 unconfirmed dates',()=>{
+test('Top 14 preserves the recorded October uncertainty and validates the refreshable complete calendar',()=>{
+ validateProD2Calendar(recordedTop14.fixtures,'fr-top14');
+ assert.equal(recordedTop14.fixtures.length,182);
+ assert.equal(recordedTop14.fixtures.filter(m=>!m.date).length,119);
  validateProD2Calendar(top14.fixtures,'fr-top14');
- assert.equal(top14.fixtures.length,182);assert.equal(top14.fixtures.filter(m=>!m.date).length,119);
+ assert.equal(top14.fixtures.length,182);
+ assert.ok(top14.fixtures.every(m=>!m.startsAt||!!m.date));
  const round=parseProD2CalendarRound(source,'2026/2027',7,'fr-top14');assert.equal(round.length,7);
  assert.equal(round.find(m=>m.homeSlug==='stade-rochelais')?.startsAt,'2026-10-25T20:05:00.000Z');
  assert.throws(()=>parseProD2CalendarRound(source,'2025/2026',7,'fr-top14'));
@@ -52,11 +58,23 @@ test('season squads use an explicit source edition, preserve all 30 identities a
  assert.equal(getTeamPageData('argentina','rugby-sevens')?.staff,null);
  assert.throws(()=>validateSquadIdentities([squads.squads[0],{...squads.squads[0],teamSlug:'another-club'}] as TeamSquad[]));
 });
-test('URBA all 26 rounds reconcile to official team statistics and retain 70 previously missing results',()=>{
+test('URBA all 26 rounds reconcile to official team statistics and preserve results as database IDs are resolved',()=>{
  const calendar=parseUrbaCalendar(urbaSource);assert.equal(calendar.fixtures.length,182);
- const resolved=getUrbaCalendarData();assert.equal(resolved.matches.filter(m=>m.id<0).length,70);
+ const resolved=getUrbaCalendarData();assert.equal(resolved.matches.length,182);
+ for(const fixture of calendar.fixtures){
+  const match=resolved.matches.find(m=>m.home_team.slug===fixture.homeSlug&&m.away_team.slug===fixture.awaySlug)!;
+  assert.ok(match,'every official fixture must remain present');
+  assert.deepEqual([match.match_date,match.round,match.home_score,match.away_score],[fixture.date,fixture.round,fixture.homeScore,fixture.awayScore]);
+  assert.ok(Number.isSafeInteger(match.id)&&match.id!==0);
+ }
  const fallback=getSnapshotLeagueData('ar-urba-top14','2026-10-21',null,true,'2026')!;
- assert.equal(fallback.matches.length,184);assert.ok(fallback.matches.some(m=>m.match_date==='2026-03-14'));
+ const competition=currentSnapshot.competitions.find(c=>c.slug==='ar-urba-top14')!;
+ const season=currentSnapshot.seasons.find(s=>s.competition_id===competition.id&&s.name==='2026')!;
+ const postseason=currentSnapshot.matches.filter(m=>m.season_id===season.id&&m.match_date>'2026-10-17');
+ assert.equal(fallback.matches.filter(m=>m.match_date<='2026-10-17').length,182);
+ assert.equal(fallback.matches.length,182+postseason.length);
+ for(const match of postseason)assert.ok(fallback.matches.some(row=>row.id===match.id),'each stored postseason fixture must survive');
+ assert.ok(fallback.matches.some(m=>m.match_date==='2026-03-14'));
  assert.equal(new Set(resolved.matches.map(m=>m.id)).size,182);
  assert.ok(resolved.matches.every(m=>m.status==='FT'&&m.home_team.id>0&&m.away_team.id>0));
  const match=resolved.matches.find(m=>m.round===26&&m.home_team.slug==='alumni')!;

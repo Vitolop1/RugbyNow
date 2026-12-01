@@ -1,0 +1,118 @@
+{
+  "entry_path": "prompts/sitemap-dates.prompt.md",
+  "initial_world": {},
+  "steps": [
+    {
+      "id": "observation-not-edit",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"observedAt\":\"2026-12-01T12:00:00Z\"}"
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "{}\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "{}\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "known-edit",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/lastModified"
+        ],
+        "stdin": "{\"modifiedAt\":\"2026-11-30T10:00:00Z\"}"
+      },
+      "checks": {
+        "3": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "\"2026-11-30T10:00:00.000Z\"\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "impossible-edit",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"modifiedAt\":\"2026-02-30T10:00:00Z\"}"
+      },
+      "checks": {
+        "3": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "{}\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "later-check",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"observedAt\":\"2026-12-02T12:00:00Z\"}"
+      },
+      "checks": {
+        "4": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "{}\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

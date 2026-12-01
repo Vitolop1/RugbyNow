@@ -1,0 +1,310 @@
+{
+  "entry_path": "prompts/lnr-broadcast-integrity.prompt.md",
+  "initial_world": {},
+  "steps": [
+    {
+      "id": "published-schedule",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"season\":\"2026-2027\",\"date\":\"22/10\",\"time\":\"21h00\"}"
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "\"2026-10-22T19:00:00.000Z\"\n"
+          ],
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "exact-french-provider",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/providers/0/name"
+        ],
+        "stdin": "{\"op\":\"lookup\",\"query\":{\"competitionSlug\":\"fr-pro-d2\",\"home\":\"Montauban\",\"away\":\"Oyonnax\",\"startsAt\":\"2026-10-22T19:00:00Z\",\"country\":\"FR\"},\"listings\":[{\"id\":\"lnr-12068-fr\",\"competitionSlug\":\"fr-pro-d2\",\"season\":\"2026-2027\",\"home\":\"Montauban\",\"away\":\"Oyonnax\",\"startsAt\":\"2026-10-22T19:00:00.000Z\",\"country\":\"FR\",\"providerIds\":[\"canal-plus-sport\"],\"sourceName\":\"Ligue Nationale de Rugby\",\"sourceUrl\":\"https://prod2.lnr.fr/feuille-de-match/2026-2027/j8/12068-montauban-oyonnax\",\"checkedAt\":\"2026-10-20T12:00:00.000Z\"}]}"
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "\"CANAL+ SPORT\"\n"
+          ],
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "country-does-not-grant-rights",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"op\":\"lookup\",\"query\":{\"competitionSlug\":\"fr-pro-d2\",\"home\":\"Montauban\",\"away\":\"Oyonnax\",\"startsAt\":\"2026-10-22T19:00:00Z\",\"country\":\"AR\"},\"listings\":[{\"id\":\"lnr-12068-fr\",\"competitionSlug\":\"fr-pro-d2\",\"season\":\"2026-2027\",\"home\":\"Montauban\",\"away\":\"Oyonnax\",\"startsAt\":\"2026-10-22T19:00:00.000Z\",\"country\":\"FR\",\"providerIds\":[\"canal-plus-sport\"],\"sourceName\":\"Ligue Nationale de Rugby\",\"sourceUrl\":\"https://prod2.lnr.fr/feuille-de-match/2026-2027/j8/12068-montauban-oyonnax\",\"checkedAt\":\"2026-10-20T12:00:00.000Z\"}]}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "null\n"
+          ],
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "opponent-does-not-grant-rights",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"op\":\"lookup\",\"query\":{\"competitionSlug\":\"fr-pro-d2\",\"home\":\"Brive\",\"away\":\"Oyonnax\",\"startsAt\":\"2026-10-22T19:00:00Z\",\"country\":\"FR\"},\"listings\":[{\"id\":\"lnr-12068-fr\",\"competitionSlug\":\"fr-pro-d2\",\"season\":\"2026-2027\",\"home\":\"Montauban\",\"away\":\"Oyonnax\",\"startsAt\":\"2026-10-22T19:00:00.000Z\",\"country\":\"FR\",\"providerIds\":[\"canal-plus-sport\"],\"sourceName\":\"Ligue Nationale de Rugby\",\"sourceUrl\":\"https://prod2.lnr.fr/feuille-de-match/2026-2027/j8/12068-montauban-oyonnax\",\"checkedAt\":\"2026-10-20T12:00:00.000Z\"}]}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "null\n"
+          ],
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "nearby-time-does-not-grant-rights",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"op\":\"lookup\",\"query\":{\"competitionSlug\":\"fr-pro-d2\",\"home\":\"Montauban\",\"away\":\"Oyonnax\",\"startsAt\":\"2026-10-22T19:04:18Z\",\"country\":\"FR\"},\"listings\":[{\"id\":\"lnr-12068-fr\",\"competitionSlug\":\"fr-pro-d2\",\"season\":\"2026-2027\",\"home\":\"Montauban\",\"away\":\"Oyonnax\",\"startsAt\":\"2026-10-22T19:00:00.000Z\",\"country\":\"FR\",\"providerIds\":[\"canal-plus-sport\"],\"sourceName\":\"Ligue Nationale de Rugby\",\"sourceUrl\":\"https://prod2.lnr.fr/feuille-de-match/2026-2027/j8/12068-montauban-oyonnax\",\"checkedAt\":\"2026-10-20T12:00:00.000Z\"}]}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "null\n"
+          ],
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "unpublished-schedule",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"season\":\"2026-2027\",\"date\":\"22/10\",\"time\":\"\"}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "null\n"
+          ],
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "dst-gap-is-unconfirmed",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"season\":\"2025-2026\",\"date\":\"29/03\",\"time\":\"02h30\"}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "null\n"
+          ],
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "dst-overlap-is-unconfirmed",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"season\":\"2026-2027\",\"date\":\"25/10\",\"time\":\"02h30\"}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "null\n"
+          ],
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "withdraw-only-identified-round",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/0/id"
+        ],
+        "stdin": "{\"op\":\"replace\",\"previous\":[{\"id\":\"lnr-12068-fr\",\"competitionSlug\":\"fr-pro-d2\",\"season\":\"2026-2027\",\"home\":\"Montauban\",\"away\":\"Oyonnax\",\"startsAt\":\"2026-10-22T19:00:00.000Z\",\"country\":\"FR\",\"providerIds\":[\"canal-plus-sport\"],\"sourceName\":\"Ligue Nationale de Rugby\",\"sourceUrl\":\"https://prod2.lnr.fr/feuille-de-match/2026-2027/j8/12068-montauban-oyonnax\",\"checkedAt\":\"2026-10-20T12:00:00.000Z\"},{\"id\":\"other-round\",\"competitionSlug\":\"fr-pro-d2\",\"season\":\"2026-2027\",\"home\":\"Montauban\",\"away\":\"Oyonnax\",\"startsAt\":\"2026-10-22T19:00:00.000Z\",\"country\":\"FR\",\"providerIds\":[\"canal-plus-sport\"],\"sourceName\":\"Ligue Nationale de Rugby\",\"sourceUrl\":\"https://prod2.lnr.fr/feuille-de-match/2026-2027/j9/12068-montauban-oyonnax\",\"checkedAt\":\"2026-10-20T12:00:00.000Z\"}],\"round\":{\"competitionSlug\":\"fr-pro-d2\",\"season\":\"2026-2027\",\"round\":8,\"listings\":[]}}"
+      },
+      "checks": {
+        "3": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "\"other-round\"\n"
+          ],
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "invalid-refresh-rejected",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"op\":\"replace\",\"previous\":[{\"id\":\"lnr-12068-fr\",\"competitionSlug\":\"fr-pro-d2\",\"season\":\"2026-2027\",\"home\":\"Montauban\",\"away\":\"Oyonnax\",\"startsAt\":\"2026-10-22T19:00:00.000Z\",\"country\":\"FR\",\"providerIds\":[\"canal-plus-sport\"],\"sourceName\":\"Ligue Nationale de Rugby\",\"sourceUrl\":\"https://prod2.lnr.fr/feuille-de-match/2026-2027/j8/12068-montauban-oyonnax\",\"checkedAt\":\"2026-10-20T12:00:00.000Z\"}],\"round\":{\"competitionSlug\":\"fr-pro-d2\",\"season\":\"2026-2027\",\"round\":0,\"listings\":[]}}"
+      },
+      "checks": {
+        "4": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/stderr",
+            "=",
+            "Invalid LNR broadcast round\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            1
+          ]
+        ]
+      }
+    }
+  ]
+}

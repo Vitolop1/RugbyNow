@@ -34,13 +34,11 @@ const CORE_PATHS = [
 
 export function GET() {
   const siteUrl = getSiteUrl();
-  const lastModified = new Date().toISOString();
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${CORE_PATHS.map(
   (path) => `  <url>
     <loc>${siteUrl}${path}</loc>
-    <lastmod>${lastModified}</lastmod>
   </url>`
 ).join("\n")}
 </urlset>`;

@@ -1,0 +1,87 @@
+{
+  "entry_path": "prompts/news-sources.prompt.md",
+  "initial_world": {},
+  "steps": [
+    {
+      "id": "all-markets",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/markets"
+        ],
+        "stdin": "{}"
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"AR\",\"global\",\"ENG\",\"FR\",\"ZA\",\"IT\",\"IE\",\"AU\",\"NZ\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "directory-only",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/directories/6/kind",
+          "/directories/7/kind",
+          "/directories/8/kind"
+        ],
+        "stdin": "{}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"directory\",\"directory\",\"directory\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "native-language",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/sources/3/language",
+          "/sources/5/language"
+        ],
+        "stdin": "{}"
+      },
+      "checks": {
+        "3": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"fr\",\"it\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

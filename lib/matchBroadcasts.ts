@@ -68,8 +68,8 @@ export type MatchTelevision = {
   checkedAt: string;
 };
 
-export function getConfirmedMatchRound(query: Omit<MatchBroadcastQuery, "country">): number | null {
-  const listing = getConfirmedMatchBroadcasts({ ...query, country: "FR" });
+export function getConfirmedMatchRound(query: Omit<MatchBroadcastQuery, "country">, listings?: readonly ConfirmedMatchBroadcast[]): number | null {
+  const listing = getConfirmedMatchBroadcasts({ ...query, country: "FR" }, listings);
   if (!listing) return null;
   const round = new URL(listing.sourceUrl).pathname.match(/\/feuille-de-match\/\d{4}-\d{4}\/j(\d+)\//);
   return round ? Number(round[1]) : null;

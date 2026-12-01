@@ -1,0 +1,269 @@
+{
+  "entry_path": "prompts/official-watch-directory.prompt.md",
+  "initial_world": {},
+  "steps": [
+    {
+      "id": "france-official-source",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/0/name",
+          "/0/sourceUrl",
+          "/0/checkedAt"
+        ],
+        "stdin": "{\"country\":\"FR\"}"
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"CANAL+\",\"https://www.canalplus.com/sport/rugby\",\"2026-12-01T05:16:53.000Z\"]\n"
+          ],
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "argentina-directory",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/0/id"
+        ],
+        "stdin": "{\"country\":\"AR\"}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "\"disney-plus-ar\"\n"
+          ],
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "british-directory",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/0/id"
+        ],
+        "stdin": "{\"country\":\"GB\"}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "\"tnt-sports-gb\"\n"
+          ],
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "us-directory",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/0/id"
+        ],
+        "stdin": "{\"country\":\"US\"}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "\"peacock-us\"\n"
+          ],
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "italian-directory",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/0/id"
+        ],
+        "stdin": "{\"country\":\"IT\"}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "\"now-it\"\n"
+          ],
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "other-countries-only-international",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/0/id",
+          "/1/id",
+          "/2/id"
+        ],
+        "stdin": "{\"country\":\"other\"}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"rugbypass-tv\",\"rugby-europe-tv\",\"six-nations-watch\"]\n"
+          ],
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "directory-does-not-confirm-a-match",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/0/matchAvailability"
+        ],
+        "stdin": "{\"country\":\"FR\"}"
+      },
+      "checks": {
+        "3": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "\"unverified\"\n"
+          ],
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "changing-country-still-unverified",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/0/matchAvailability",
+          "/1/matchAvailability",
+          "/2/matchAvailability",
+          "/3/matchAvailability"
+        ],
+        "stdin": "{\"country\":\"US\"}"
+      },
+      "checks": {
+        "4": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"unverified\",\"unverified\",\"unverified\",\"unverified\"]\n"
+          ],
+          [
+            "result",
+            "/stderr",
+            "=",
+            ""
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -315,6 +315,16 @@ html.theme-light{--rn-accent:#246d3e}html.theme-dark{--rn-accent:#b4e678}
 html.theme-light .rn-advertise-contact{color:white!important}
 .rn-format-rail{width:120px;height:240px;display:grid;place-items:center;border:1px solid var(--rn-border);color:var(--rn-accent);background:var(--rn-surface-soft);margin:20px auto;font-size:14px;font-weight:700}.rn-format-banner{height:90px;display:grid;place-items:center;border:1px solid var(--rn-border);color:var(--rn-accent);background:var(--rn-surface-soft);margin:20px;font-weight:800;letter-spacing:1.5px}
 .rn-sports-content .rn-news-card{grid-template-columns:112px minmax(0,1fr)}
+.rn-news-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(180px,1.2fr);gap:8px}
+.rn-news-controls select,.rn-news-controls input{width:100%;min-width:0;min-height:40px}
+.rn-news-directory>summary,.rn-news-health>summary{padding:11px 13px;cursor:pointer;font-size:13px;font-weight:700}
+.rn-news-directory .rn-source-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:0 12px 12px;margin:0}
+.rn-news-directory .rn-source-links a{display:block;min-width:0;padding:7px 8px;line-height:1.5;font-size:12px;border-radius:3px}
+.rn-news-directory .rn-source-links small{font-size:10px;color:var(--rn-text-muted)}
+.rn-news-health ul{display:grid;gap:8px;margin:0;padding:0 13px 13px;list-style:none}
+.rn-news-health li{font-size:12px;line-height:1.55;border-top:1px solid var(--rn-border);padding-top:7px}
+.rn-news-health li small{display:block;color:var(--rn-text-muted);font-size:11px}
+@media(max-width:600px){.rn-news-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.rn-news-controls input{grid-column:1/-1}.rn-news-directory .rn-source-links{grid-template-columns:minmax(0,1fr)}}
 html.theme-rugby .rn-table-source a,html.theme-rugby .rn-league-tools>a,html.theme-rugby .rn-news-source{color:var(--rn-accent)!important}
 html.theme-rugby .rn-compact [class*="text-emerald-"],html.theme-rugby .rn-compact [class*="text-green-"],html.theme-rugby .rn-compact [class*="text-lime-"]{color:var(--rn-accent)!important}
 html.theme-rugby .rn-theme-swatch.rn-swatch-rugby{background:#0d402f;border-color:#3f6a4b}html.theme-rugby .rn-swatch-rugby>i{background:#072b20}html.theme-rugby .rn-swatch-rugby b{background:#2f6546}
@@ -385,6 +395,7 @@ span.rn-rugby-loader>svg{width:100px;height:89px}span.rn-rugby-small>svg{width:2
 @media(max-width:600px){.rn-programme-channels{padding:6px}.rn-programme-channels a{font-size:9px;gap:4px}.rn-programme-channels img{width:20px!important;height:15px!important}}
 
 /* Only real delivered ads occupy inventory; no house/sample creative. */
+.rn-watch-directory .rn-directory-row>.rn-status-warning{color:#6b4600;background:#fff3cd}
 .rn-ad-placement[hidden]{display:none!important}.rn-ad-rail:has(>.rn-ad-placement[hidden]){display:none}.rn-sports-grid:has(>.rn-ad-rail>.rn-ad-placement[hidden]){grid-template-columns:210px minmax(0,1fr)!important}
 @media(max-width:1399px){.rn-sports-grid:has(>.rn-ad-rail>.rn-ad-placement[hidden]){grid-template-columns:188px minmax(0,1fr)!important}}
 @media(max-width:800px){.rn-sports-grid:has(>.rn-ad-rail>.rn-ad-placement[hidden]){grid-template-columns:minmax(0,1fr)!important}}

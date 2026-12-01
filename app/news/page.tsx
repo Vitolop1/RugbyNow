@@ -1,5 +1,5 @@
 import {loadNews} from "@/lib/newsServer";
 import NewsClient from "./NewsClient";
 export const dynamic="force-dynamic";
-export const metadata={title:"Noticias de rugby — UAR y ESPN Scrum",description:"Titulares de rugby argentino e internacional, con fecha, fuente y enlace a la publicación original.",alternates:{canonical:"/news"}};
+export const metadata={title:"Noticias internacionales de rugby — fuentes originales",description:"Titulares de rugby de Argentina, Francia, Inglaterra, Sudáfrica e Italia, y acceso a fuentes de Irlanda, Australia y Nueva Zelanda. Fecha, idioma y fuente original.",alternates:{canonical:"/news"}};
 export default async function NewsPage(){return <NewsClient data={await loadNews()}/>;}

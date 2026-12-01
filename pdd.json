@@ -1,0 +1,60 @@
+{
+  "code": {
+    "commands": {
+      "prompts/live-health.prompt.md": "node --import tsx scripts/pdd-code.mjs live",
+      "prompts/lnr-broadcast-integrity.prompt.md": "node --import tsx scripts/pdd-code.mjs broadcast",
+      "prompts/advertising-lifecycle.prompt.md": "node --import tsx scripts/pdd-code.mjs advertising",
+      "prompts/sitemap-dates.prompt.md": "node --import tsx scripts/pdd-code.mjs sitemap",
+      "prompts/news-reconciliation.prompt.md": "node --import tsx scripts/pdd-code.mjs news",
+      "prompts/news-sources.prompt.md": "node --import tsx scripts/pdd-code.mjs sources",
+      "prompts/official-watch-directory.prompt.md": "node --import tsx scripts/pdd-code.mjs watch"
+    }
+  },
+  "verify": {
+    "test": "npm test",
+    "formal_command": "node scripts/verify-formal.mjs",
+    "paths": [
+      {
+        "id": "native-surfaces",
+        "name": "Native integration boundaries without production services",
+        "when": [
+          "lib/**",
+          "custom-worker.ts",
+          "scripts/update-*.ts",
+          "app/**",
+          "tests/**"
+        ],
+        "run": "node scripts/verify-native.mjs",
+        "needs": []
+      },
+      {
+        "id": "local-browser",
+        "scope": "integration",
+        "name": "Local desktop and mobile journeys with external requests blocked",
+        "when": [
+          "app/**",
+          "lib/news*",
+          "lib/advertising*",
+          "lib/officialWatch*"
+        ],
+        "run": "node scripts/verify-local-browser.mjs",
+        "needs": [
+          "browser",
+          "local-server"
+        ]
+      },
+      {
+        "id": "local-worker-http",
+        "name": "Packaged worker and local R2 observation fixtures",
+        "when": [
+          "custom-worker.ts",
+          "lib/liveHealth.ts"
+        ],
+        "run": "node scripts/verify-worker-local.mjs",
+        "needs": [
+          "local-worker"
+        ]
+      }
+    ]
+  }
+}

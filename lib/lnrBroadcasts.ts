@@ -2,6 +2,7 @@ import {getTop14Team} from "./top14Identity";
 import { getProD2Team } from "./proD2";
 import type { BroadcastProviderId } from "./broadcasts";
 import type { ConfirmedMatchBroadcast } from "./matchBroadcasts";
+import { getScheduledLnrKickoff, type LnrBroadcastRound } from "./lnrBroadcastIntegrity";
 
 const LNR_CHANNELS: Record<string, BroadcastProviderId> = {
   "Canal +": "canal-plus",
@@ -17,13 +18,15 @@ type LnrMatch = {
   visiting_club: { name: string };
   broadcasters?: { name: string }[];
   link: string;
-  timer?: { firstPeriodStartDate?: string | null };
+  date?: string | null;
+  time?: string | null;
   is_postponed?: boolean;
 };
 
-// This is the public match payload used by LNR's score slider. Its explicit
-// timezone, edition and per-match channels avoid guessing from rights alone.
-export function parseLnrProD2Broadcasts(html: string, checkedAt: string,competitionSlug="fr-pro-d2"): ConfirmedMatchBroadcast[] {
+// Validate the whole official round before deciding which channels remain
+// confirmed. A timer reading must never replace the published schedule.
+export function parseLnrBroadcastRound(html: string, checkedAt: string,competitionSlug="fr-pro-d2"): LnrBroadcastRound {
+  if (competitionSlug !== "fr-pro-d2" && competitionSlug !== "fr-top14") throw Error("Unsupported LNR competition");
   const top14=competitionSlug==="fr-top14";
   const teamFor=top14?getTop14Team:getProD2Team;
   const encoded = html.match(/:matches='([^']+)'/);
@@ -34,6 +37,7 @@ export function parseLnrProD2Broadcasts(html: string, checkedAt: string,competit
   const seasons = new Set<string>();
   const rounds = new Set<string>();
   const seen = new Set<string>();
+  const clubs = new Set<string>();
   const result: ConfirmedMatchBroadcast[] = [];
   for (const match of matches) {
     const source = new URL(match.link);
@@ -41,32 +45,38 @@ export function parseLnrProD2Broadcasts(html: string, checkedAt: string,competit
     if (source.origin !== (top14?"https://top14.lnr.fr":"https://prod2.lnr.fr") || !edition) throw new Error("Invalid LNR fixture source or edition");
     seasons.add(edition[1]);
     rounds.add(edition[2]);
-    if (!Number.isInteger(match.id) || seen.has(String(match.id))) throw new Error("Duplicate LNR fixture ID");
+    if (!Number.isInteger(match.id) || match.id <= 0 || seen.has(String(match.id))) throw new Error("Duplicate or invalid LNR fixture ID");
     if (Number(edition[3]) !== match.id) throw new Error("LNR source URL and fixture ID disagree");
     seen.add(String(match.id));
     const home = teamFor(match.hosting_club?.name);
     const away = teamFor(match.visiting_club?.name);
     if (!home || !away || home.slug === away.slug) throw new Error("Unknown or duplicate LNR team identity");
-    // A postponed fixture or an absent channel remains unconfirmed.
-    if (match.is_postponed || !match.broadcasters?.length) continue;
-    const starts = match.timer?.firstPeriodStartDate;
-    if (!starts || !/T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/.test(starts) || !Number.isFinite(Date.parse(starts))) {
-      throw new Error("LNR broadcast kickoff must include a source timezone");
+    if (clubs.has(home.slug) || clubs.has(away.slug)) throw Error("LNR round repeats a club identity");
+    clubs.add(home.slug); clubs.add(away.slug);
+    if ((match.broadcasters !== undefined && !Array.isArray(match.broadcasters))
+      || (match.is_postponed !== undefined && typeof match.is_postponed !== "boolean")) {
+      throw Error("Malformed LNR broadcast or postponement evidence");
     }
-    const seasonStart = Number(edition[1].slice(0, 4));
-    const kickoffYear = new Date(starts).getUTCFullYear();
-    if (kickoffYear < seasonStart || kickoffYear > seasonStart + 1) throw new Error("LNR kickoff falls outside its edition");
+    const starts = getScheduledLnrKickoff({ date: match.date, time: match.time, season: edition[1] });
+    // A postponed fixture or an absent channel remains unconfirmed.
+    if (match.is_postponed || !match.broadcasters?.length || !starts) continue;
     const providerIds = [...new Set(match.broadcasters.map(channel => {
       const id = LNR_CHANNELS[channel.name];
       if (!id) throw new Error(`Unmapped LNR broadcast channel: ${channel.name}`);
       return id;
     }))];
     result.push({ id: `lnr-${match.id}-fr`, competitionSlug, season: edition[1],
-      home: home.name, away: away.name, startsAt: new Date(starts).toISOString(), country: "FR", providerIds,
+      home: home.name, away: away.name, startsAt: starts, country: "FR", providerIds,
       sourceName: "Ligue Nationale de Rugby", sourceUrl: source.href, checkedAt });
   }
   if (seasons.size !== 1) throw new Error("LNR payload mixes editions");
   if (rounds.size !== 1) throw new Error("LNR payload mixes rounds");
-  if (!result.length) throw new Error("No confirmed LNR broadcasts in round");
-  return result;
+  if (clubs.size !== (top14 ? 14 : 16)) throw Error("Incomplete LNR round club identities");
+  const round = Number([...rounds][0].slice(1));
+  if (!Number.isInteger(round) || round < 1) throw Error("Invalid LNR round number");
+  return { competitionSlug, season: [...seasons][0], round, listings: result };
+}
+
+export function parseLnrProD2Broadcasts(html: string, checkedAt: string, competitionSlug="fr-pro-d2"): ConfirmedMatchBroadcast[] {
+  return parseLnrBroadcastRound(html, checkedAt, competitionSlug).listings;
 }

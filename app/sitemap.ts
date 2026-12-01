@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/lib/site";
+import { sitemapDateFields } from "@/lib/sitemapDates";
 
 type SnapshotCompetition = {
   slug?: string | null;
@@ -32,7 +33,7 @@ function readSnapshot(): SnapshotData {
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
   const snapshot = readSnapshot();
-  const lastModified = snapshot.generatedAt ? new Date(snapshot.generatedAt) : new Date();
+  const snapshotDate = sitemapDateFields({observedAt: snapshot.generatedAt});
 
   const staticRoutes = [
     "",
@@ -58,7 +59,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticEntries = staticRoutes.map((route) => ({
     url: `${siteUrl}${route}`,
-    lastModified: route === "/agenda" ? new Date("2026-10-19T00:00:00Z") : lastModified,
     changeFrequency: route === "" ? "hourly" : "daily",
     priority: route === "" ? 1 : 0.8,
   })) satisfies MetadataRoute.Sitemap;
@@ -68,7 +68,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((slug): slug is string => Boolean(slug))
     .map((slug) => ({
       url: `${siteUrl}/leagues/${slug}`,
-      lastModified,
+      ...snapshotDate,
       changeFrequency: "hourly" as const,
       priority: 0.9,
     }));
@@ -78,11 +78,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((slug): slug is string => Boolean(slug))
     .map((slug) => ({
       url: `${siteUrl}/teams/${slug}`,
-      lastModified,
+      ...snapshotDate,
       changeFrequency: "weekly" as const,
       priority: 0.7,
     }));
 
-  const playerEntries=getSquadPlayerIndex().map(p=>({url:`${siteUrl}/players/${p.id}`,lastModified:new Date(p.checkedAt),changeFrequency:"weekly" as const,priority:0.5}));
+  const playerEntries=getSquadPlayerIndex().map(p=>({url:`${siteUrl}/players/${p.id}`,...sitemapDateFields({observedAt:p.checkedAt}),changeFrequency:"weekly" as const,priority:0.5}));
   return [...staticEntries, ...leagueEntries, ...teamEntries,...playerEntries];
 }

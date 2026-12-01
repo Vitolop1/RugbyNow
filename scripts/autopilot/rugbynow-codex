@@ -13,6 +13,11 @@ for key in list(env):
     if key in ('OPENAI_API_KEY','ANTHROPIC_API_KEY','GEMINI_API_KEY','GOOGLE_API_KEY'):
         del env[key]
 env['PLAYWRIGHT_HOST_PLATFORM_OVERRIDE'] = 'ubuntu24.04-x64'
+env['NEXT_TELEMETRY_DISABLED'] = '1'
+env['PDD_MODEL_TIERING'] = 'true'
+env['PDD_WORKER_EFFORT'] = 'medium'
+env['PDD_REVIEWER_EFFORT'] = 'high'
+env['WRANGLER_SEND_METRICS'] = 'false'
 if 'exec' in sys.argv[1:]:
     # Official PDD read-only usage probe; no model call and no interpreter call.
     module = Path.home()/'.local/lib/node_modules/@promptdriven/pdd/src/codex-limits.mjs'

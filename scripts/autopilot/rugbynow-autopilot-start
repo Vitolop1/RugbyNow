@@ -1,6 +1,9 @@
 #!/bin/sh
 set -eu
-export PATH="/home/pc/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+export PATH="/home/pc/.local/bin:/usr/local/bin:/usr/bin:/bin"
 cd /home/pc/rugbynow
-pdd autopilot start --mode observe --label pdd:autopilot --runs 1 --checks 1 --share 50 --agent codex --intake off --decisions decide --report draft --auto-update off
-systemctl --user enable --now rugbynow-opportunities.timer rugbynow-progress.timer
+if ! git show origin/main:WORKFLOW.md 2>/dev/null | cmp -s - WORKFLOW.md; then
+  echo 'Activation held: review and merge PR105 first; trusted main WORKFLOW must match.' >&2
+  exit 3
+fi
+exec /home/pc/.local/bin/node /home/pc/.local/lib/pdd-next/node_modules/@promptdriven/pdd/bin/pdd.mjs autopilot start --mode observe --provider codex

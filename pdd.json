@@ -79,12 +79,21 @@
     "intake": "off",
     "decisions": "decide",
     "report": "draft",
-    "maxRepairs": 2,
+    "maxRepairs": 1,
     "quietMinutes": 45,
     "ciStuckMinutes": 120,
     "maxJobHours": 2,
     "codexMultiAgent": false,
     "strictEvidenceContract": true,
-    "ci": "github"
+    "ci": "github",
+    "modelTiering": {
+      "enabled": true,
+      "efforts": {
+        "codex": {
+          "worker": "medium",
+          "reviewer": "high"
+        }
+      }
+    }
   }
 }

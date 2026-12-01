@@ -1,3 +1,54 @@
+---
+mode: observe
+allow_same_family_in_observe: true
+base: main
+label: pdd:autopilot
+max_concurrent: 1
+max_turns: 12
+timeout_minutes: 30
+max_cost_usd: 1
+max_repair_rounds: 1
+verify_command: "npm test && npm run typecheck && pdd lint --diff && pdd test --target code && pdd prove --base origin/main"
+merge_strategy: merge-queue
+trusted_users: ["Vitolop1"]
+protected_paths:
+  - .github/**
+  - AGENTS.md
+  - WORKFLOW.md
+  - pdd.json
+  - package.json
+  - package-lock.json
+  - supabase/**
+  - data/**
+  - scripts/autopilot/**
+  - scripts/verify-*
+  - tests/**
+  - .env*
+  - .dev.vars*
+hooks:
+  after_create: ""
+  before_remove: ""
+providers:
+  default: codex
+  reviewer: codex
+  codex:
+    family: openai
+    cmd: ["/home/pc/.local/bin/rugbynow-codex", "exec", "--json", "--dangerously-bypass-approvals-and-sandbox", "-c", "model_reasoning_effort=\"medium\"", "-c", "features.multi_agent=false", "-"]
+    read_only_cmd: ["/home/pc/.local/bin/rugbynow-codex", "exec", "--sandbox", "read-only", "--ephemeral", "-c", "model_reasoning_effort=\"high\"", "-"]
+    prompt_via: stdin
+    account_pool: none
+---
+
+# Reanudación: transición mínima a PDD 0.1.57
+
+Esta cabecera prepara el motor oficial 0.1.57; no se activa hasta revisar e integrar este WORKFLOW en main. El 0.1.56 instalado se conserva para leer el historial, sin borrar su reserva huérfana ni detener systemd. Antigravity y Claude permanecen instalados y excluidos de la ejecución.
+
+El campo USD es exclusivamente un límite contable del motor, no autorización de compras ni facturación: solo se permite la sesión ChatGPT existente con cuota incluida comprobada por el wrapper. Sin API keys, créditos extra, resets ni PDD Cloud facturable. Si la cuota falta o es desconocida, detenerse sin reparar en bucle.
+
+Respetar el cooldown legado de #85 (2/12/2026 12:59 America/New_York) y conservar sus registros; #86 es la siguiente candidata cuando la transición sea aprobada. La clasificación aislada de #86 funcionó con Codex. Una clasificación no equivale a implementación verificada.
+
+## Política heredada conservada
+
 # RugbyNOW: PDD Autopilot en observe
 
 Configuración autorizada el 1 de diciembre de 2026. Motor **core** de PDD 0.1.56; `pdd.json` es la configuración ejecutable. En esta versión, el YAML de proveedores de WORKFLOW corresponde al motor experimental vNext y **no configura core**. Este archivo define instrucciones de operación; no se inventa un presupuesto positivo para activar vNext.

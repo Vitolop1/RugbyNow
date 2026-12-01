@@ -152,7 +152,7 @@ def main():
                 print('Discovery held: previous GitHub write outcome needs reconciliation; no new write.')
                 return
         probes = [probe('https://rugby-now.com'+route) for route in ROUTES]
-        weekly = args.inspect and state.get('week') != week
+        weekly = args.inspect and state.get('week') != week and now.timestamp()-state.get('lastInspectionAt',now.timestamp()) >= 14*86400
         if weekly:
             probes += [probe(url) for url in COMPETITORS]
         evidence_path = state_dir/('audit-'+day+'.json')
@@ -181,6 +181,7 @@ def main():
             if result.returncode == 0:
                 candidates += json.loads(output.read_text()).get('candidates',[])
                 state['week'] = week
+                state['lastInspectionAt'] = now.timestamp()
         allowed = {p['url'] for p in probes} | {'https://github.com/'+REPO}
         accepted = plan_candidates(candidates,records,allowed,state['createdToday'])
         for candidate in accepted:

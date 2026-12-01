@@ -26,7 +26,8 @@ def evaluate(reply, threshold=95):
     if blocked or reached:
         resets=[w.get('resetsAt',0) for w in blocked if isinstance(w.get('resetsAt'),(int,float)) and not isinstance(w.get('resetsAt'),bool)]
         return {'ok':False,'reason':'included_quota_exhausted','retryAt':max([time.time()+300,*resets])}
-    return {'ok':True,'reason':'included_quota_available','usedPercent':max(w['usedPercent'] for w in windows)}
+    reset=bucket.get('primary',{}).get('resetsAt',time.time()+1800) if isinstance(bucket.get('primary'),dict) else time.time()+1800
+    return {'ok':True,'reason':'included_quota_available','usedPercent':max(w['usedPercent'] for w in windows),'nextResetAt':reset}
 
 def raw_probe():
     native=Path.home()/'.local/bin/codex'

@@ -28,6 +28,7 @@ with (state/'dispatch.lock').open('a') as lock:
     eligible=[]
     for issue in issues:
         number=issue['number']; labels={l['name'] for l in issue['labels']}
+        if (state/('hold-'+str(number)+'.json')).exists(): continue
         if number==32 or number in covered or labels & {'pdd:external','pdd:approval','pdd:needs-decision','pdd:working'}: continue
         if number==85 and time.time()<1796234358: continue
         eligible.append(issue)
@@ -40,6 +41,10 @@ with (state/'dispatch.lock').open('a') as lock:
     (state/('tick-'+str(issue)+'-'+str(int(time.time()))+'.json')).write_text(result.stdout+'\n'+result.stderr)
     if result.returncode and re.search(r'(?i)quota|usage.limit|resource_exhausted|rate.limit',result.stdout+result.stderr):
         result_quota=probe()
-        pause.write_text(json.dumps(result_quota if not result_quota['ok'] else {'ok':False,'reason':'provider_specific_limit','retryAt':time.time()+1800})+'\n')
+        pause.write_text(json.dumps(result_quota if not result_quota['ok'] else {'ok':False,'reason':'provider_specific_limit','retryAt':max(time.time()+1800,result_quota.get('nextResetAt',0))})+'\n')
+    elif result.returncode:
+        (state/('hold-'+str(issue)+'.json')).write_text(json.dumps({'issue':issue,'reason':'tick_failed; retain checkpoint for review','at':time.time()})+'\n')
+    else:
+        (state/('hold-'+str(issue)+'.json')).write_text(json.dumps({'issue':issue,'reason':'tick_completed; inspect PR/checkpoint before rerunning','at':time.time()})+'\n')
     print(result.stdout[-4000:],flush=True)
     sys.exit(result.returncode)

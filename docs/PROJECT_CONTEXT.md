@@ -60,6 +60,8 @@ Mapa de entrada:
 
 ## Lecciones que no hay que perder
 
+- Si el navegador rechaza el acceso a `localStorage`, idioma, tema y zona horaria siguen operativos durante la navegación en la misma pestaña. La prueba de #32 ejercita errores de lectura, escritura y acceso en Chromium a 1440 y 390 px. Configuración usa textos que no dan por hecho el guardado.
+
 - GitHub había desactivado importaciones por inactividad. Un despliegue verde no demuestra actualización de datos. Revisar workflow, variables de activación, ejecución real y artefactos. Los programas que inventaban reloj/finales no deben reactivarse.
 - Una competición terminada puede abrir un cuadro de playoffs en lugar de posiciones. Esperar la tabla, seleccionar su fase regular y resolver el consentimiento que bloquee esa selección. Validar filas completas antes de reemplazar datos.
 - Una copia con más partidos no necesariamente es mejor: puede pertenecer a otra edición o a un dump de prueba. No desplazar la temporada y tabla verificadas para rellenar un calendario.

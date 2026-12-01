@@ -27,4 +27,4 @@ El directorio incluye accesos originales de Irish Rugby (IE/en), Rugby Australia
 
 ## Presentation integration
 
-La pantalla heredada conserva encabezado, preferencias, tarjetas con foto o fallback neutral y movimientos de jugadores. Sus filtros de mercado editorial, medio y búsqueda deben seguir siendo legibles a 390 px: búsqueda en una fila completa de al menos 300 px útiles, sin scroll horizontal. Directorio y salud de fuentes usan detalles compactos y texto alineado; no se agranda la portada ni se inventan fotos. Los estados de fuente fallida siguen accesibles en el desplegable. La integración de presentación es brownfield; este prompt solo posee el registro completo indicado arriba.
+La portada editorial de Noticias presenta el registro y permite filtrar sus titulares y enlaces por mercado.

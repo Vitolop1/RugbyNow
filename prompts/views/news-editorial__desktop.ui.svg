@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Noticias de rugby en escritorio</title>
+  <desc id="desc">Una noticia principal antes de una grilla de titulares, con filtros y un acceso al estado de las fuentes.</desc>
+  <rect width="1440" height="900" fill="#f8faf9"/>
+  <g font-family="Arial, sans-serif">
+    <g data-context-only="true">
+      <rect width="1440" height="68" fill="#103e2c"/>
+      <text x="118" y="43" fill="#eaf5ec" font-size="23" font-weight="700">RUGBYNOW</text>
+      <text x="304" y="42" fill="#eaf5ec" font-size="16">Agenda      Competiciones      Noticias      TV &amp; Streams</text>
+      <text x="118" y="131" fill="#335444" font-size="15" font-weight="700">COMPETICIONES</text>
+      <text x="118" y="176" fill="#335444" font-size="15">Top 14</text>
+      <text x="118" y="218" fill="#335444" font-size="15">United Rugby Championship</text>
+      <text x="118" y="260" fill="#335444" font-size="15">Premiership Rugby</text>
+    </g>
+    <text id="heading" x="354" y="132" fill="#1b3026" font-size="34" font-weight="700">Noticias de rugby</text>
+    <g id="filters" fill="#fff" stroke="#dce5df">
+      <rect x="354" y="160" width="225" height="43" rx="7"/>
+      <rect x="591" y="160" width="225" height="43" rx="7"/>
+      <rect x="828" y="160" width="438" height="43" rx="7"/>
+    </g>
+    <g fill="#335444" font-size="16">
+      <text x="367" y="188">Todos los mercados</text><text x="604" y="188">Todas las fuentes</text><text x="842" y="188">Buscar noticias</text>
+      <text id="coverage" x="354" y="232" fill="#246d3e" text-decoration="underline">Estado de las fuentes · 6 sin actualizar</text>
+    </g>
+    <g id="lead">
+      <rect x="354" y="253" width="912" height="234" rx="14" fill="#103e2c"/>
+      <rect id="lead-image" x="354" y="253" width="404" height="234" rx="14" fill="#dceade"/>
+      <ellipse cx="556" cy="369" rx="41" ry="20" transform="rotate(-28 556 369)" fill="none" stroke="#548b65" stroke-width="2"/>
+      <path d="M529 383L583 354" stroke="#548b65" stroke-width="2"/>
+      <g fill="#eef8f0">
+        <text x="786" y="291" fill="#c4edaa" font-size="13" font-weight="700" letter-spacing="2">NOTICIA PRINCIPAL</text>
+        <text x="786" y="321" font-size="14">Rugbyrama · FR</text>
+        <text x="786" y="361" font-size="23" font-weight="700">Top 14 - Bayonne : plusieurs</text>
+        <text x="786" y="392" font-size="23" font-weight="700">internationaux de retour à</text>
+        <text x="786" y="423" font-size="23" font-weight="700">l’entraînement avant Vannes</text>
+        <text x="786" y="457" font-size="14">hace 8 horas · 1 dic 2026, 12:01</text>
+      </g>
+    </g>
+    <text x="354" y="535" fill="#1b3026" font-size="23" font-weight="700">Más titulares</text>
+    <g id="grid" fill="#fff" stroke="#dce5df">
+      <rect x="354" y="558" width="294" height="292" rx="12"/>
+      <rect x="663" y="558" width="294" height="292" rx="12"/>
+      <rect x="972" y="558" width="294" height="292" rx="12"/>
+    </g>
+    <g fill="#dceade">
+      <rect x="355" y="559" width="292" height="134" rx="11"/>
+      <rect x="664" y="559" width="292" height="134" rx="11"/>
+      <rect x="973" y="559" width="292" height="134" rx="11"/>
+    </g>
+    <g fill="#1b3026">
+      <text x="371" y="724" font-size="13">Rugbyrama · FR</text>
+      <text x="680" y="724" font-size="13">SA Rugby Magazine · EN</text>
+      <text x="989" y="724" font-size="13">Rugbyrama · FR</text>
+      <text x="371" y="756" font-size="17" font-weight="700">XV de France. Florian</text>
+      <text x="371" y="780" font-size="17" font-weight="700">Verhaeghe au charbon</text>
+      <text x="680" y="756" font-size="17" font-weight="700">Sharks brace for</text>
+      <text x="680" y="780" font-size="17" font-weight="700">‘bone-on-bone’ battle</text>
+      <text x="989" y="756" font-size="17" font-weight="700">Transferts. Top 14. UBB</text>
+      <text x="989" y="780" font-size="17" font-weight="700">Un jeune sud-africain arrive</text>
+      <text x="371" y="823" font-size="13">hace 9 horas · 1 dic, 11:47</text>
+      <text x="680" y="823" font-size="13">hace 9 horas · 1 dic, 11:47</text>
+      <text x="989" y="823" font-size="13">hace 9 horas · 1 dic, 11:16</text>
+    </g>
+  </g>
+</svg>

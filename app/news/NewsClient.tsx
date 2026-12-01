@@ -1,60 +1,242 @@
 "use client";
-import {useState} from "react";
-import PlayerUpdates from "@/app/components/PlayerUpdates";
-import {getPlayerUpdates} from "@/lib/playerUpdates";
-import PortalShell from "@/app/components/PortalShell";
-import {usePrefs} from "@/lib/usePrefs";
-import {NEWS_SOURCES,type NewsData} from "@/lib/news";
-import {NEWS_DIRECTORIES,NEWS_MARKETS} from "@/lib/newsSources";
-const copy={es:["Noticias de rugby","Titulares de las fuentes originales. Abrí cada nota para leerla completa.","Todas las fuentes","No hay titulares recientes disponibles. Podés consultar los medios directamente.","Algunas fuentes no respondieron. Se conservan titulares anteriores con su fecha original.","Idioma original"],en:["Rugby news","Headlines from original sources. Open each story to read the full article.","All sources","No recent headlines available. Visit the sources directly.","Some sources did not respond. Previous headlines retain their original publication dates.","Original language"],fr:["Actualités rugby","Titres des sources originales. Ouvrez chaque article pour le lire.","Toutes les sources","Aucun titre récent. Consultez les médias directement.","Certaines sources ne répondent pas. Les titres précédents conservent leur date originale.","Langue originale"],it:["Notizie di rugby","Titoli dalle fonti originali. Apri ogni articolo per leggerlo.","Tutte le fonti","Nessuna notizia recente. Consulta direttamente le fonti.","Alcune fonti non rispondono. I titoli precedenti conservano la data originale.","Lingua originale"]};
-function NewsThumbnail({image,title}:{image?:string;title:string}){const [failed,setFailed]=useState(false);return <span className="rn-news-photo">{image&&!failed?<img src={image} alt="" width={160} height={160} loading="lazy" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/>:<span className="rn-news-photo-fallback"><img src="/icons/rugby-ball.svg" alt="" width={35} height={35}/><b>RUGBYNOW</b></span>}</span>;}
+// Prompt: prompts/news-editorial.prompt.md
 
-const labelsByLang = {
- es:{market:"Mercado de la fuente",allMarkets:"Todos los mercados",directory:"Fuentes internacionales",direct:"Sitio original · sin feed comprobado",health:"Estado de las fuentes",fresh:"Consultada",fallback:"No se pudo actualizar · titulares conservados",empty:"Consultada · sin novedades",unavailable:"No se pudo actualizar · sin titulares disponibles",success:"Última consulta exitosa",unknown:"Sin consulta exitosa registrada",search:"Buscar noticias",noMatch:"No hay titulares con estos filtros.",eng:"Inglaterra",world:"Internacional"},
- en:{market:"Source market",allMarkets:"All markets",directory:"International sources",direct:"Original website · no verified feed",health:"Source status",fresh:"Checked",fallback:"Could not update · previous headlines retained",empty:"Checked · no new headlines",unavailable:"Could not update · no available headlines",success:"Last successful check",unknown:"No successful check recorded",search:"Search news",noMatch:"No headlines match these filters.",eng:"England",world:"International"},
- fr:{market:"Marché de la source",allMarkets:"Tous les marchés",directory:"Sources internationales",direct:"Site original · aucun flux vérifié",health:"État des sources",fresh:"Consultée",fallback:"Actualisation impossible · titres précédents conservés",empty:"Consultée · aucun nouveau titre",unavailable:"Actualisation impossible · aucun titre disponible",success:"Dernière consultation réussie",unknown:"Aucune consultation réussie enregistrée",search:"Rechercher des actualités",noMatch:"Aucun titre avec ces filtres.",eng:"Angleterre",world:"International"},
- it:{market:"Mercato della fonte",allMarkets:"Tutti i mercati",directory:"Fonti internazionali",direct:"Sito originale · nessun feed verificato",health:"Stato delle fonti",fresh:"Consultata",fallback:"Aggiornamento non riuscito · titoli precedenti conservati",empty:"Consultata · nessuna novità",unavailable:"Aggiornamento non riuscito · nessun titolo disponibile",success:"Ultima consultazione riuscita",unknown:"Nessuna consultazione riuscita registrata",search:"Cerca notizie",noMatch:"Nessun titolo con questi filtri.",eng:"Inghilterra",world:"Internazionale"},
+import { useRef, useState } from "react";
+import PlayerUpdates from "@/app/components/PlayerUpdates";
+import PortalShell from "@/app/components/PortalShell";
+import type { NewsData, NewsItem } from "@/lib/news";
+import { NEWS_DIRECTORIES, NEWS_MARKETS, NEWS_SOURCES } from "@/lib/newsSources";
+import { getPlayerUpdates } from "@/lib/playerUpdates";
+import { usePrefs } from "@/lib/usePrefs";
+import { headlineText, relativeAge } from "./articleText";
+import styles from "./news.module.css";
+
+const copy = {
+  es: {
+    justNow: "hace menos de un minuto", title: "Noticias de rugby", lead: "Noticia principal", more: "Más titulares", search: "Buscar noticias",
+    market: "Mercado de la fuente", allMarkets: "Todos los mercados", allSources: "Todas las fuentes",
+    originalLanguage: "Idioma original", directory: "Fuentes internacionales", direct: "Sitio original · sin feed comprobado",
+    health: "Estado de las fuentes", degraded: (count: number) => `${count} sin actualizar`, fresh: "Consultada",
+    fallback: "No se pudo actualizar · titulares conservados", empty: "Consultada · sin novedades",
+    unavailable: "No se pudo actualizar · sin titulares disponibles", success: "Última consulta exitosa",
+    unknown: "Sin consulta exitosa registrada", noMatch: "No hay titulares con estos filtros.",
+    noNews: "No hay titulares recientes disponibles. Podés consultar los medios directamente.", eng: "Inglaterra", world: "Internacional",
+  },
+  en: {
+    justNow: "less than a minute ago", title: "Rugby news", lead: "Lead story", more: "More headlines", search: "Search news",
+    market: "Source market", allMarkets: "All markets", allSources: "All sources",
+    originalLanguage: "Original language", directory: "International sources", direct: "Original website · no verified feed",
+    health: "Source status", degraded: (count: number) => `${count} could not be updated`, fresh: "Checked",
+    fallback: "Could not update · previous headlines retained", empty: "Checked · no new headlines",
+    unavailable: "Could not update · no available headlines", success: "Last successful check",
+    unknown: "No successful check recorded", noMatch: "No headlines match these filters.",
+    noNews: "No recent headlines available. Visit the sources directly.", eng: "England", world: "International",
+  },
+  fr: {
+    justNow: "il y a moins d’une minute", title: "Actualités rugby", lead: "À la une", more: "Autres titres", search: "Rechercher des actualités",
+    market: "Marché de la source", allMarkets: "Tous les marchés", allSources: "Toutes les sources",
+    originalLanguage: "Langue originale", directory: "Sources internationales", direct: "Site original · aucun flux vérifié",
+    health: "État des sources", degraded: (count: number) => `${count} sans mise à jour`, fresh: "Consultée",
+    fallback: "Actualisation impossible · titres précédents conservés", empty: "Consultée · aucun nouveau titre",
+    unavailable: "Actualisation impossible · aucun titre disponible", success: "Dernière consultation réussie",
+    unknown: "Aucune consultation réussie enregistrée", noMatch: "Aucun titre avec ces filtres.",
+    noNews: "Aucun titre récent. Consultez les médias directement.", eng: "Angleterre", world: "International",
+  },
+  it: {
+    justNow: "meno di un minuto fa", title: "Notizie di rugby", lead: "In primo piano", more: "Altri titoli", search: "Cerca notizie",
+    market: "Mercato della fonte", allMarkets: "Tutti i mercati", allSources: "Tutte le fonti",
+    originalLanguage: "Lingua originale", directory: "Fonti internazionali", direct: "Sito originale · nessun feed verificato",
+    health: "Stato delle fonti", degraded: (count: number) => `${count} senza aggiornamento`, fresh: "Consultata",
+    fallback: "Aggiornamento non riuscito · titoli precedenti conservati", empty: "Consultata · nessuna novità",
+    unavailable: "Aggiornamento non riuscito · nessun titolo disponibile", success: "Ultima consultazione riuscita",
+    unknown: "Nessuna consultazione riuscita registrata", noMatch: "Nessun titolo con questi filtri.",
+    noNews: "Nessuna notizia recente. Consulta direttamente le fonti.", eng: "Inghilterra", world: "Internazionale",
+  },
 };
-export default function NewsClient({data}:{data:NewsData}) {
- const {lang,timeZone}=usePrefs(); const c=copy[lang], labels=labelsByLang[lang];
- const [source,setSource]=useState(""),[query,setQuery]=useState(""),[market,setMarket]=useState("");
- const inMarket=(id:string)=>!market||NEWS_DIRECTORIES.some(item=>item.id===id&&item.market===market);
- const normalize=(value:string)=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
- const items=data.items.filter(item=>(!source||item.sourceId===source)&&inMarket(item.sourceId)&&normalize(item.title).includes(normalize(query)));
- const regionNames=new Intl.DisplayNames([lang],{type:"region"});
- const marketName=(value:string)=>value==="global"?labels.world:value==="ENG"?labels.eng:regionNames.of(value)||value;
- const formatDate=(value:string)=>new Intl.DateTimeFormat(lang,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone}).format(new Date(value));
- return <PortalShell title={c[0]} subtitle={c[1]}>
-    <div className="rn-search rn-news-controls">
-   <select value={market} onChange={e=>{setMarket(e.target.value);setSource("");}} aria-label={labels.market}>
-    <option value="">{labels.allMarkets}</option>{NEWS_MARKETS.map(value=><option key={value} value={value}>{marketName(value)}</option>)}
-   </select>
-   <select value={source} onChange={e=>setSource(e.target.value)} aria-label={c[2]}>
-    <option value="">{c[2]}</option>{NEWS_SOURCES.filter(item=>inMarket(item.id)).map(item=><option key={item.id} value={item.id}>{item.name}</option>)}
-   </select>
-   <input type="search" value={query} onChange={e=>setQuery(e.target.value)} aria-label={labels.search} placeholder={labels.search}/>
-  </div>
-  <details className="rn-panel rn-news-directory"><summary>{labels.directory}</summary><div className="rn-source-links">
-   {NEWS_DIRECTORIES.filter(item=>!market||item.market===market).map(item=><a key={item.id} href={item.url} target="_blank" rel="noopener noreferrer">
-    {item.name} · {marketName(item.market)}{item.kind==="directory"&&<small> · {labels.direct}</small>} ↗
-   </a>)}
-  </div></details>
-  <details className="rn-panel rn-news-health" open={data.feeds.some(feed=>!feed.ok)}><summary>{labels.health}</summary><ul>
-   {data.feeds.map(feed=>{
-    const name=NEWS_SOURCES.find(item=>item.id===feed.sourceId)?.name||feed.sourceId;
-    const status=feed.status||(feed.ok?"fresh":"fallback");
-    const lastSuccess=feed.lastSuccessAt??(feed.ok?feed.checkedAt:null);
-    return <li key={feed.sourceId}><strong>{name}</strong> · {labels[status]}
-     <small> · {lastSuccess&&Number.isFinite(Date.parse(lastSuccess))?<>{labels.success}: <time dateTime={lastSuccess}>{formatDate(lastSuccess)}</time></>:labels.unknown}</small>
-    </li>;
-   })}
-  </ul></details>
-  <PlayerUpdates updates={getPlayerUpdates()}/>
-  <section className="rn-news-grid" aria-label={c[0]}>{items.length?items.map(item=><a className="rn-news-card" key={item.id} href={item.href} target="_blank" rel="noopener noreferrer">
-   <NewsThumbnail image={item.image} title={item.title}/><div className="rn-news-card-body">
-    <span className="rn-news-source">{item.sourceName}<span>↗</span></span>
-    <time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time><strong>{item.title}</strong><small>{c[5]}: {item.language.toUpperCase()}</small>
-   </div>
-  </a>):<p>{data.items.length?labels.noMatch:c[3]}</p>}</section>
- </PortalShell>;
+
+function normalizeSearch(value: string) {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+function NewsPhoto({ image, lead }: { image?: string; lead: boolean }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <span className={styles.photo} aria-hidden="true">
+      {image && !failed ? (
+        <img
+          src={image}
+          alt=""
+          loading={lead ? "eager" : "lazy"}
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onError={() => setFailed(true)}
+          ref={node => {
+            if (node?.complete && !node.naturalWidth) setFailed(true);
+          }}
+        />
+      ) : (
+        <img className={styles.placeholder} src="/icons/rugby-ball.svg" alt="" width={34} height={34} />
+      )}
+    </span>
+  );
+}
+
+function ArticleCard({ item, date, age, languageLabel, leadLabel }: {
+  item: NewsItem;
+  date: string;
+  age: string | null;
+  languageLabel: string;
+  leadLabel?: string;
+}) {
+  const Heading = leadLabel ? "h2" : "h3";
+  return (
+    <article className={leadLabel ? styles.lead : styles.card}>
+      <a href={item.href} target="_blank" rel="noopener noreferrer">
+        <NewsPhoto key={item.image} image={item.image} lead={Boolean(leadLabel)} />
+        <div className={styles.articleBody}>
+          {leadLabel && <p className={styles.eyebrow}>{leadLabel}</p>}
+          <div className={styles.byline}>
+            <span>{item.sourceName}</span>
+            <span className={styles.language}>
+              <span className={styles.srOnly}>{languageLabel} </span>{item.language.toUpperCase()}
+            </span>
+            <span className={styles.arrow} aria-hidden="true">↗</span>
+          </div>
+          <Heading lang={item.language}>{item.title}</Heading>
+          <time className={styles.date} dateTime={item.publishedAt}>{age && `${age} · `}{date}</time>
+        </div>
+      </a>
+    </article>
+  );
+}
+
+export default function NewsClient({ data, viewedAt }: { data: NewsData; viewedAt: string }) {
+  const { lang, timeZone } = usePrefs();
+  const labels = copy[lang];
+  const [market, setMarket] = useState("");
+  const [source, setSource] = useState("");
+  const [query, setQuery] = useState("");
+  const coverage = useRef<HTMLDetailsElement>(null);
+  const coverageSummary = useRef<HTMLElement>(null);
+
+  const directory = NEWS_DIRECTORIES.filter(item => !market || item.market === market);
+  const marketSourceIds = new Set(directory.map(item => item.id));
+  const queryKey = normalizeSearch(query);
+  const [lead, ...otherItems] = data.items
+    .filter(item => marketSourceIds.has(item.sourceId) && (!source || item.sourceId === source))
+    .map(item => ({ ...item, title: headlineText(item.title) }))
+    .filter(item => normalizeSearch(item.title).includes(queryKey));
+
+  const regionNames = new Intl.DisplayNames([lang], { type: "region" });
+  const marketName = (value: string) =>
+    value === "global" ? labels.world : value === "ENG" ? labels.eng : regionNames.of(value) || value;
+  const dateFormatter = new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short", timeZone });
+  const ageFormatter = new Intl.RelativeTimeFormat(lang);
+  const formatDate = (value: string) => dateFormatter.format(new Date(value));
+  const failedCount = data.feeds.filter(feed => !feed.ok).length;
+  const renderCard = (item: NewsItem, leadLabel?: string) => (
+    <ArticleCard
+      key={item.id}
+      item={item}
+      date={formatDate(item.publishedAt)}
+      age={relativeAge(ageFormatter, item.publishedAt, viewedAt, labels.justNow)}
+      languageLabel={labels.originalLanguage}
+      leadLabel={leadLabel}
+    />
+  );
+
+  return (
+    <PortalShell title={labels.title}>
+      <div className={styles.screen}>
+        <div className={styles.controls} role="search" aria-label={labels.search}>
+          <select
+            value={market}
+            onChange={event => { setMarket(event.target.value); setSource(""); }}
+            aria-label={labels.market}
+          >
+            <option value="">{labels.allMarkets}</option>
+            {NEWS_MARKETS.map(value => <option key={value} value={value}>{marketName(value)}</option>)}
+          </select>
+          <select value={source} onChange={event => setSource(event.target.value)} aria-label={labels.allSources}>
+            <option value="">{labels.allSources}</option>
+            {NEWS_SOURCES.filter(item => marketSourceIds.has(item.id)).map(item => (
+              <option key={item.id} value={item.id}>{item.name}</option>
+            ))}
+          </select>
+          <input
+            type="search"
+            value={query}
+            onChange={event => setQuery(event.target.value)}
+            aria-label={labels.search}
+            placeholder={labels.search}
+          />
+        </div>
+        <button
+          type="button"
+          className={styles.coverageControl}
+          aria-controls="news-coverage"
+          onClick={() => {
+            const panel = coverage.current;
+            if (!panel) return;
+            panel.open = true;
+            panel.scrollIntoView({ block: "start" });
+            coverageSummary.current?.focus({ preventScroll: true });
+          }}
+        >
+          {labels.health}{failedCount > 0 && <span> · {labels.degraded(failedCount)}</span>}
+        </button>
+
+        {lead ? (
+          <>
+            {renderCard(lead, labels.lead)}
+            {otherItems.length > 0 && (
+              <section className={styles.latest} aria-labelledby="news-more">
+                <h2 id="news-more">{labels.more}</h2>
+                <div className={styles.grid}>{otherItems.map(item => renderCard(item))}</div>
+              </section>
+            )}
+          </>
+        ) : (
+          <p className={styles.empty} role="status">{data.items.length ? labels.noMatch : labels.noNews}</p>
+        )}
+
+        <div className={styles.resources}>
+          <details id="news-coverage" className={`rn-news-health ${styles.disclosure}`} ref={coverage}>
+            <summary ref={coverageSummary}>{labels.health}</summary>
+            <ul>
+              {data.feeds.map(feed => {
+                const name = NEWS_SOURCES.find(item => item.id === feed.sourceId)?.name || feed.sourceId;
+                const status = feed.status || (feed.ok ? "fresh" : feed.count ? "fallback" : "unavailable");
+                const lastSuccess = feed.lastSuccessAt === undefined && feed.ok ? feed.checkedAt : feed.lastSuccessAt;
+                return (
+                  <li key={feed.sourceId}>
+                    <strong>{name}</strong> · {labels[status]}
+                    <small>
+                      {lastSuccess && Number.isFinite(Date.parse(lastSuccess)) ? (
+                        <>{labels.success} · <time dateTime={lastSuccess}>{formatDate(lastSuccess)}</time></>
+                      ) : labels.unknown}
+                    </small>
+                  </li>
+                );
+              })}
+            </ul>
+          </details>
+          <details className={styles.disclosure}>
+            <summary>{labels.directory}</summary>
+            <ul className={styles.directory}>
+              {directory.map(item => (
+                <li key={item.id}>
+                  <a href={item.url} target="_blank" rel="noopener noreferrer">
+                    <strong>{item.name}</strong> · {marketName(item.market)} <span aria-hidden="true">↗</span>
+                    {item.kind === "directory" && <small>{labels.direct}</small>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+          <PlayerUpdates updates={getPlayerUpdates()} />
+        </div>
+      </div>
+    </PortalShell>
+  );
 }

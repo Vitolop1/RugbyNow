@@ -10,12 +10,13 @@ import AdvertisingPlacement from "@/app/components/AdvertisingPlacement";
 import CompetitionSidebar from "@/app/components/CompetitionSidebar";
 import ExternalWatchOptions from "@/app/components/ExternalWatchOptions";
 import BroadcasterLogo from "@/app/components/BroadcasterLogo";
+import TeamCrest from "@/app/components/TeamCrest";
 import RugbyBall from "@/app/components/RugbyBall";
 import ProgrammeChannels from "@/app/components/ProgrammeChannels";
 import {dailyBroadcastQuery,getInternationalMatchBroadcasts} from "@/lib/internationalBroadcasts";
 import {usePersonalization} from "@/lib/usePersonalization";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { getLeagueLogo, getTeamLogo } from "@/lib/assets";
+import { getLeagueLogo } from "@/lib/assets";
 import { agendaCalendar, type AgendaEvent } from "@/lib/agenda";
 import { agendaPriority, dailyEntryDate, dailyEntryState, matchesForAgendaDate, shiftAgendaDate, type DailyAgendaData, type DailyEntry } from "@/lib/dailyAgenda";
 import {agendaDateUrl,agendaToday,selectedAgendaDate} from "@/lib/agendaNavigation";
@@ -35,6 +36,7 @@ function Glyph({name,filled=false}:{name:"star"|"left"|"right"|"calendar"|"searc
 function Crest({slug,league=false,name}:{slug?:string;league?:boolean;name:string}) {
   const src=league?getLeagueLogo(slug):getTeamLogo(slug);
   const [failedSource,setFailedSource]=useState<string|null>(null);
+  if (!league) return <TeamCrest slug={slug} name={name}/>;
   const fallback=src==="/icons/rugby-ball.svg"||failedSource===src;
   return <span className={s.crest} aria-hidden="true" data-crest-surface={src==="/team-logos/stormers.png"?"dark":undefined}>{!fallback?<img key={src} src={src} alt="" width={26} height={26} ref={img=>{if(img?.complete&&img.naturalWidth===0)setFailedSource(src);}} onError={()=>setFailedSource(src)}/>:<Glyph name="ball"/>}</span>;
 }

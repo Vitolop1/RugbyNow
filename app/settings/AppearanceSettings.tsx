@@ -3,10 +3,10 @@ import {usePrefs,type ThemeMode} from "@/lib/usePrefs";
 import {usePersonalization} from "@/lib/usePersonalization";
 
 const copy={
-  es:{title:"Apariencia",intro:"Elegí cómo querés ver RugbyNOW. El cambio se aplica a todas las páginas.",theme:"Tema",rugby:"Verde RugbyNOW",light:"Claro",dark:"Oscuro",spacing:"Espaciado",compact:"Compacto",comfortable:"Cómodo",text:"Tamaño del texto",standard:"Normal",large:"Grande",preview:"Vista previa",home:"Tu club",away:"Rival",reset:"Restablecer apariencia",saved:"Se guarda automáticamente en este navegador."},
-  en:{title:"Appearance",intro:"Choose how RugbyNOW looks. Changes apply across the site.",theme:"Theme",rugby:"RugbyNOW green",light:"Light",dark:"Dark",spacing:"Spacing",compact:"Compact",comfortable:"Comfortable",text:"Text size",standard:"Standard",large:"Large",preview:"Preview",home:"Your club",away:"Opponent",reset:"Reset appearance",saved:"Saved automatically in this browser."},
-  fr:{title:"Apparence",intro:"Choisissez l’apparence de RugbyNOW. Les changements s’appliquent à toutes les pages.",theme:"Thème",rugby:"Vert RugbyNOW",light:"Clair",dark:"Sombre",spacing:"Espacement",compact:"Compact",comfortable:"Confortable",text:"Taille du texte",standard:"Normale",large:"Grande",preview:"Aperçu",home:"Votre club",away:"Adversaire",reset:"Réinitialiser l’apparence",saved:"Enregistrement automatique dans ce navigateur."},
-  it:{title:"Aspetto",intro:"Scegli l’aspetto di RugbyNOW. Le modifiche si applicano a tutte le pagine.",theme:"Tema",rugby:"Verde RugbyNOW",light:"Chiaro",dark:"Scuro",spacing:"Spaziatura",compact:"Compatto",comfortable:"Comodo",text:"Dimensione del testo",standard:"Normale",large:"Grande",preview:"Anteprima",home:"Il tuo club",away:"Avversario",reset:"Ripristina aspetto",saved:"Salvataggio automatico in questo browser."},
+  es:{title:"Apariencia",intro:"Elegí cómo querés ver RugbyNOW. El cambio se aplica a todas las páginas.",theme:"Tema",rugby:"Verde RugbyNOW",light:"Claro",dark:"Oscuro",spacing:"Espaciado",compact:"Compacto",comfortable:"Cómodo",text:"Tamaño del texto",standard:"Normal",large:"Grande",preview:"Vista previa",home:"Tu club",away:"Rival",reset:"Restablecer apariencia"},
+  en:{title:"Appearance",intro:"Choose how RugbyNOW looks. Changes apply across the site.",theme:"Theme",rugby:"RugbyNOW green",light:"Light",dark:"Dark",spacing:"Spacing",compact:"Compact",comfortable:"Comfortable",text:"Text size",standard:"Standard",large:"Large",preview:"Preview",home:"Your club",away:"Opponent",reset:"Reset appearance"},
+  fr:{title:"Apparence",intro:"Choisissez l’apparence de RugbyNOW. Les changements s’appliquent à toutes les pages.",theme:"Thème",rugby:"Vert RugbyNOW",light:"Clair",dark:"Sombre",spacing:"Espacement",compact:"Compact",comfortable:"Confortable",text:"Taille du texte",standard:"Normale",large:"Grande",preview:"Aperçu",home:"Votre club",away:"Adversaire",reset:"Réinitialiser l’apparence"},
+  it:{title:"Aspetto",intro:"Scegli l’aspetto di RugbyNOW. Le modifiche si applicano a tutte le pagine.",theme:"Tema",rugby:"Verde RugbyNOW",light:"Chiaro",dark:"Scuro",spacing:"Spaziatura",compact:"Compatto",comfortable:"Comodo",text:"Dimensione del testo",standard:"Normale",large:"Grande",preview:"Anteprima",home:"Il tuo club",away:"Avversario",reset:"Ripristina aspetto"},
 };
 
 export default function AppearanceSettings(){
@@ -35,7 +35,7 @@ export default function AppearanceSettings(){
         <small>{c.preview}</small><div className="rn-preview-league">RUGBYNOW</div>
         <div className="rn-preview-match"><time>15:30</time><span>{c.home}</span><strong>—</strong><span>{c.away}</span><span>TV</span></div>
       </div>
-      <div className="rn-appearance-footer"><small>{c.saved}</small><button type="button" onClick={()=>{setThemeEverywhere("rugby");update({density:"compact",textSize:"standard"});}}>{c.reset}</button></div>
+      <div className="rn-appearance-footer"><button type="button" onClick={()=>{setThemeEverywhere("rugby");update({density:"compact",textSize:"standard"});}}>{c.reset}</button></div>
     </div>
   </section>;
 }

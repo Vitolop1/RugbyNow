@@ -81,7 +81,7 @@
           "lib/**",
           "tests/**"
         ],
-        "run": "node --import tsx --test tests/releaseIntegration.formal.test.ts tests/liveReliabilityV2.test.ts tests/flashscoreRowStatus.test.ts tests/operationalHealth.test.ts && node scripts/verify-release-journeys.mjs",
+        "run": "node --import tsx --test tests/releaseIntegration.formal.test.ts tests/monitorContract.test.ts tests/liveReliabilityV2.test.ts tests/flashscoreRowStatus.test.ts tests/operationalHealth.test.ts && node scripts/verify-release-journeys.mjs",
         "needs": [
           "browser",
           "local-server"

@@ -29,6 +29,10 @@ export function lnrMonitorCompetitions(now:number){
    return false;
  })).map(([slug])=>String(slug));
 }
+export function lnrCollectionStatus(sources:readonly {status:string}[]){
+ const failed=sources.filter(s=>s.status==='failed').length;
+ return failed?'failed':sources.length?'observed':'idle';
+}
 export async function runLnrLiveMonitor(bucket:MonitorBucket,scheduledAt:number,read:typeof fetch=fetch,pause:(ms:number)=>Promise<void>=ms=>new Promise(resolve=>setTimeout(resolve,ms))){
  const startedAt=new Date().toISOString(),sources=[];
  for(const slug of lnrMonitorCompetitions(scheduledAt)){
@@ -68,9 +72,8 @@ export async function runLnrLiveMonitor(bucket:MonitorBucket,scheduledAt:number,
    }catch(error){sources.push({...health,status:'failed',matches:0,active:0,error:error instanceof Error?error.message:'Observation storage failed',observedAt:null,lastValidObservedAt:previous?.observedAt??null,retainedPrevious:!!previous});}
   }else sources.push({...health,status:'failed',matches:0,active:0,error:errorMessage,observedAt:null,lastValidObservedAt:previous?.observedAt??null,retainedPrevious:!!previous});
  }
- const failed=sources.filter(s=>s.status==='failed').length;
  const report={mode:'shadow',writesResults:false,scheduledAt:new Date(scheduledAt).toISOString(),startedAt,finishedAt:new Date().toISOString(),sources,
-  databaseWrites:0,sourceToDatabaseLatencyMs:null,status:failed?(failed===sources.length?'failed':'degraded'):sources.length?'observed':'idle'};
+  databaseWrites:0,sourceToDatabaseLatencyMs:null,status:lnrCollectionStatus(sources)};
  await bucket.put(LIVE_MONITOR_KEY,JSON.stringify(report));
  return report;
 }

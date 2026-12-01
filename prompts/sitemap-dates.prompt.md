@@ -22,7 +22,7 @@ Search engines must receive modification dates backed by a significant content c
 2. Validate the actual calendar day and time by round-tripping all supplied components. Reject rollover dates such as February 30, leap seconds and out-of-range times.
 3. Preserve the supplied instant; never read the current clock or infer an update from export, observation, scheduler or request time.
 4. The adapters supply this function only explicitly identified content-modification fields. `generatedAt` and player `checkedAt` are observation/export metadata and must not be substituted.
-5. Static/core routes without tracked content-modification evidence omit `lastmod`; missing timestamps never trigger a current-time fallback. Preserve all current sitemap URLs and other route metadata.
+5. Static/core routes without tracked content-modification evidence omit `lastmod`; missing timestamps never trigger a current-time fallback. The integration adapters use the reviewed canonical discovery policy in `lib/searchIndex.ts`: list the canonical root rather than its /agenda alias, omit noindex basic player cards and empty entities, and retain usable routes outside discovery. This reviewed SEO policy may reduce URLs and omit advisory changeFrequency/priority; date validation itself never selects or removes a URL. Never add lastmod merely because discovery policy changed.
 6. The helper has no filesystem, HTTP, environment or other external effects and does not mutate inputs.
 
 ## Verification

@@ -1,3 +1,4 @@
+import type {HighlightFact} from "./matchHighlights";
 import {readSourceStatusDetail} from "./sourceStatusDetail";
 import type { AgendaEvent, AgendaProvider } from "./agenda";
 import { getISODateInTimeZone } from "./timeZoneDate";
@@ -19,7 +20,7 @@ export type DailyEntry = {
   updatedAt?: string | null; sourceUrl?: string | null;
 };
 export type DailyAgendaData = {
-  entries: DailyEntry[]; source: "database" | "snapshot"; checkedAt: string;
+  entries: DailyEntry[]; highlightFacts?:HighlightFact[]; source: "database" | "snapshot"; checkedAt: string;
   snapshotAt: string; from: string; to: string;
 };
 

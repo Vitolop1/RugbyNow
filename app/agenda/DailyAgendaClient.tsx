@@ -5,7 +5,7 @@ import u from "@/app/components/fixtureBrowsing.module.css";
 import {isAgendaDate} from "@/lib/dailyAgenda";
 import {isLiveDataDelayed,preferNewerReading} from "@/lib/liveRefresh";
 
-import {selectFeaturedMatches} from "@/lib/featuredMatches";
+import {rugbyDiscipline} from "@/lib/headToHead";
 import {sourceStatusLabel} from "@/lib/sourceStatusDetail";
 import Link from "next/link";
 import SiteHeader from "@/app/components/SiteHeader";
@@ -18,6 +18,11 @@ import RugbyBall from "@/app/components/RugbyBall";
 import LiveStatusBadge from "@/app/components/LiveStatusBadge";
 import ProgrammeChannels from "@/app/components/ProgrammeChannels";
 import {dailyBroadcastQuery,getInternationalMatchBroadcasts} from "@/lib/internationalBroadcasts";
+import {useMatchHighlights,type HighlightStore} from "@/lib/useMatchHighlights";
+import {highlightIdentity} from "@/lib/matchHighlights";
+import MatchHighlightControl from "@/app/components/MatchHighlightControl";
+import HighlightPreferences from "@/app/components/HighlightPreferences";
+import hs from "@/app/components/matchHighlights.module.css";
 import {usePersonalization} from "@/lib/usePersonalization";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getLeagueLogo } from "@/lib/assets";
@@ -33,8 +38,8 @@ import { DAILY_COPY } from "./dailyCopy";
 import s from "./daily.module.css";
 
 
-function Glyph({name,filled=false}:{name:"star"|"left"|"right"|"calendar"|"search"|"tv"|"share"|"refresh"|"ball";filled?:boolean}) {
-  const paths = {star:"m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z",left:"m14 6-6 6 6 6",right:"m10 6 6 6-6 6",calendar:"M7 3v4m10-4v4M4 10h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z",search:"m20 20-5-5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z",tv:"M8 3l4 4 4-4M3 8h18v12H3Z",share:"M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7",refresh:"M20 7v5h-5M20 12a8 8 0 1 0-2 6",ball:"M4 20C0 6 6 0 20 4c4 14-2 20-16 16Zm3-3L17 7m-7 3 4 4m-2-6 4 4m-8 0 4 4"};
+function Glyph({name,filled=false}:{name:"star"|"left"|"right"|"calendar"|"search"|"tv"|"share"|"refresh"|"ball"|"bookmark";filled?:boolean}) {
+  const paths = {bookmark:"M6 3h12v18l-6-4-6 4V3Z",star:"m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z",left:"m14 6-6 6 6 6",right:"m10 6 6 6-6 6",calendar:"M7 3v4m10-4v4M4 10h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z",search:"m20 20-5-5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z",tv:"M8 3l4 4 4-4M3 8h18v12H3Z",share:"M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7",refresh:"M20 7v5h-5M20 12a8 8 0 1 0-2 6",ball:"M4 20C0 6 6 0 20 4c4 14-2 20-16 16Zm3-3L17 7m-7 3 4 4m-2-6 4 4m-8 0 4 4"};
   return <svg viewBox="0 0 24 24" aria-hidden="true" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]}/></svg>;
 }
 function Crest({slug,league=false,name}:{slug?:string;league?:boolean;name:string}) {
@@ -47,7 +52,7 @@ function Crest({slug,league=false,name}:{slug?:string;league?:boolean;name:strin
 function ProviderMark({id,name}:{id:string;name:string}) {return <BroadcasterLogo id={id} name={name}/>;}
 
 type AgendaViewContext = {
-  c: typeof DAILY_COPY[Lang]; timeZone:string; now:number;
+  c: typeof DAILY_COPY[Lang]; timeZone:string; now:number; highlights:HighlightStore;
   formatDay:(day:string,full?:boolean)=>string; formatTime:(entry:DailyEntry)=>string;
   statusLabel:(entry:DailyEntry)=>string;lang:Lang; isSaved:(entry:DailyEntry)=>boolean;
   toggleSaved:(entry:DailyEntry)=>void; calendar:(entry:DailyEntry)=>void;
@@ -74,10 +79,11 @@ function MatchRow({entry,withDate=false,featured=false,context}:{entry:DailyEntr
     const {c,isSaved,toggleSaved,formatDay,formatTime,statusLabel,timeZone,calendar,now,lang}=context;
     const state=dailyEntryState(entry,now);
     const active=["LIVE","HT","extra-time","shootout"].includes(state);
+    const highlighted=context.highlights.decisions.get(highlightIdentity(entry))?.selected;
     const fixture=<><span className={s.homeTeam}><span>{entry.home}</span><Crest slug={entry.homeSlug} name={entry.home}/></span><strong className={`${s.score} ${active?s.liveScore:""}`}>{entry.homeScore!=null&&entry.awayScore!=null?<>{entry.homeScore}<i>–</i>{entry.awayScore}</>:<i>vs</i>}</strong><span className={s.awayTeam}><Crest slug={entry.awaySlug} name={entry.away || ""}/><span>{entry.away}</span></span></>;
-    return <article id={featured?`featured-${entry.id}`:entry.id} className={`${s.matchRow} ${active?s.liveRow:""}`}>
-      <button className={`${s.star} ${isSaved(entry)?s.saved:""}`} title={isSaved(entry)?c.unsave:c.save} aria-label={`${isSaved(entry)?c.unsave:c.save}: ${entry.home} ${entry.away || ""}`} aria-pressed={isSaved(entry)} onClick={()=>toggleSaved(entry)}><Glyph name="star" filled={isSaved(entry)}/></button>
-      <div className={s.matchTime}>{withDate&&<span className={s.smallDate}>{formatDay(dailyEntryDate(entry,timeZone))}</span>}<time dateTime={entry.startsAt || entry.date}>{formatTime(entry)}</time>{active?<LiveStatusBadge state={state} label={statusLabel(entry)}/>:<span title={state==="pending"?c.noResult:undefined}>{statusLabel(entry)}</span>}{isLiveDataDelayed(entry.status,entry.updatedAt,now)&&<small className="rn-live-delayed" title={entry.updatedAt||undefined}>{({es:"Datos demorados",en:"Delayed data",fr:"Données retardées",it:"Dati in ritardo"})[lang]}</small>}</div>
+    return <article id={featured?`featured-${entry.id}`:entry.id} className={`${s.matchRow} ${active?s.liveRow:""} ${highlighted?hs.emphasized:""}`}>
+      <button className={`${s.star} ${isSaved(entry)?s.saved:""}`} title={isSaved(entry)?c.unsave:c.save} aria-label={`${isSaved(entry)?c.unsave:c.save}: ${entry.home} ${entry.away || ""}`} aria-pressed={isSaved(entry)} onClick={()=>toggleSaved(entry)}><Glyph name="bookmark" filled={isSaved(entry)}/></button>
+      <div className={s.matchTime}><MatchHighlightControl entry={entry} store={context.highlights} lang={lang}/>{withDate&&<span className={s.smallDate}>{formatDay(dailyEntryDate(entry,timeZone))}</span>}<time dateTime={entry.startsAt || entry.date}>{formatTime(entry)}</time>{active?<LiveStatusBadge state={state} label={statusLabel(entry)}/>:<span title={state==="pending"?c.noResult:undefined}>{statusLabel(entry)}</span>}{isLiveDataDelayed(entry.status,entry.updatedAt,now)&&<small className="rn-live-delayed" title={entry.updatedAt||undefined}>{({es:"Datos demorados",en:"Delayed data",fr:"Données retardées",it:"Dati in ritardo"})[lang]}</small>}</div>
       {entry.matchId&&entry.competitionSlug?<Link className={s.fixture} title={c.details} href={`/matches/${entry.competitionSlug}/${entry.matchId}`} onClick={()=>trackProductEvent("match_open",{match_id:entry.matchId!,competition:entry.competitionSlug!})}>{fixture}</Link>:<div className={s.fixture}>{fixture}</div>}
       <Watch entry={entry} context={context}/>
       <button className={s.calendar} disabled={!entry.startsAt} title={c.calendar} aria-label={`${c.calendar}: ${entry.home} ${entry.away || ""}`} onClick={()=>calendar(entry)}><Glyph name="calendar"/></button>
@@ -94,6 +100,9 @@ export default function DailyAgendaClient({initialData,initialDate,explicitDate=
   const [chosenDate,setDate] = useState(initialDate);
   const [followToday,setFollowToday] = useState(!explicitDate&&!initialEventId);
   const [filter,setFilter] = useState("all");
+  const [highlightOnly,setHighlightOnly]=useState(false);
+  const [teamFilter,setTeamFilter]=useState("");const [disciplineFilter,setDisciplineFilter]=useState("");
+  useEffect(()=>{if(!mounted)return;const params=new URL(location.href).searchParams;if(params.get("highlights")==="1"){setHighlightOnly(true);setCompetition(params.get("competition")||"");setTeamFilter(params.get("team")||"");const discipline=params.get("discipline");if(discipline==="rugby-union"||discipline==="rugby-sevens")setDisciplineFilter(discipline);}},[mounted]);
   const [region,setRegion] = useState("all");
   const [competition,setCompetition] = useState("");
   const [query,setQuery] = useState("");
@@ -106,6 +115,7 @@ export default function DailyAgendaClient({initialData,initialDate,explicitDate=
   const [now,setNow] = useState(Date.parse(initialData.checkedAt));
   const initialized = useRef(false);
   const request = useRef(0);
+  const highlights=useMatchHighlights(data.entries,data.highlightFacts||[],prefs,now);
   const today = agendaToday(now,timeZone);
   const date = selectedAgendaDate(chosenDate,today,followToday);
   useEffect(()=>{const tick=()=>setNow(Date.now());tick();const timer=setInterval(tick,60000);return()=>clearInterval(timer);},[]);
@@ -180,6 +190,9 @@ export default function DailyAgendaClient({initialData,initialDate,explicitDate=
     if(filter==="upcoming" && state!=="NS")return false;
     if(filter==="finished" && state!=="FT")return false;
     if(filter==="saved" && !isSaved(entry))return false;
+    if(teamFilter&&entry.homeSlug!==teamFilter&&entry.awaySlug!==teamFilter)return false;
+    if(disciplineFilter&&rugbyDiscipline(entry.competitionSlug||"")!==disciplineFilter)return false;
+    if(highlightOnly&&!highlights.decisions.get(highlightIdentity(entry))?.selected)return false;
     return true;
   };
   const dayMatches=matchesForAgendaDate(data.entries,date,timeZone);
@@ -191,13 +204,13 @@ export default function DailyAgendaClient({initialData,initialDate,explicitDate=
     const priority=(entries:DailyEntry[])=>{const rank=prefs.leagues.indexOf(entries[0].competitionSlug || "");return rank<0?1000+Math.min(...entries.map(agendaPriority)):rank;};
     return [...grouped.entries()].sort((a,b)=>priority(a[1])-priority(b[1]) || Math.min(...a[1].map(agendaPriority))-Math.min(...b[1].map(agendaPriority)) || a[1][0].competition.localeCompare(b[1][0].competition));
   },[matches,prefs.leagues]);
-  const featured=filter==="all"&&!query&&!competition&&region==="all"?selectFeaturedMatches(data.entries,date,timeZone,now,prefs):[];
-  const activeFilters=Boolean(filter!=="all"||query||competition||region!=="all"||(dayMatches.length>0&&prefs.hidden.length));
+  const featured=filter==="all"&&!query&&!competition&&region==="all"?data.entries.filter(entry=>entry.kind==="match"&&highlights.decisions.get(highlightIdentity(entry))?.selected&&dailyEntryDate(entry,timeZone)>=date&&dailyEntryDate(entry,timeZone)<=shiftAgendaDate(date,7)):[];
+  const activeFilters=Boolean(teamFilter||disciplineFilter||highlightOnly||filter!=="all"||query||competition||region!=="all"||(dayMatches.length>0&&prefs.hidden.length));
   const dayState=agendaSurfaceState({busy,error,visible:matches.length,filtered:activeFilters});
   const nextTimeline=buildFixtureTimeline({entries:data.entries.filter(matchesFilter),fromDate:date,timeZone,includeFromDate:false});
   const entriesById=new Map(data.entries.map(entry=>[entry.id,entry]));
   const recentDay=data.entries.filter(entry=>entry.kind==="match" && entry.status==="FT" && dailyEntryDate(entry,timeZone)<date).map(entry=>dailyEntryDate(entry,timeZone)).sort().at(-1);
-  const reset=()=>{setQuery("");setCompetition("");setRegion("all");setFilter("all");};
+  const reset=()=>{setQuery("");setCompetition("");setRegion("all");setFilter("all");setHighlightOnly(false);setTeamFilter("");setDisciplineFilter("");const url=new URL(location.href);for(const key of ["highlights","team","competition","discipline"])url.searchParams.delete(key);history.replaceState(null,"",url);};
   function toggleSaved(entry:DailyEntry){
     const next=isSaved(entry) ? saved.filter(id=>id!==entry.id && id!==entry.editorial?.id) : [...saved,entry.id];
     setSaved(next);try{localStorage.setItem("rn:agenda-saved",JSON.stringify(next));}catch{}
@@ -217,13 +230,13 @@ export default function DailyAgendaClient({initialData,initialDate,explicitDate=
     if(!isAgendaDate(next))return;
     history.replaceState(null,"",agendaDateUrl(location.href,next));setFollowToday(follow);setDate(next);
   }
-  const view:AgendaViewContext={c,lang,timeZone,now,formatDay,formatTime,statusLabel,isSaved,toggleSaved,calendar,share};
+  const view:AgendaViewContext={c,lang,timeZone,now,formatDay,formatTime,statusLabel,isSaved,toggleSaved,calendar,share,highlights};
   return <div className={`${s.page} ${prefs.density==="comfortable"?"rn-comfortable":""}`}>
     <SiteHeader/>
     <main className={`${s.main} rn-sports-main`}>
       <div className={s.titleRow}><div><h1>{c.title}<span className={s.titleDot}>.</span></h1></div><div className={s.update}><span className={`${s.dot} ${data.source==="snapshot"?s.backupDot:""}`}/><span>{data.source==="snapshot"?c.backup:c.checked}<time dateTime={data.source==="snapshot"?data.snapshotAt:data.checkedAt}>{new Intl.DateTimeFormat(locale,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone}).format(new Date(data.source==="snapshot"?data.snapshotAt:data.checkedAt))}</time></span><button onClick={()=>setRefresh(value=>value+1)} aria-label={c.retry} disabled={busy}><Glyph name="refresh"/></button></div></div>
       <div className={`${s.layout} rn-sports-grid`}>
-        <CompetitionSidebar selected={competition} pumasSelected={region==="pumas"} onSelect={slug=>{setCompetition(competition===slug?"":slug);setRegion("all");}} onPumas={()=>{setRegion(region==="pumas"?"all":"pumas");setCompetition("");}}/>
+        <CompetitionSidebar selected={competition} pumasSelected={region==="pumas"} onSelect={slug=>{setTeamFilter("");setDisciplineFilter("");setCompetition(competition===slug?"":slug);setRegion("all");}} onPumas={()=>{setRegion(region==="pumas"?"all":"pumas");setCompetition("");}}/>
         <div className={`${s.content} rn-sports-content`}>
           <section className={s.board} aria-label={c.agenda}>
             <header className={u.dayHeading}><h2>{date===today?c.today:c.selectedDay}</h2><time dateTime={date}>{formatDay(date,true)}</time></header>
@@ -233,6 +246,7 @@ export default function DailyAgendaClient({initialData,initialDate,explicitDate=
             </details><details data-fixture-filters className={u.optionalControls}><summary>{c.searchAndFilter}{activeFilters?" · ●":""}</summary><div className={s.filters}><div className={s.statusTabs}>{[["all",c.all],["live",c.live],["upcoming",c.upcoming],["finished",c.finished],["saved",c.saved],["following",lang==="es"?"Siguiendo":lang==="fr"?"Suivis":lang==="it"?"Seguiti":"Following"]].map(([value,label])=><button key={value} aria-pressed={filter===value} className={filter===value?s.activeTab:""} onClick={()=>setFilter(value)}>{value==="live"&&<span className={s.liveDot}/>}{value==="saved"&&<Glyph name="star"/>}{label}{value==="live"&&<small>{dayMatches.filter(entry=>["LIVE","HT"].includes(dailyEntryState(entry,now))).length}</small>}</button>)}</div><label className={s.search}><Glyph name="search"/><input type="search" value={query} placeholder={c.search} aria-label={c.search} onChange={event=>setQuery(event.target.value)}/></label></div>
             <div className={s.minorFilters}><label><span className={s.srOnly}>{c.allRegions}</span><select aria-label={c.allRegions} value={region} onChange={event=>{setRegion(event.target.value);setCompetition("");}}><option value="all">{c.allRegions}</option><option value="argentina">{c.argentina}</option><option value="international">{c.international}</option><option value="pumas">Los Pumas</option></select></label><span>{matches.length} {matches.length===1?c.match:c.matches}{busy&&<small className={s.loading} role="status"><RugbyBall spinning small/>{c.loading}</small>}</span>{featured.length>0&&<button className={s.featuredToggle} aria-expanded={showFeatured} aria-controls="agenda-featured" onClick={()=>setShowFeatured(value=>!value)}><Glyph name="star"/>{showFeatured?c.hideFeatured:c.showFeatured}<span aria-hidden="true">{showFeatured?"−":"+"}</span></button>}</div>
             </details></div>
+            <HighlightPreferences store={highlights} lang={lang} only={highlightOnly} onOnly={setHighlightOnly} onReset={reset} scope={teamFilter?(data.entries.find(e=>e.homeSlug===teamFilter)?.home||data.entries.find(e=>e.awaySlug===teamFilter)?.away||teamFilter):competition?data.entries.find(e=>e.competitionSlug===competition)?.competition:undefined}/>
             {featured.length>0&&<section id="agenda-featured" className={s.featuredPanel} aria-label={c.featuredTitle} hidden={!showFeatured}><div className={s.sectionTitle}><h2>★ {c.featuredTitle}</h2><small>{c.editorialRecommendation}</small></div>{featured.map(entry=><MatchRow key={`featured-${entry.id}`} entry={entry} withDate featured context={view}/>)}</section>}
             {error&&<div className={s.error} role="alert">{c.error}<button onClick={()=>setRefresh(value=>value+1)}>{c.retry}</button></div>}
             <div className={s.tableLabels}><span/><span>{c.time}</span><span>{c.teams}</span><span>{c.tv}</span><span/></div>

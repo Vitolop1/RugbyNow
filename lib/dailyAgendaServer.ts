@@ -1,3 +1,6 @@
+import {buildHighlightFacts} from "./highlightFacts";
+import highlightTables from "../data/official-standings.json";
+import highlightSchedule from "../data/world-cup-2027.json";
 import {getUrbaCalendarData,isUrbaRegularDate} from "./urbaCalendarData";
 import {getLnrCalendarData} from "./proD2CalendarData";
 import {worldCup2027Matches} from "./worldCup2027";
@@ -49,5 +52,5 @@ export async function loadDailyAgenda(date: string): Promise<DailyAgendaData> {
   }
   const entries=buildDailyEntries(rows,EDITORIAL_AGENDA).filter(entry=>entry.date>=from);
   const lastDate=entries.reduce((last,entry)=>entry.date>last?entry.date:last,date);
-  return {entries,source,checkedAt,snapshotAt:snapshot.generatedAt,from,to:lastDate};
+  return {entries,highlightFacts:buildHighlightFacts(entries,highlightTables.tables,highlightSchedule,Date.parse(checkedAt)),source,checkedAt,snapshotAt:snapshot.generatedAt,from,to:lastDate};
 }

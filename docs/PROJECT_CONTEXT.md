@@ -60,6 +60,8 @@ Mapa de entrada:
 
 ## Lecciones que no hay que perder
 
+- Las recomendaciones basadas en fases oficiales deben cotejar número, comienzo UTC y ambos slugs resueltos con una única fila de fuente. Un cruce condicional sin equipos identificados no acredita una final o semifinal para equipos supuestos; regresión en tests/matchHighlights.formal.test.ts.
+
 - Si el navegador rechaza el acceso a `localStorage`, idioma, tema y zona horaria siguen operativos durante la navegación en la misma pestaña. La prueba de #32 ejercita errores de lectura, escritura y acceso en Chromium a 1440 y 390 px. Configuración usa textos que no dan por hecho el guardado.
 
 - GitHub había desactivado importaciones por inactividad. Un despliegue verde no demuestra actualización de datos. Revisar workflow, variables de activación, ejecución real y artefactos. Los programas que inventaban reloj/finales no deben reactivarse.

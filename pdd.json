@@ -1,6 +1,7 @@
 {
   "code": {
     "commands": {
+      "prompts/smart-highlights.prompt.md": "node --import tsx scripts/pdd-highlights.mjs",
       "prompts/live-health.prompt.md": "node --import tsx scripts/pdd-code.mjs live",
       "prompts/lnr-broadcast-integrity.prompt.md": "node --import tsx scripts/pdd-code.mjs broadcast",
       "prompts/advertising-lifecycle.prompt.md": "node --import tsx scripts/pdd-code.mjs advertising",
@@ -101,6 +102,27 @@
         "needs": [
           "local-worker"
         ]
+      },
+      {
+        "id": "smart-highlights",
+        "name": "Explainable highlights and local personal overrides in real browser",
+        "when": [
+          "lib/*Highlight*",
+          "lib/highlight*",
+          "app/components/*Highlight*",
+          "app/components/matchHighlights.module.css",
+          "app/agenda/DailyAgendaClient.tsx",
+          "scripts/pdd-highlights.mjs",
+          "scripts/verify-smart-highlights.mjs",
+          "tests/matchHighlights*",
+          "prompts/smart-highlights.prompt.md"
+        ],
+        "run": "node scripts/verify-smart-highlights.mjs",
+        "needs": [
+          "browser",
+          "local-server"
+        ],
+        "scope": "integration"
       },
       {
         "id": "autopilot-discovery",

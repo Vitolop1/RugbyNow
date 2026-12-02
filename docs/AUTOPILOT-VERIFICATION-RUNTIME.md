@@ -29,3 +29,7 @@ Evidencia local conservada: `/home/pc/.local/state/rugbynow-verification-runtime
 5. Reejecutar el gate desde la base revisada. Solo después responder al bloqueo de issue86 y archivar su hold del dispatcher con la evidencia; conservar historial y código de Noticias.
 
 Para revertir el ajuste instalado, verificar primero versión, respaldo y que el archivo actual difiera únicamente en ese argv; restaurar los bytes del respaldo con reemplazo atómico. Mantener detenido el consumo de IA hasta disponer de otra solución revisada que no invoque el intérprete alojado. No cambiar la cuota o los tests para eludir el bloqueo.
+
+## Observación productiva pendiente
+
+El último sync-live consultado [46909608007](https://github.com/Vitolop1/RugbyNow/actions/runs/46909608007) falló en el descubrimiento de ar-urba-top14:0 filas de fuente. El proceso declaró degradación,0 partidos activos esperados y preservó los datos existentes. No se atribuye este incidente al despliegue sin evidencia. sync-matches46915952081, Application checks y Workers Builds de main pasaron. Investigar esta fuente sin inventar fixtures ni convertir una ausencia en éxito.

@@ -1,6 +1,6 @@
 # Verificador de Autopilot: revisión pendiente
 
-Estado al 2 de diciembre de 2026: propuesta operativa, **no aprobada para integrar**. La aplicación y Product Evolution 3.0 ya están publicadas mediante PR109/112/113; este cambio no modifica la aplicación.
+Estado al 2 de diciembre de 2026: propuesta operativa con revisión técnica independiente completada; **pendiente de aprobación humana para integrar**. La aplicación y Product Evolution 3.0 ya están publicadas mediante PR109/112/113; este cambio no modifica la aplicación.
 
 ## Causa reproducida y corrección propuesta
 
@@ -14,16 +14,16 @@ No cambia observe, Medium, una tarea simultánea, protecciones, aprobación huma
 
 Fresh Verifier, sesión independiente de Codex Medium:208 tests nativos, TypeScript,10 historias contra código y lint pasaron. Las cuatro suites reales de navegador pasaron, incluyendo1440/390 y recorridos320 existentes, cuatro idiomas, ambos temas y486 encuentros cargables. Se corrigieron defectos reproducidos RED→GREEN de limpieza de procesos descendientes y conservación CRLF. Una mutación deliberada del código de salida del puerto ocupado hizo fallar la aserción `0 !== 1`; restaurada la implementación volvió a pasar.
 
-`pdd prove --base origin/main`: **Not proved**, no PASS. La base aún contiene las recetas anteriores y la auditoría heredada intentó escribir fuera del entorno de aislamiento de la revisión. No se debilitó ni omitió este control.
+`pdd prove --base origin/main`: resultado global **Failed (exit 1)**. La auditoría heredada no pudo escribir su lock fuera del entorno de aislamiento de la revisión. Además, las recetas propuestas y las capacidades ausentes quedaron **Not proved**: la base todavía contiene las recetas anteriores. Son estados distintos; ninguno equivale a PASS. No se debilitó ni omitió este control.
 
-La segunda revisión ciega de solo lectura no terminó: el wrapper salió75 al no poder consultar la cuota (`quota_probe_unavailable`) y escribió la pausa persistente. No hay aprobación independiente final. El PR se mantiene borrador; no integrar ni reanudar#86 con esta propuesta sin completar la revisión y adoptar las recetas revisadas en main.
+Los intentos de revisión mediante el wrapper salieron75 al no poder consultar la cuota (`quota_probe_unavailable`), aunque una consulta directa posterior informó cuota incluida disponible y saldo extra cero. Se preservó la pausa fail-closed. La revisión ciega independiente finalmente se completó en una sesión de solo lectura: no encontró bloqueos en código y exigió corregir la distinción Failed/Not proved anterior. Esa precisión ya está corregida. Falta aprobación humana para integrar y adopción de las recetas revisadas en main antes de reanudar#86 con esta propuesta.
 
 Evidencia local conservada: `/home/pc/.local/state/rugbynow-verification-runtime/` y `.local-qa/fresh-verifier-nbcoz_ku/` dentro del worktree. Las capturas generadas al verificar se conservan localmente; no reemplazan las capturas históricas publicadas.
 
 ## Reanudación y recuperación
 
 1. Comprobar cuota incluida con el probe determinista; nunca habilitar saldo extra, API keys ni intérprete remoto.
-2. Completar la revisión ciega sobre estos archivos y los resultados independientes; resolver hallazgos antes de aprobar.
+2. La revisión ciega y su corrección documental están completadas; obtener aprobación humana para integrar este PR protegido.
 3. Tras aprobación y controles, integrar por PR normal y actualizar main con fast-forward.
 4. Comprobar el ajuste local con `python3 scripts/autopilot/apply-pdd-code-target.py /home/pc/.local/lib/pdd-next/node_modules/@promptdriven/pdd`. Es idempotente y rechaza versiones distintas.
 5. Reejecutar el gate desde la base revisada. Solo después responder al bloqueo de issue86 y archivar su hold del dispatcher con la evidencia; conservar historial y código de Noticias.

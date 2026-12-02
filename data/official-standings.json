@@ -210,7 +210,7 @@
       "season": "2026/2027",
       "sourceUrl": "https://prod2.lnr.fr/classement",
       "sourceName": "LNR · PRO D2",
-      "checkedAt": "2026-12-02T00:04:52.469Z",
+      "checkedAt": "2026-12-02T03:33:43.386Z",
       "roundDate": "2026-11-27",
       "phase": "regular",
       "rows": [
@@ -430,7 +430,7 @@
       "phase": "pool",
       "sourceName": "EPCR",
       "sourceUrl": "https://www.epcrugby.com/champions-cup/matches/pool-tables",
-      "checkedAt": "2026-12-02T00:04:54.677Z",
+      "checkedAt": "2026-12-02T03:33:45.491Z",
       "roundDate": null,
       "rows": [
         {
@@ -849,7 +849,7 @@
       "phase": "pool",
       "sourceName": "EPCR",
       "sourceUrl": "https://www.epcrugby.com/challenge-cup/matches/pool-tables",
-      "checkedAt": "2026-12-02T00:04:55.495Z",
+      "checkedAt": "2026-12-02T03:33:46.167Z",
       "roundDate": null,
       "rows": [
         {
@@ -1165,7 +1165,7 @@
       "season": "2026/2027",
       "sourceUrl": "https://top14.lnr.fr/classement",
       "sourceName": "LNR · TOP 14",
-      "checkedAt": "2026-12-02T00:04:53.608Z",
+      "checkedAt": "2026-12-02T03:33:44.466Z",
       "roundDate": "2026-11-29",
       "phase": "regular",
       "rows": [

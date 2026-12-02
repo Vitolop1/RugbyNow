@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T00:05:27.128Z",
+  "generatedAt": "2026-12-02T03:34:46.741Z",
   "items": [
     {
       "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/01/xv-de-france-sondage-ou-situez-vous-ce-france-afrique-du-sud-dans-la-legende-de-lequipe-de-france-13680472.php",
@@ -686,16 +686,16 @@
     {
       "sourceId": "uar",
       "ok": true,
-      "checkedAt": "2026-12-02T00:05:27.128Z",
+      "checkedAt": "2026-12-02T03:34:46.741Z",
       "count": 12,
-      "lastSuccessAt": "2026-12-02T00:05:27.128Z",
+      "lastSuccessAt": "2026-12-02T03:34:46.741Z",
       "status": "fresh",
       "retainedCount": 0
     },
     {
       "sourceId": "espn",
       "ok": false,
-      "checkedAt": "2026-12-02T00:05:27.128Z",
+      "checkedAt": "2026-12-02T03:34:46.741Z",
       "count": 0,
       "lastSuccessAt": "2026-12-01T15:48:25.105Z",
       "status": "fallback",
@@ -704,36 +704,36 @@
     {
       "sourceId": "bbc",
       "ok": true,
-      "checkedAt": "2026-12-02T00:05:27.128Z",
+      "checkedAt": "2026-12-02T03:34:46.741Z",
       "count": 12,
-      "lastSuccessAt": "2026-12-02T00:05:27.128Z",
+      "lastSuccessAt": "2026-12-02T03:34:46.741Z",
       "status": "fresh",
       "retainedCount": 0
     },
     {
       "sourceId": "rugbyrama",
       "ok": true,
-      "checkedAt": "2026-12-02T00:05:27.128Z",
+      "checkedAt": "2026-12-02T03:34:46.741Z",
       "count": 12,
-      "lastSuccessAt": "2026-12-02T00:05:27.128Z",
+      "lastSuccessAt": "2026-12-02T03:34:46.741Z",
       "status": "fresh",
       "retainedCount": 0
     },
     {
       "sourceId": "sa-rugby-mag",
       "ok": true,
-      "checkedAt": "2026-12-02T00:05:27.128Z",
+      "checkedAt": "2026-12-02T03:34:46.741Z",
       "count": 10,
-      "lastSuccessAt": "2026-12-02T00:05:27.128Z",
+      "lastSuccessAt": "2026-12-02T03:34:46.741Z",
       "status": "fresh",
       "retainedCount": 0
     },
     {
       "sourceId": "fir",
       "ok": true,
-      "checkedAt": "2026-12-02T00:05:27.128Z",
+      "checkedAt": "2026-12-02T03:34:46.741Z",
       "count": 10,
-      "lastSuccessAt": "2026-12-02T00:05:27.128Z",
+      "lastSuccessAt": "2026-12-02T03:34:46.741Z",
       "status": "fresh",
       "retainedCount": 0
     }

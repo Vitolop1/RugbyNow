@@ -7,7 +7,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de Oyonnax Rugby (2026-2027) par poste ainsi que le staff du club de PRO D2. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Pro D2",
       "sourceUrl": "https://prod2.lnr.fr/club/oyonnax/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:11.281Z",
+      "checkedAt": "2026-12-02T03:34:32.425Z",
       "players": [
         {
           "id": "lnr-450",
@@ -466,7 +466,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de FC Grenoble Rugby - FCG (2026-2027) par poste ainsi que le staff du club de PRO D2. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Pro D2",
       "sourceUrl": "https://prod2.lnr.fr/club/grenoble/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:11.585Z",
+      "checkedAt": "2026-12-02T03:34:37.953Z",
       "players": [
         {
           "id": "lnr-859",
@@ -885,7 +885,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de Biarritz Olympique - BOPB (2026-2027) par poste ainsi que le staff du club de PRO D2. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Pro D2",
       "sourceUrl": "https://prod2.lnr.fr/club/biarritz/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:14.676Z",
+      "checkedAt": "2026-12-02T03:34:35.015Z",
       "players": [
         {
           "id": "lnr-1583",
@@ -1304,7 +1304,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de Provence Rugby (2026-2027) par poste ainsi que le staff du club de PRO D2. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Pro D2",
       "sourceUrl": "https://prod2.lnr.fr/club/provence-rugby/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:12.075Z",
+      "checkedAt": "2026-12-02T03:34:32.275Z",
       "players": [
         {
           "id": "lnr-2041",
@@ -1771,7 +1771,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de CA Brive (2026-2027) par poste ainsi que le staff du club de PRO D2. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Pro D2",
       "sourceUrl": "https://prod2.lnr.fr/club/brive/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:12.595Z",
+      "checkedAt": "2026-12-02T03:34:33.201Z",
       "players": [
         {
           "id": "lnr-380",
@@ -1868,6 +1868,14 @@
           "position": "1ère ligne",
           "sourceUrl": "https://prod2.lnr.fr/joueur/11868-valerio-siciliano",
           "country": "Italie"
+        },
+        {
+          "id": "lnr-306",
+          "slug": "lnr-306-zaccharie-affane",
+          "name": "Zaccharie AFFANE",
+          "position": "1ère ligne",
+          "sourceUrl": "https://prod2.lnr.fr/joueur/306-zaccharie-affane",
+          "country": "France"
         },
         {
           "id": "lnr-385",
@@ -2206,7 +2214,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de US Dax (2026-2027) par poste ainsi que le staff du club de PRO D2. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Pro D2",
       "sourceUrl": "https://prod2.lnr.fr/club/dax/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:15.455Z",
+      "checkedAt": "2026-12-02T03:34:35.790Z",
       "players": [
         {
           "id": "lnr-11028",
@@ -2505,7 +2513,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de Soyaux-Angoulême XV - SAXV (2026-2027) par poste ainsi que le staff du club de PRO D2. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Pro D2",
       "sourceUrl": "https://prod2.lnr.fr/club/angouleme/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:13.280Z",
+      "checkedAt": "2026-12-02T03:34:34.109Z",
       "players": [
         {
           "id": "lnr-784",
@@ -2940,7 +2948,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de US Montauban - USM Sapiac (2026-2027) par poste ainsi que le staff du club de PRO D2. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Pro D2",
       "sourceUrl": "https://prod2.lnr.fr/club/montauban/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:14.430Z",
+      "checkedAt": "2026-12-02T03:34:35.011Z",
       "players": [
         {
           "id": "lnr-1382",
@@ -3351,7 +3359,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de Stade Aurillacois (2026-2027) par poste ainsi que le staff du club de PRO D2. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Pro D2",
       "sourceUrl": "https://prod2.lnr.fr/club/aurillac/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:13.194Z",
+      "checkedAt": "2026-12-02T03:34:33.848Z",
       "players": [
         {
           "id": "lnr-1567",
@@ -3722,7 +3730,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de SU Agen - SUA (2026-2027) par poste ainsi que le staff du club de PRO D2. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Pro D2",
       "sourceUrl": "https://prod2.lnr.fr/club/agen/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:13.830Z",
+      "checkedAt": "2026-12-02T03:34:34.401Z",
       "players": [
         {
           "id": "lnr-3129",
@@ -4101,7 +4109,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de Valence Romans (2026-2027) par poste ainsi que le staff du club de PRO D2. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Pro D2",
       "sourceUrl": "https://prod2.lnr.fr/club/valence-romans/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:12.675Z",
+      "checkedAt": "2026-12-02T03:34:33.585Z",
       "players": [
         {
           "id": "lnr-2807",
@@ -4432,7 +4440,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de Colomiers Rugby - CR (2026-2027) par poste ainsi que le staff du club de PRO D2. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Pro D2",
       "sourceUrl": "https://prod2.lnr.fr/club/colomiers/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:15.191Z",
+      "checkedAt": "2026-12-02T03:34:35.602Z",
       "players": [
         {
           "id": "lnr-2752",
@@ -4811,7 +4819,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de Stade Niçois Rugby (2026-2027) par poste ainsi que le staff du club de PRO D2. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Pro D2",
       "sourceUrl": "https://prod2.lnr.fr/club/nice/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:15.795Z",
+      "checkedAt": "2026-12-02T03:34:36.126Z",
       "players": [
         {
           "id": "lnr-1473",
@@ -5238,7 +5246,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de RC Narbonnais (2026-2027) par poste ainsi que le staff du club de PRO D2. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Pro D2",
       "sourceUrl": "https://prod2.lnr.fr/club/narbonne/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:15.854Z",
+      "checkedAt": "2026-12-02T03:34:36.602Z",
       "players": [
         {
           "id": "lnr-13663",
@@ -5633,7 +5641,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de AS Béziers Hérault (2026-2027) par poste ainsi que le staff du club de PRO D2. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Pro D2",
       "sourceUrl": "https://prod2.lnr.fr/club/beziers/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:16.141Z",
+      "checkedAt": "2026-12-02T03:34:37.060Z",
       "players": [
         {
           "id": "lnr-2286",
@@ -6028,7 +6036,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de USON Nevers Rugby (2026-2027) par poste ainsi que le staff du club de PRO D2. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Pro D2",
       "sourceUrl": "https://prod2.lnr.fr/club/nevers/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:17.160Z",
+      "checkedAt": "2026-12-02T03:34:37.928Z",
       "players": [
         {
           "id": "lnr-2802",
@@ -6527,7 +6535,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de Stade Toulousain - ST (2026-2027) par poste ainsi que le staff du club de TOP 14. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Top 14",
       "sourceUrl": "https://top14.lnr.fr/club/toulouse/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:16.838Z",
+      "checkedAt": "2026-12-02T03:34:38.248Z",
       "players": [
         {
           "id": "lnr-2399",
@@ -6994,7 +7002,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de Section Paloise - Pau (2026-2027) par poste ainsi que le staff du club de TOP 14. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Top 14",
       "sourceUrl": "https://top14.lnr.fr/club/pau/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:17.118Z",
+      "checkedAt": "2026-12-02T03:34:39.437Z",
       "players": [
         {
           "id": "lnr-1849",
@@ -7525,16 +7533,8 @@
       "seasonEvidence": "Découvrez tout l'effectif de Union Bordeaux-Bègles - UBB (2026-2027) par poste ainsi que le staff du club de TOP 14. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Top 14",
       "sourceUrl": "https://top14.lnr.fr/club/bordeaux-begles/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:17.387Z",
+      "checkedAt": "2026-12-02T03:34:38.771Z",
       "players": [
-        {
-          "id": "lnr-306",
-          "slug": "lnr-306-zaccharie-affane",
-          "name": "Zaccharie AFFANE",
-          "position": "1ère ligne",
-          "sourceUrl": "https://top14.lnr.fr/joueur/306-zaccharie-affane",
-          "country": "France"
-        },
         {
           "id": "lnr-1509",
           "slug": "lnr-1509-lasha-pkhakadze",
@@ -7606,14 +7606,6 @@
           "position": "1ère ligne",
           "sourceUrl": "https://top14.lnr.fr/joueur/329-jefferson-poirot",
           "country": "France"
-        },
-        {
-          "id": "lnr-903",
-          "slug": "lnr-903-tomaakino-taufa",
-          "name": "Tomaakino TAUFA",
-          "position": "1ère ligne",
-          "sourceUrl": "https://top14.lnr.fr/joueur/903-tomaakino-taufa",
-          "country": "Tonga"
         },
         {
           "id": "lnr-340",
@@ -8008,7 +8000,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de Aviron Bayonnais (2026-2027) par poste ainsi que le staff du club de TOP 14. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Top 14",
       "sourceUrl": "https://top14.lnr.fr/club/bayonne/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:19.098Z",
+      "checkedAt": "2026-12-02T03:34:39.723Z",
       "players": [
         {
           "id": "lnr-2669",
@@ -8467,7 +8459,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de Stade Rochelais (2026-2027) par poste ainsi que le staff du club de TOP 14. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Top 14",
       "sourceUrl": "https://top14.lnr.fr/club/la-rochelle/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:18.673Z",
+      "checkedAt": "2026-12-02T03:34:39.721Z",
       "players": [
         {
           "id": "lnr-935",
@@ -8910,7 +8902,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de Stade Français Paris (2026-2027) par poste ainsi que le staff du club de TOP 14. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Top 14",
       "sourceUrl": "https://top14.lnr.fr/club/paris/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:19.243Z",
+      "checkedAt": "2026-12-02T03:34:40.157Z",
       "players": [
         {
           "id": "lnr-2713",
@@ -9433,7 +9425,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de Montpellier Hérault Rugby (2026-2027) par poste ainsi que le staff du club de TOP 14. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Top 14",
       "sourceUrl": "https://top14.lnr.fr/club/montpellier/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:18.114Z",
+      "checkedAt": "2026-12-02T03:34:38.994Z",
       "players": [
         {
           "id": "lnr-1368",
@@ -9554,6 +9546,14 @@
           "position": "1ère ligne",
           "sourceUrl": "https://top14.lnr.fr/joueur/1000-reda-wardi",
           "country": "France"
+        },
+        {
+          "id": "lnr-903",
+          "slug": "lnr-903-tomaakino-taufa",
+          "name": "Tomaakino TAUFA",
+          "position": "1ère ligne",
+          "sourceUrl": "https://top14.lnr.fr/joueur/903-tomaakino-taufa",
+          "country": "Tonga"
         },
         {
           "id": "lnr-1383",
@@ -9916,7 +9916,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de LOU Rugby - Lyon (2026-2027) par poste ainsi que le staff du club de TOP 14. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Top 14",
       "sourceUrl": "https://top14.lnr.fr/club/lyon/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:18.518Z",
+      "checkedAt": "2026-12-02T03:34:38.541Z",
       "players": [
         {
           "id": "lnr-1060",
@@ -10415,7 +10415,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de USA Perpignan - USAP (2026-2027) par poste ainsi que le staff du club de TOP 14. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Top 14",
       "sourceUrl": "https://top14.lnr.fr/club/perpignan/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:19.893Z",
+      "checkedAt": "2026-12-02T03:34:40.479Z",
       "players": [
         {
           "id": "lnr-2009",
@@ -10826,7 +10826,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de ASM Clermont (2026-2027) par poste ainsi que le staff du club de TOP 14. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Top 14",
       "sourceUrl": "https://top14.lnr.fr/club/clermont/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:20.101Z",
+      "checkedAt": "2026-12-02T03:34:40.166Z",
       "players": [
         {
           "id": "lnr-862",
@@ -11253,7 +11253,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de RC Toulon - RCT (2026-2027) par poste ainsi que le staff du club de TOP 14. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Top 14",
       "sourceUrl": "https://top14.lnr.fr/club/toulon/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:18.870Z",
+      "checkedAt": "2026-12-02T03:34:40.207Z",
       "players": [
         {
           "id": "lnr-2297",
@@ -11688,7 +11688,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de Castres Olympique - CO (2026-2027) par poste ainsi que le staff du club de TOP 14. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Top 14",
       "sourceUrl": "https://top14.lnr.fr/club/castres/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:20.151Z",
+      "checkedAt": "2026-12-02T03:34:40.755Z",
       "players": [
         {
           "id": "lnr-560",
@@ -12147,7 +12147,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de Racing 92 (2026-2027) par poste ainsi que le staff du club de TOP 14. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Top 14",
       "sourceUrl": "https://top14.lnr.fr/club/racing-92/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:19.835Z",
+      "checkedAt": "2026-12-02T03:34:41.131Z",
       "players": [
         {
           "id": "lnr-11098",
@@ -12582,7 +12582,7 @@
       "seasonEvidence": "Découvrez tout l'effectif de RC Vannes - RCV (2026-2027) par poste ainsi que le staff du club de TOP 14. 1ère ligne, 2ème ligne, arrière, ailier, centre, etc.",
       "sourceName": "LNR · Top 14",
       "sourceUrl": "https://top14.lnr.fr/club/vannes/effectif-staff",
-      "checkedAt": "2026-12-02T00:05:20.615Z",
+      "checkedAt": "2026-12-02T03:34:40.741Z",
       "players": [
         {
           "id": "lnr-2536",

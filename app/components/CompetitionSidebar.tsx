@@ -26,7 +26,7 @@ export default function CompetitionSidebar({selected,onSelect,onPumas,pumasSelec
     <Link href="/" className={`rn-sidebar-today ${path==="/"||path==="/agenda"?"rn-nav-current":""}`}><span aria-hidden="true">◉</span>{c.today}</Link>
     <div className="rn-sidebar-heading">{c.title}<small>{leagues.length}</small></div>
     <details open className="rn-nav-group"><summary><span>★ {c.featured}</span><small>{featured.length}</small></summary><div>
-      <div className={`rn-nav-league ${pumasSelected?"rn-nav-current":""}`}>{onPumas?<button type="button" onClick={onPumas}><img src={getTeamLogo("argentina")} alt="" width={20} height={20}/><span>Los Pumas</span></button>:<Link href="/teams/argentina"><img src={getTeamLogo("argentina")} alt="" width={20} height={20}/><span>Los Pumas</span></Link>}</div>{featured.map(row)}
+      <div className={`rn-nav-league ${pumasSelected?"rn-nav-current":""}`}><Link href="/teams/argentina?discipline=rugby-union"><img src={getTeamLogo("argentina")} alt="" width={20} height={20}/><span>Los Pumas</span></Link></div>{featured.map(row)}
     </div></details>
     {(["argentina","international","europe","america"] as const).map(key=>{const list=visible.filter(l=>group(l)===key);return list.length?<details key={key} open={key==="argentina"||key==="international"} className="rn-nav-group"><summary><span>{key==="argentina"?"🇦🇷":key==="europe"?"🇪🇺":key==="america"?"🌎":"🌐"} {c[key]}</span><small>{list.length}</small></summary><div>{list.map(row)}</div></details>:null;})}
     <Link className="rn-sidebar-all" href="/leagues">{c.all} →</Link><Link className="rn-sidebar-config" href="/settings">⚙ {c.settings}</Link>

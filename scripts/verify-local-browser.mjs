@@ -62,6 +62,7 @@ try {
     if (await reject.isVisible()) await reject.click();
     const save = page.getByRole('button', { name: /^Guardar:/ }).first();
     await save.click();
+    await page.locator('[data-fixture-filters] > summary').click();
     await page.getByRole('button', { name: 'Favoritos', exact: true }).click();
     assert.ok(await page.locator('article[id^="match-"]').count(), 'saved fixture must remain visible');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${name} agenda overflow`);

@@ -737,7 +737,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       knockoutRoundMeta,
       selectedRound: effectiveSelectedRound,
       knockoutMatches,
-      matches: visibleMatches || [],
+      matches: (visibleMatches || []).map(row=>({...row,resolvedRound:derived.assignment.get(row.id)??row.round})),
       standings,
       standingsSource,
       source: "supabase",

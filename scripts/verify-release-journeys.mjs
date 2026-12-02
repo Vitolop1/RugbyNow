@@ -13,6 +13,8 @@ for(const width of [1440,390,320]){
  const ids=async()=>await page.locator('article[id^="match-"]').evaluateAll(rows=>rows.map(r=>r.id).sort());
  await page.goto(base+'/?date=2026-10-17',{waitUntil:'networkidle'});const rootIds=await ids();assert.ok(rootIds.length>0);
  const rootCanonical=await page.locator('link[rel="canonical"]').getAttribute('href');assert.equal(rootCanonical,'https://rugby-now.com');
+ await page.locator('[data-fixture-filters] > summary').click();
+ await page.locator('[data-date-navigation] > summary').click();
  const search=page.getByRole('searchbox');await search.fill('Toulouse');
  const next=page.getByRole('button',{name:'Día siguiente',exact:true});await next.click();
  assert.equal(await search.inputValue(),'Toulouse');assert.equal(new URL(page.url()).searchParams.get('date'),'2026-10-18');

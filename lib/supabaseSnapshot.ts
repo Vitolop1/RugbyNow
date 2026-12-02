@@ -436,7 +436,7 @@ export function getSnapshotLeagueData(slug: string, refISO: string, roundOverrid
         a.match_date.localeCompare(b.match_date) || String(a.kickoff_time || "").localeCompare(String(b.kickoff_time || ""))
     )
     .map((match) => hydrateLeagueMatch(snapshot, match))
-    .filter((match): match is LeagueMatchRow => Boolean(match));
+    .filter((match): match is LeagueMatchRow => Boolean(match)).map(match=>({...match,resolvedRound:roundAssignment.get(match.id)??match.round}));
 
   const cachedStandings = buildStandingsCache(snapshot, season.id, seasonMatches);
 

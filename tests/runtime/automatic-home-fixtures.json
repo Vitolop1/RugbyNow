@@ -1,0 +1,158 @@
+{
+  "entry_path": "prompts/fixture-timeline.prompt.md",
+  "initial_world": {},
+  "steps": [
+    {
+      "id": "today-not-future",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/total"
+        ],
+        "stdin": "{\"fromDate\": \"2026-12-01\", \"timeZone\": \"America/Argentina/Buenos_Aires\", \"includeFromDate\": false, \"entries\": [{\"id\": \"today\", \"date\": \"2026-12-01\", \"startsAt\": null, \"status\": \"NS\"}, {\"id\": \"future\", \"date\": \"2026-12-03\", \"startsAt\": null, \"status\": \"NS\"}]}"
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "1\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "dates-in-order",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/groups/0/date",
+          "/groups/1/date"
+        ],
+        "stdin": "{\"fromDate\": \"2026-12-01\", \"timeZone\": \"America/Argentina/Buenos_Aires\", \"includeFromDate\": false, \"entries\": [{\"id\": \"later\", \"date\": \"2026-12-04\", \"startsAt\": null, \"status\": \"NS\"}, {\"id\": \"earlier\", \"date\": \"2026-12-03\", \"startsAt\": null, \"status\": \"NS\"}]}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"2026-12-03\",\"2026-12-04\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "reveal-every-day",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/visibleIds"
+        ],
+        "stdin": "{\"state\": {\"groups\": [{\"date\": \"2026-12-02\", \"ids\": [\"test-2\"]}, {\"date\": \"2026-12-03\", \"ids\": [\"test-3\"]}, {\"date\": \"2026-12-04\", \"ids\": [\"test-4\"]}, {\"date\": \"2026-12-05\", \"ids\": [\"test-5\"]}, {\"date\": \"2026-12-06\", \"ids\": [\"test-6\"]}, {\"date\": \"2026-12-07\", \"ids\": [\"test-7\"]}, {\"date\": \"2026-12-08\", \"ids\": [\"test-8\"]}], \"lang\": \"es\"}, \"event\": {\"kind\": \"more\"}}"
+      },
+      "checks": {
+        "3": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"test-2\",\"test-3\",\"test-4\",\"test-5\",\"test-6\",\"test-7\",\"test-8\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      },
+      "entry_path": "prompts/fixture-overview.prompt.md"
+    },
+    {
+      "id": "filtered-is-not-empty",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"surface\": \"state\", \"busy\": false, \"error\": false, \"visible\": 0, \"filtered\": true}"
+      },
+      "checks": {
+        "4": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "\"filtered\"\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "failure-is-not-empty",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"surface\": \"state\", \"busy\": false, \"error\": true, \"visible\": 0, \"filtered\": false}"
+      },
+      "checks": {
+        "4": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "\"error\"\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "loading-is-not-empty",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"surface\": \"state\", \"busy\": true, \"error\": false, \"visible\": 0, \"filtered\": false}"
+      },
+      "checks": {
+        "4": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "\"loading\"\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

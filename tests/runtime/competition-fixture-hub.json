@@ -1,0 +1,111 @@
+{
+  "entry_path": "prompts/fixture-timeline.prompt.md",
+  "initial_world": {},
+  "steps": [
+    {
+      "id": "next-available-day",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/groups/0/date"
+        ],
+        "stdin": "{\"fromDate\": \"2026-12-01\", \"timeZone\": \"America/Argentina/Buenos_Aires\", \"includeFromDate\": false, \"entries\": [{\"id\": \"r2\", \"date\": \"2026-12-18\", \"startsAt\": null, \"status\": \"NS\"}, {\"id\": \"r1\", \"date\": \"2026-12-05\", \"startsAt\": null, \"status\": \"NS\"}]}"
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "\"2026-12-05\"\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "calendar-includes-results",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/total"
+        ],
+        "stdin": "{\"fromDate\": \"2026-12-01\", \"timeZone\": \"America/Argentina/Buenos_Aires\", \"includeFromDate\": false, \"mode\": \"all\", \"entries\": [{\"id\": \"past\", \"date\": \"2026-11-01\", \"startsAt\": null, \"status\": \"FT\"}, {\"id\": \"future\", \"date\": \"2026-12-05\", \"startsAt\": null, \"status\": \"NS\"}]}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "2\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "calendar-progress",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/state/groups/length"
+        ],
+        "stdin": "{\"state\": {\"groups\": [{\"date\": \"2026-12-02\", \"ids\": [\"test-2\"]}, {\"date\": \"2026-12-03\", \"ids\": [\"test-3\"]}, {\"date\": \"2026-12-04\", \"ids\": [\"test-4\"]}, {\"date\": \"2026-12-05\", \"ids\": [\"test-5\"]}, {\"date\": \"2026-12-06\", \"ids\": [\"test-6\"]}, {\"date\": \"2026-12-07\", \"ids\": [\"test-7\"]}, {\"date\": \"2026-12-08\", \"ids\": [\"test-8\"]}], \"lang\": \"fr\"}, \"event\": {\"kind\": \"more\"}}"
+      },
+      "checks": {
+        "3": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "7\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      },
+      "entry_path": "prompts/fixture-overview.prompt.md"
+    },
+    {
+      "id": "no-invented-finished-fixtures",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/total"
+        ],
+        "stdin": "{\"fromDate\": \"2026-12-01\", \"timeZone\": \"America/Argentina/Buenos_Aires\", \"includeFromDate\": false, \"mode\": \"results\", \"entries\": [{\"id\": \"ns\", \"date\": \"2026-11-01\", \"startsAt\": null, \"status\": \"NS\"}, {\"id\": \"cancelled\", \"date\": \"2026-11-02\", \"startsAt\": null, \"status\": \"CANC\"}]}"
+      },
+      "checks": {
+        "4": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "0\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

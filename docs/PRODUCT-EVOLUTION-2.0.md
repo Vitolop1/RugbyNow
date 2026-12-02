@@ -12,7 +12,7 @@ Dirección explícita del dueño, 1 de diciembre de 2026. La prioridad inmediata
 
 ## Próximas entregas
 
-E01 transforma la primera pantalla de la portada; E02 transforma la página de Noticias. Son independientes: CSS de alcance propio, sin cambios incompatibles a archivos de comportamiento compartidos. La tarea activa #32 y PR84 continúan. E03 unifica lectura de resultados tras E01; E04 moderniza una ficha de competición; E05 adapta la publicidad sin nuevos servicios ni impresiones de QA. Las tareas existentes de foco, vacíos, búsqueda, filtros y móvil se reutilizan sin duplicarlas.
+E01 transforma la primera pantalla de la portada; E02 transforma la página de Noticias. Son independientes: CSS de alcance propio, sin cambios incompatibles a archivos de comportamiento compartidos. La tarea #32 quedó cerrada. PR106 integró y publicó PR20–29 y PR84 en main (`a23d178`) con autorización expresa. Las próximas entregas requieren su propia aprobación. E03 unifica lectura de resultados tras E01; E04 moderniza una ficha de competición; E05 adapta la publicidad sin nuevos servicios ni impresiones de QA. Las tareas existentes de foco, vacíos, búsqueda, filtros y móvil se reutilizan sin duplicarlas.
 
 No generar un nuevo sistema de resultados, preferencias o identidad por cada pantalla. Inspeccionar PR26/27/29 y reutilizar su comportamiento cuando esté en main; una propuesta pendiente no se trata como publicada. Ante conflicto de alcance, reducir la entrega visual al límite compatible o declarar la dependencia, sin cerrar ni alterar otros PR.
 

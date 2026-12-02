@@ -1,0 +1,162 @@
+{
+  "entry_path": "prompts/smart-highlights.prompt.md",
+  "initial_world": {},
+  "steps": [
+    {
+      "id": "verified-reason",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/selected"
+        ],
+        "stdin": "{\"entry\": {\"id\": \"test-case\", \"kind\": \"match\", \"date\": \"2026-12-04\", \"startsAt\": \"2026-12-04T15:00:00Z\", \"home\": \"Test Home\", \"away\": \"Test Away\", \"homeSlug\": \"test-home\", \"awaySlug\": \"test-away\", \"competition\": \"Test Competition\", \"competitionSlug\": \"test-league\", \"season\": \"2026\", \"region\": \"international\", \"status\": \"NS\", \"minute\": null, \"homeScore\": null, \"awayScore\": null, \"providers\": [], \"transmissionPending\": true}, \"options\": {\"now\": 1796212800000, \"facts\": [{\"identity\": \"[\\\"test-league\\\",\\\"2026\\\",\\\"test-case\\\",\\\"test-home\\\",\\\"test-away\\\",\\\"2026-12-04T15:00:00Z\\\"]\", \"code\": \"final\", \"sourceUrl\": \"https://official.example.test/final\", \"observedAt\": \"2026-12-01T00:00:00Z\", \"expiresAt\": \"2026-12-05T00:00:00Z\"}]}}"
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "true\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "expired-fact-rejected",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/selected"
+        ],
+        "stdin": "{\"entry\": {\"id\": \"test-case\", \"kind\": \"match\", \"date\": \"2026-12-04\", \"startsAt\": \"2026-12-04T15:00:00Z\", \"home\": \"Test Home\", \"away\": \"Test Away\", \"homeSlug\": \"test-home\", \"awaySlug\": \"test-away\", \"competition\": \"Test Competition\", \"competitionSlug\": \"test-league\", \"season\": \"2026\", \"region\": \"international\", \"status\": \"NS\", \"minute\": null, \"homeScore\": null, \"awayScore\": null, \"providers\": [], \"transmissionPending\": true}, \"options\": {\"now\": 1796212800000, \"facts\": [{\"identity\": \"[\\\"test-league\\\",\\\"2026\\\",\\\"test-case\\\",\\\"test-home\\\",\\\"test-away\\\",\\\"2026-12-04T15:00:00Z\\\"]\", \"code\": \"final\", \"sourceUrl\": \"https://official.example.test/final\", \"observedAt\": \"2026-12-01T00:00:00Z\", \"expiresAt\": \"2026-11-01\"}]}}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "false\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "personal-hide-general-intact",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/general"
+        ],
+        "stdin": "{\"entry\": {\"id\": \"test-case\", \"kind\": \"match\", \"date\": \"2026-12-04\", \"startsAt\": \"2026-12-04T15:00:00Z\", \"home\": \"Test Home\", \"away\": \"Test Away\", \"homeSlug\": \"test-home\", \"awaySlug\": \"test-away\", \"competition\": \"Test Competition\", \"competitionSlug\": \"test-league\", \"season\": \"2026\", \"region\": \"international\", \"status\": \"NS\", \"minute\": null, \"homeScore\": null, \"awayScore\": null, \"providers\": [], \"transmissionPending\": true}, \"options\": {\"now\": 1796212800000, \"facts\": [{\"identity\": \"[\\\"test-league\\\",\\\"2026\\\",\\\"test-case\\\",\\\"test-home\\\",\\\"test-away\\\",\\\"2026-12-04T15:00:00Z\\\"]\", \"code\": \"final\", \"sourceUrl\": \"https://official.example.test/final\", \"observedAt\": \"2026-12-01T00:00:00Z\", \"expiresAt\": \"2026-12-05T00:00:00Z\"}], \"state\": {\"version\": 1, \"overrides\": {\"[\\\"test-league\\\",\\\"2026\\\",\\\"test-case\\\",\\\"test-home\\\",\\\"test-away\\\",\\\"2026-12-04T15:00:00Z\\\"]\": false}}}}"
+      },
+      "checks": {
+        "3": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "true\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "team-interest",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/origin"
+        ],
+        "stdin": "{\"entry\": {\"id\": \"test-case\", \"kind\": \"match\", \"date\": \"2026-12-04\", \"startsAt\": \"2026-12-04T15:00:00Z\", \"home\": \"Test Home\", \"away\": \"Test Away\", \"homeSlug\": \"test-home\", \"awaySlug\": \"test-away\", \"competition\": \"Test Competition\", \"competitionSlug\": \"test-league\", \"season\": \"2026\", \"region\": \"international\", \"status\": \"NS\", \"minute\": null, \"homeScore\": null, \"awayScore\": null, \"providers\": [], \"transmissionPending\": true}, \"options\": {\"now\": 1796212800000, \"prefs\": {\"leagues\": [], \"clubs\": [\"test-home\"]}}}"
+      },
+      "checks": {
+        "4": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "\"personal\"\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "invalid-state-safe",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/enabled"
+        ],
+        "stdin": "{\"action\": \"state\", \"state\": {\"version\": 1, \"enabled\": [\"favorites\", \"unknown\"]}}"
+      },
+      "checks": {
+        "5": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"favorites\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "general-correction-does-not-block-personal",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/selected"
+        ],
+        "stdin": "{\"entry\": {\"id\": \"test-case\", \"kind\": \"match\", \"date\": \"2026-12-04\", \"startsAt\": \"2026-12-04T15:00:00Z\", \"home\": \"Test Home\", \"away\": \"Test Away\", \"homeSlug\": \"test-home\", \"awaySlug\": \"test-away\", \"competition\": \"Test Competition\", \"competitionSlug\": \"test-league\", \"season\": \"2026\", \"region\": \"international\", \"status\": \"NS\", \"minute\": null, \"homeScore\": null, \"awayScore\": null, \"providers\": [], \"transmissionPending\": true}, \"options\": {\"now\": 1796212800000, \"facts\": [{\"identity\": \"[\\\"test-league\\\",\\\"2026\\\",\\\"test-case\\\",\\\"test-home\\\",\\\"test-away\\\",\\\"2026-12-04T15:00:00Z\\\"]\", \"code\": \"editorial\", \"sourceUrl\": \"https://official.example.test/final\", \"observedAt\": \"2026-12-01T00:00:00Z\", \"expiresAt\": \"2026-12-05T00:00:00Z\", \"action\": \"exclude\"}], \"state\": {\"version\": 1, \"overrides\": {\"[\\\"test-league\\\",\\\"2026\\\",\\\"test-case\\\",\\\"test-home\\\",\\\"test-away\\\",\\\"2026-12-04T15:00:00Z\\\"]\": true}}}}"
+      },
+      "checks": {
+        "6": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "true\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

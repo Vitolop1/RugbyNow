@@ -10,7 +10,7 @@ Preferencias confirmadas:
 
 - La raíz `/` es la agenda diaria completa: fechas, Hoy, filtros y todos los partidos válidos del día antes de recomendaciones y publicidad horizontal. Reutilizar `AgendaPageView` también en `/agenda`, que sigue siendo un alias útil con canonical en `/`; no crear una portada previa ni un botón obligatorio para acceder al listado. Respetar zona horaria y fecha explícita de URL.
 - Destacados es completamente opcional: acceso discreto «★ Ver destacados» junto a los controles, panel oculto inicialmente, sin perder fecha ni filtros al abrir/cerrar o refrescar datos. No mostrar un acceso vacío. Presentarlo como recomendación editorial, no como importancia objetiva; la agenda sigue siendo principal. Los próximos encuentros se muestran directamente por día, sin limitarse a un enlace o a los destacados.
-- Selección editorial de hasta dos partidos: hoy antes que fechas futuras; LIVE/HT explícitos, selecciones argentinas, URBA, preferencias y cercanía sin prioridad fija para Francia. Diversidad suave entre torneos y fin de semana en la zona elegida.
+- Destacados inteligentes: selección inclusiva sin cupo de dos,con motivos verificables y separación entre general,personal y guardados. La agenda completa conserva su orden; el panel opcional respeta todos los filtros y alcances. No inferir situaciones deportivas sin evidencia. La función editorial heredada conserva compatibilidad,pero no limita la selección nueva.
 
 - Interfaz verde, deportiva, compacta y legible, inspirada en Promiedos y El Nine: filas alineadas, horarios, marcador, escudos y competiciones reconocibles. Evitar grandes bloques decorativos y tarjetas gigantes. La noticia sí lleva tarjeta compacta con foto.
 - Referencia visual más reciente: navegación lateral de competiciones, resultados centrados y banner publicitario vertical como El Nine; mantener el verde y la densidad de Promiedos. Monetización híbrida con AdSense existente y consulta de patrocinio directo; rendimiento y entrega de anuncios todavía no verificados.
@@ -21,7 +21,8 @@ Preferencias confirmadas:
 - Mismo estilo entre todas las páginas. Prioridad de Los Pumas, URBA y rugby argentino junto al internacional; ES/EN/FR/IT y zona horaria independiente del país de transmisión.
 - Navegación de agenda: mostrar próximos encuentros automáticamente sin exigir filtros diarios. La navegación manual permanece como control complementario desplegable, con flechas de 44 px, fecha/calendario y Hoy. Evitar duplicar Ayer/Hoy/Mañana si las flechas y el retorno ya cumplen esas funciones. Al seguir Hoy, acompañar el cambio de día/zona; una fecha elegida explícitamente conserva su día civil al cambiar zona. Mantener filtros, preferencias y URL coherentes.
 - Poder seguir clubes, elegir y ordenar ligas y cambiar la apariencia desde Configuración. Temas verde/claro/oscuro, texto normal/grande y espaciado compacto/cómodo. Preferencias locales funcionales; una cuenta es opcional y todavía no hay sincronización entre dispositivos.
-- Noticias con fotografía, fecha, fuente y acceso al original; tablas de puntos y últimos resultados desplegables. No inventar cinco resultados si la edición solo tiene menos disponibles.
+- Noticias presenta primero los titulares y mantiene un acceso compacto al diagnóstico por fuente. El primer resultado de la edición filtrada ocupa la portada. El título conserva su idioma; la edad se calcula al abrir la edición y la fecha se muestra en la zona elegida. A 320 px, la foto principal debe tomar el ancho de su celda para que la proporción no provoque desborde. Si una foto falla antes de la hidratación, comprobar también el estado del elemento al montarlo para mostrar el isotipo. Ver [evidencia E02](evidence/news-e02/README.md).
+- Tablas de puntos y últimos resultados desplegables. Mostrar hasta cinco resultados según los disponibles en la edición.
 - Escudos auténticos en tablas compactas: marco uniforme de 26 px, imagen contenida y contraste conservado en verde/claro/oscuro; reutilizar recursos antes de descargar. Usar `TeamCrest` también en agenda, clubes y fichas. La identidad visual actual no debe reemplazar un escudo histórico por una coincidencia de nombres.
 - Product Evolution 3.0 reemplaza el aviso diminuto: HOY con fecha completa y mensaje grande y claro «No hay partidos registrados para hoy», con Próximos partidos inmediatamente debajo, agrupados por fecha completa. Evitar espacio decorativo innecesario. Iconos de configuración y pelota con formas simétricas y limpias. En TV, radio y streams, mostrar accesos al canal original en la propia fila y el logo de YouTube cuando corresponda; no esconderlos solo dentro del desplegable de TV ni usar búsquedas como si fueran canales.
 - TV, radio y streams es el nombre de la sección. Las alternativas externas actuales fueron indicadas expresamente por el dueño; su lista canónica está en `lib/watchPlaceholderOptions.ts`. Cambiarla allí conserva todos los accesos coherentes y la medición de clics. No volver a dominios históricos de documentación antigua.
@@ -59,6 +60,8 @@ Mapa de entrada:
 | Descubrimiento limitado y salud de fuentes | `lib/matchDiscovery.ts`, `lib/sourceRecovery.ts`, `lib/providerPolicy.ts`, `scripts/report-import-health.ts`; flujo y límites en `docs/LIVE-RELIABILITY.md` |
 
 ## Lecciones que no hay que perder
+
+- Las recomendaciones basadas en fases oficiales deben cotejar número, comienzo UTC y ambos slugs resueltos con una única fila de fuente. Un cruce condicional sin equipos identificados no acredita una final o semifinal para equipos supuestos; regresión en tests/matchHighlights.formal.test.ts.
 
 - Si el navegador rechaza el acceso a `localStorage`, idioma, tema y zona horaria siguen operativos durante la navegación en la misma pestaña. La prueba de #32 ejercita errores de lectura, escritura y acceso en Chromium a 1440 y 390 px. Configuración usa textos que no dan por hecho el guardado.
 
@@ -138,3 +141,10 @@ La dirección de [Product Evolution 3.0](PRODUCT-EVOLUTION-3.0.md) actualiza la 
 Los controles manuales de fecha y búsqueda de portada son desplegables: abrirlos en los recorridos automatizados antes de usarlos, conservando las verificaciones de favoritos, TV y persistencia. Capturar estados estables después de hidratación/carga; una captura de «Cargando» no prueba un día vacío.
 
 Jornadas: no filtrar por el campo crudo `round` cuando el servidor resolvió un calendario distinto. Six Nations tenía tres partidos en jornada1, dos con round=6 de origen; `resolvedRound` preserva la asignación del servidor sin alterar la fuente. `competitionRoundAvailability.test.ts` y el recorrido de Six Nations evitan volver a ocultarlos. Exponer las jornadas disponibles también sin `scheduleMeta`; ese metadato describe la fuente enriquecida, no la existencia del calendario.
+
+
+## Agenda con contexto de competición — pedido vigente del 2/12/2026
+
+El dueño prioriza escudos más grandes y una jerarquía fecha→competición/edición→encuentros, junto a navegación por categorías verificadas accesible también en móvil. El marco26px anterior sigue siendo apropiado en tablas; esta iteración usa38px en filas de agenda y32px en móvil. Mantener orden de horarios: si se intercalan torneos, repetir el encabezado sin reagrupar partidos que alterarían la cronología. Super Rugby Américas pertenece a América, no a Argentina. No deducir género, edad, fase o modalidad desde equipos o nombres ambiguos; categorías futuras requieren metadatos verificados.
+
+Verificaci?n de contexto: un slug regional desconocido no acredita su pa?s; usar identidades exactas del cat?logo o metadatos expl?citos. Los bloques contiguos tambi?n se separan cuando cambia el nombre de fuente aunque conserven slug y edici?n (agendaCompetition.formal.test.ts).

@@ -62,7 +62,7 @@ El dispatcher y un lock global impiden IA paralela, incluso para investigación.
 
 ## Cola y producto
 
-Comenzar con Noticias #86. La portada#85 y competición#88 quedaron cubiertas porPR109; no reabrirlas por el cooldown histórico ni duplicar su trabajo. PR84 y el resto de PR20–29 quedaron integrados y verificados mediante PR106; issue32 está resuelta. No repetir esa auditoría. La prioridad vigente es Product Evolution3.0: próximos encuentros automáticos y usabilidad; ROADMAP.md y docs/PRODUCT-EVOLUTION-3.0.md conservan todo el alcance2.0. No duplicar PR existentes ni cambios activos. La misión complementaria está en docs/GLOBAL-RUGBY-MISSION.md: expansión global verificada,Sevens,campeones e históricos; conserva todas las prioridades y protecciones existentes.
+Priorizar la entrega de mejoras verificadas antes de iniciar nuevas funcionalidades importantes; seguir docs/DELIVERY.md. Noticias #86 se conserva en la entrega consolidada de esta sesión y no debe reimplementarse. La portada#85 y competición#88 quedaron cubiertas porPR109; no reabrirlas por el cooldown histórico ni duplicar su trabajo. PR84 y el resto de PR20–29 quedaron integrados y verificados mediante PR106; issue32 está resuelta. No repetir esa auditoría. La prioridad vigente es Product Evolution3.0: próximos encuentros automáticos y usabilidad; ROADMAP.md y docs/PRODUCT-EVOLUTION-3.0.md conservan todo el alcance2.0. No duplicar PR existentes ni cambios activos. La misión complementaria está en docs/GLOBAL-RUGBY-MISSION.md: expansión global verificada,Sevens,campeones e históricos; conserva todas las prioridades y protecciones existentes.
 
 ## Calidad y publicación
 

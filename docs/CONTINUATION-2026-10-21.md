@@ -1,5 +1,11 @@
 # Punto de reanudación — Product Evolution 3.0
 
+## Agenda: escudos y contexto de competición — 2/12/2026
+
+Rama feat/agenda-competition-context, entrega E03/#87 preparada para revisión, no integrada ni publicada. Escudos38/32px; fecha→competición/edición→encuentros también en próximos; navegación regional/selecciones/copas y explorador móvil con selección/restauración/favoritos verificados.207 tests,TypeScript,11 historias PDD,build y recorridos reales verdes; matriz36combinaciones. Prove exit3 Not proved por confianza de recetas nuevas en merge-base; formal bounded/real-host pasaron. Evidencia docs/evidence/agenda-context-20261202. Derivada#115(diferida). Noticias#86/código y verificador#114 se conservan; no integrarlos automáticamente.
+
+
+
 Entrega actual: `feature/evolution3-upcoming`, base main7fd4595. Reutiliza #85/#88/#63 y añade #107/#108. Próximos automáticos en portada/equipos/competiciones, fechas completas, progreso sin corte oculto, pelota discreta. Evidencia: `docs/evidence/ux3-20261202/README.md`. Verificaciones completadas y corrección Six Nations aprobada por revisión ciega. Dueño autorizó integración y publicación:PR109 y PR112 publicados mediante Cloudflare build d411f08e,commit3ff21fd; comprobados en https://rugby-now.com con4idiomas2temas,1440/390. Evidencia pública:docs/evidence/ux3-production-20261202/README.md.
 
 Noticias #86 conserva commit960167c en su worktree independiente. Su último turno llegó al límite4GB de memoria; no borrar ni rehacer ese commit, no duplicar tarea. Mantener una IA, Medium, observe y cuota incluida. El resto del roadmap2.0 continúa.
@@ -121,3 +127,8 @@ Detalle de la preparación y matriz por PR: [RELEASE-2026-12-01.md](RELEASE-2026
 ## Reanudación operativa — 2/12/2026
 
 PR109/112/113 publicados y verificados en rugby-now.com; Cloudflare Workers Builds y check de main9b41ceb pasaron. Noticias#86 conserva su código y queda bloqueada por el verificador. Corrección en rama fix/autopilot-verification-runtime:208 tests y recorridos reales verdes; revisión ciega completada sin bloqueos de código; prove Failed(exit1) por lock externo bloqueado y bootstrap separado NotProved. Ver docs/AUTOPILOT-VERIFICATION-RUNTIME.md. No integrar este borrador sin cerrar esas verificaciones. Timer observe se conserva; pausa de cuota persistente y hold86 permanecen.
+
+
+## Entrega consolidada — 2/12/2026
+
+PR114 adoptado en main0251474; rama release/consolidated-20261202 reúne PR116(bbb977c),destacados6d97b5c(issue117) y Noticias960167c/dd28228 recuperadas sin pérdida de worktrees. Reparaciones de identidad/vigencia/foco/alcances y almacenamiento con regresiones; ejecución completa del runtime y publicación en curso. Seguir docs/DELIVERY.md y recibo final de la entrega; no confundir preview con publicado. Autopilot temporalmente coordinado para una IA y futura reanudación observe.

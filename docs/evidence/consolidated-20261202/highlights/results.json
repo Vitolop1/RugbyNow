@@ -1,0 +1,38 @@
+[
+  {
+    "width": 1440,
+    "personalInclude": true,
+    "reset": true,
+    "filter": true,
+    "isolatedUsers": true,
+    "criteria": true,
+    "languages": 4,
+    "themes": 3,
+    "sourceFacts": 2,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "personalInclude": true,
+    "reset": true,
+    "filter": true,
+    "isolatedUsers": true,
+    "criteria": true,
+    "languages": 4,
+    "themes": 3,
+    "sourceFacts": 2,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "personalInclude": true,
+    "reset": true,
+    "filter": true,
+    "isolatedUsers": true,
+    "criteria": true,
+    "languages": 4,
+    "themes": 3,
+    "sourceFacts": 2,
+    "errors": []
+  }
+]

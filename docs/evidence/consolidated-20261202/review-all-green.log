@@ -1,0 +1,21 @@
+✔ regional evidenced final outranks a popular competition without inventing unknown facts (2.509589ms)
+✔ bounded fact identity, validity and URL grid rejects every wrong scope and expired claim (0.433819ms)
+✔ rivalry requires exact two teams and explicit competition scope; it is orientation symmetric (0.261157ms)
+✔ manual include/exclude/reset remain personal and never mutate defaults or another user (0.288708ms)
+✔ criteria finite grid leaves general reasons unchanged and highlights an unlimited set (3.364362ms)
+✔ country and team preferences need exact known metadata; malformed storage cannot install general facts (0.335575ms)
+✔ admin reviewed exclusion is global only; personal inclusion still works (0.193661ms)
+✔ table adapter rejects stale rounds, editions, duplicate identities and distant fixtures (0.669588ms)
+✔ official phase adapter requires unique exact schedule identity and resolved source teams (0.500383ms)
+✔ malformed fixture time and duplicated official number cannot authorize sports facts (0.39678ms)
+✔ general fact input rejects personal reason codes and unknown administrative actions (0.280583ms)
+✔ table evidence expires at the round-age boundary without reloading source data (0.23062ms)
+✔ direct include and exclude corrections cannot authorize an invalid kickoff (0.160109ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 256.782668

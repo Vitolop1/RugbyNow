@@ -20,7 +20,7 @@ for(const width of [1440,390,320]){
  assert.equal(await search.inputValue(),'Toulouse');assert.equal(new URL(page.url()).searchParams.get('date'),'2026-10-18');
  await page.goto(base+'/agenda?date=2026-10-17',{waitUntil:'networkidle'});assert.deepEqual(await ids(),rootIds,'home and agenda must retain the same full list');
  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),rootCanonical);
- const tv=page.locator('article details summary').first();await tv.click();
+ const tv=page.locator('article details summary:visible').first();await tv.click();
  assert.ok(await page.locator('article details[open] a').count()>0,'TV panel preserves actionable links and evidence');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await page.screenshot({path:`${folder}/tv-${width}.png`,animations:'disabled'});

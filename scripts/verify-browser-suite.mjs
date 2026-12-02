@@ -19,6 +19,8 @@ const env = {
   NEXT_TELEMETRY_DISABLED: '1',
   WRANGLER_SEND_METRICS: 'false',
   RELEASE_QA_URL: base,
+  AGENDA_QA_URL: base,
+  HIGHLIGHTS_QA_URL: base,
   EVOLUTION_QA_URL: base,
 };
 const processes = superviseProcesses();
@@ -91,6 +93,7 @@ try {
   await processes.run(process.execPath, ['--input-type=module', '--eval',
     "import { chromium } from 'playwright'; const browser = await chromium.launch(); await browser.close();",
   ], { env });
+  await processes.run(process.execPath, ['--import', 'tsx', '--test', 'tests/news-editorial.test.mjs', 'tests/newsEditorialText.test.ts'], { env });
   await processes.run('npm', ['run', 'build'], { env });
   const serverExit = await startServer();
 
@@ -107,6 +110,8 @@ try {
     'verify-release-journeys.mjs',
     'verify-evolution3-browser.mjs',
     'verify-evolution3-regressions.mjs',
+    'verify-agenda-context.mjs',
+    'verify-smart-highlights.mjs',
   ]) {
     serverExit.throwIfAborted();
     await processes.run(process.execPath, ['scripts/' + name], { env });

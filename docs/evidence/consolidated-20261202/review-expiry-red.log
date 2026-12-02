@@ -1,0 +1,68 @@
+✔ regional evidenced final outranks a popular competition without inventing unknown facts (1.99508ms)
+✔ bounded fact identity, validity and URL grid rejects every wrong scope and expired claim (0.379167ms)
+✔ rivalry requires exact two teams and explicit competition scope; it is orientation symmetric (0.236341ms)
+✔ manual include/exclude/reset remain personal and never mutate defaults or another user (0.27895ms)
+✔ criteria finite grid leaves general reasons unchanged and highlights an unlimited set (2.725592ms)
+✔ country and team preferences need exact known metadata; malformed storage cannot install general facts (0.433789ms)
+✔ admin reviewed exclusion is global only; personal inclusion still works (0.18738ms)
+✔ table adapter rejects stale rounds, editions, duplicate identities and distant fixtures (0.915858ms)
+✔ official phase adapter requires unique exact schedule identity and resolved source teams (0.331669ms)
+✔ malformed fixture time and duplicated official number cannot authorize sports facts (0.20887ms)
+✔ general fact input rejects personal reason codes and unknown administrative actions (0.131516ms)
+✖ table evidence expires at the round-age boundary without reloading source data (2.308063ms)
+✖ direct include and exclude corrections cannot authorize an invalid kickoff (0.414463ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 11
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 393.488795
+
+✖ failing tests:
+
+test at tests/matchHighlights.formal.test.ts:2:10970
+✖ table evidence expires at the round-age boundary without reloading source data (2.308063ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 1796482800000
+  - 1796299200000
+        ^
+  
+      at TestContext.<anonymous> (/home/pc/rugbynow-consolidated/tests/matchHighlights.formal.test.ts:81:100)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1796482800000,
+    expected: 1796299200000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/matchHighlights.formal.test.ts:2:11863
+✖ direct include and exclude corrections cannot authorize an invalid kickoff (0.414463ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/home/pc/rugbynow-consolidated/tests/matchHighlights.formal.test.ts:85:53)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

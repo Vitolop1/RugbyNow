@@ -1,6 +1,7 @@
 {
   "code": {
     "commands": {
+      "prompts/smart-highlights.prompt.md": "node --import tsx scripts/pdd-highlights.mjs",
       "prompts/live-health.prompt.md": "node --import tsx scripts/pdd-code.mjs live",
       "prompts/lnr-broadcast-integrity.prompt.md": "node --import tsx scripts/pdd-code.mjs broadcast",
       "prompts/advertising-lifecycle.prompt.md": "node --import tsx scripts/pdd-code.mjs advertising",
@@ -10,7 +11,9 @@
       "prompts/official-watch-directory.prompt.md": "node --import tsx scripts/pdd-code.mjs watch",
       "prompts/fixture-timeline.prompt.md": "node --import tsx scripts/pdd-fixture-timeline.mjs timeline",
       "prompts/fixture-overview.prompt.md": "node --import tsx scripts/pdd-fixture-timeline.mjs screen",
-      "prompts/rugby-ball.prompt.md": "node --import tsx scripts/pdd-fixture-timeline.mjs ball"
+      "prompts/rugby-ball.prompt.md": "node --import tsx scripts/pdd-fixture-timeline.mjs ball",
+      "prompts/agenda-context.prompt.md": "node --import tsx scripts/pdd-agenda-context.mjs",
+      "prompts/news-editorial.prompt.md": "node --import tsx --test --test-reporter=dot"
     }
   },
   "verify": {
@@ -62,7 +65,30 @@
           "scripts/verify-browser-suite.mjs",
           "scripts/verify-autopilot.mjs",
           "prompts/verification-runtime.prompt.md",
-          "WORKFLOW.md"
+          "WORKFLOW.md",
+          "app/agenda/**",
+          "app/components/AgendaCompetitionHeader.tsx",
+          "app/components/CompetitionSidebar.tsx",
+          "app/components/agendaContext.module.css",
+          "app/components/FixtureDayList.tsx",
+          "lib/agendaCompetition.ts",
+          "prompts/agenda-context.prompt.md",
+          "tests/agendaCompetition*",
+          "scripts/verify-agenda-context.mjs",
+          "scripts/pdd-agenda-context.mjs",
+          "lib/*Highlight*",
+          "lib/highlight*",
+          "app/components/*Highlight*",
+          "app/components/matchHighlights.module.css",
+          "app/agenda/DailyAgendaClient.tsx",
+          "scripts/pdd-highlights.mjs",
+          "scripts/verify-smart-highlights.mjs",
+          "tests/matchHighlights*",
+          "prompts/smart-highlights.prompt.md",
+          "app/news/**",
+          "prompts/news-editorial.prompt.md",
+          "tests/news-editorial.test.mjs",
+          "tests/newsEditorialText.test.ts"
         ],
         "run": "node scripts/verify-browser-suite.mjs",
         "needs": []

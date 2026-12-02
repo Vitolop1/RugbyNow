@@ -1,0 +1,55 @@
+✔ regional evidenced final outranks a popular competition without inventing unknown facts (2.329613ms)
+✔ bounded fact identity, validity and URL grid rejects every wrong scope and expired claim (0.382263ms)
+✔ rivalry requires exact two teams and explicit competition scope; it is orientation symmetric (0.243514ms)
+✔ manual include/exclude/reset remain personal and never mutate defaults or another user (0.250557ms)
+✔ criteria finite grid leaves general reasons unchanged and highlights an unlimited set (2.751691ms)
+✔ country and team preferences need exact known metadata; malformed storage cannot install general facts (0.378746ms)
+✔ admin reviewed exclusion is global only; personal inclusion still works (0.200133ms)
+✔ table adapter rejects stale rounds, editions, duplicate identities and distant fixtures (8.349588ms)
+✔ official phase adapter requires unique exact schedule identity and resolved source teams (0.330005ms)
+✖ malformed fixture time and duplicated official number cannot authorize sports facts (0.392642ms)
+✖ general fact input rejects personal reason codes and unknown administrative actions (2.163403ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 643.871051
+
+✖ failing tests:
+
+test at tests/matchHighlights.formal.test.ts:2:9509
+✖ malformed fixture time and duplicated official number cannot authorize sports facts (0.392642ms)
+  RangeError: Invalid time value
+      at Date.toISOString (<anonymous>)
+      at buildHighlightFacts (/home/pc/rugbynow-consolidated/lib/highlightFacts.ts:17:286)
+      at TestContext.<anonymous> (/home/pc/rugbynow-consolidated/tests/matchHighlights.formal.test.ts:69:19)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7)
+
+test at tests/matchHighlights.formal.test.ts:2:10511
+✖ general fact input rejects personal reason codes and unknown administrative actions (2.163403ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/home/pc/rugbynow-consolidated/tests/matchHighlights.formal.test.ts:73:96)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:785:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

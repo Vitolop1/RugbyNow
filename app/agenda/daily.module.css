@@ -129,3 +129,12 @@
 }
 @media(min-width:601px){.fixture{column-gap:7px}}
 @media(min-width:601px) and (max-width:1050px){.fixture{grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr)}.score{font-size:calc(16px * var(--rn-font-scale,1))}}
+
+/* Competition-first agenda: stronger identity without replacing source data. */
+.competition{margin:14px 10px;border-radius:8px;overflow:visible}.upcomingCompetition+.upcomingCompetition{border-top:1px solid var(--rn-border)}
+.matchRow{min-height:66px}.fixture{min-height:64px;padding:10px 8px}.homeTeam,.awayTeam{gap:9px;font-size:calc(13px * var(--rn-font-scale,1));line-height:1.4}.score{font-size:calc(18px * var(--rn-font-scale,1))}.matchTime time{font-size:calc(12px * var(--rn-font-scale,1))}
+@media(max-width:600px){.competition{margin:10px 5px}.tableLabels,.matchRow{grid-template-columns:24px 48px minmax(0,1fr) 62px}.fixture{grid-template-columns:minmax(0,1fr) 32px;min-height:89px;padding:7px 4px;row-gap:5px}.matchRow{min-height:89px}.homeTeam,.awayTeam{gap:6px;font-size:calc(11px * var(--rn-font-scale,1))}.homeTeam :global(.rn-team-crest),.awayTeam :global(.rn-team-crest){--crest-size:32px!important}.score{font-size:calc(15px * var(--rn-font-scale,1))}.watch summary{padding:5px 3px}.broadcastMarks :global(.rn-broadcaster-logo){max-width:40px;width:40px}.matchTime>span{overflow-wrap:anywhere}.watchPanel{right:0}}
+
+@media(max-width:600px){.tableLabels,.matchRow{grid-template-columns:22px 54px minmax(0,1fr) 60px}.matchTime>span{overflow-wrap:normal}.star{width:22px}}
+
+@media(max-width:360px){.titleRow{flex-wrap:wrap}.update{margin-left:auto;max-width:100%}}

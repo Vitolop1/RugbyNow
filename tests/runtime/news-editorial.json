@@ -1,0 +1,19 @@
+{
+  "entry_path": "prompts/news-editorial.prompt.md",
+  "initial_world": {},
+  "steps": [
+    {
+      "id": "editorial-browser-journey",
+      "op": "main",
+      "input": {
+        "argv": ["tests/news-editorial.test.mjs", "tests/newsEditorialText.test.ts"]
+      },
+      "checks": {
+        "1": [["result", "/exit_code", "=", 0]],
+        "2": [["result", "/exit_code", "=", 0]],
+        "3": [["result", "/exit_code", "=", 0]],
+        "4": [["result", "/exit_code", "=", 0]]
+      }
+    }
+  ]
+}

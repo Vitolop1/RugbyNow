@@ -35,6 +35,8 @@ La revisión solicitó reforzar AC4: el recorrido final compara IDs y fechas exa
 
 Siguiente tarea:[#115](https://github.com/Vitolop1/RugbyNow/issues/115), metadatos verificados de modalidad,género y edad, vinculada a#78/#110, diferida para conservar una tarea principal.
 
+Revisión ciega final:aprobada tras corregir la cobertura de selección/reset/favoritos; sin bloqueadores adicionales. La limitación bootstrap Not proved se conserva.
+
 ## Probar el cambio
 
 Abrir la preview del PR cuando esté disponible, o ejecutar npm run build y npm start en esta rama. En Rugby hoy, abrir un día registrado y recorrer próximos; entrar a Calendario y tabla; en móvil abrir Explorar rugby, seleccionar Pro D2 y volver a Todos los partidos; alternar idiomas, temas y texto grande desde Configuración. No requiere credenciales nuevas.

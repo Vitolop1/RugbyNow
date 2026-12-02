@@ -31,3 +31,8 @@ A real listener on3100 must survive a rejected invocation; unexpected CLI args m
 ## Version-pinned local PDD adapter
 
 apply-pdd-code-target.py accepts exactly one existing package root and requires package.json version0.1.57. Its public apply(package_root) returns true only after replacing exactly one [pddBin, 'test'] argv array in src/autopilot/verify-gate.mjs with [pddBin, 'test', '--target', 'code'];already patched returns false. No other gate is removed or edited. Refuse unknown versions,source shape,symlink escape or conflicting backup. Save original bytes in a sibling .rugbynow-original file exclusively,then write a sibling temporary file exclusively,preserve mode and replace atomically. Errors exit1,usage2,success/idempotence0. This is a disclosed local restriction,not a new official PDD release or a trust bypass. Native tests cover refusal without mutation,idempotence and exact source preservation;verify actual imported0.1.57 gate syntax/command acceptance after installation.
+
+
+## Consolidated product coverage
+
+The browser suite preserves all former native/browser commands and now also runs scripts/verify-agenda-context.mjs and scripts/verify-smart-highlights.mjs against its actual owned3100 production server. Set AGENDA_QA_URL and HIGHLIGHTS_QA_URL to the same owned base. Before the full production build, run the isolated recovered News tests with their own deterministic fixture/dev server; wait for cleanup before building. All former patterns and the new agenda/highlight/news/adapter patterns are unioned into the self-provisioning local-browser recipe (needs[]). Standalone recipes requiring a nonexistent caller server must not duplicate or replace these checks. No claimed capabilities,omitted assertions or concurrent builds/browsers.

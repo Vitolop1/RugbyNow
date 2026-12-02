@@ -62,3 +62,26 @@ test('official phase adapter requires unique exact schedule identity and resolve
  assert.equal(buildHighlightFacts([fixture],[],schedule,now).length,1);
  for(const matches of [[{...row,homeSlug:null,awaySlug:null}],[{...row,homeSlug:'wrong'}],[{...row,awaySlug:'wrong'}],[row,row]])assert.equal(buildHighlightFacts([fixture],[],{...schedule,matches},now).length,0,'unresolved, mismatched or ambiguous official teams cannot establish a phase fact');
 });
+
+test('malformed fixture time and duplicated official number cannot authorize sports facts',()=>{
+ const table={competitionSlug:'test-division',season:'2026',sourceUrl:'https://official.example.test/table',checkedAt:'2026-12-01T12:00:00Z',roundDate:'2026-11-30',phase:'regular',rows:[{slug:'test-home',position:1},{slug:'test-away',position:2}]};
+ const schedule={competitionSlug:'int-world-cup',season:'2027',sourceUrl:'https://official.example.test/schedule',checkedAt:'2026-12-01T00:00:00Z',matches:[{number:52,startsAt:entry.startsAt!,homeSlug:'test-home',awaySlug:'test-away'},{number:52,startsAt:'2026-12-06T00:00:00Z',homeSlug:'test-home',awaySlug:'test-away'}]};
+ assert.deepEqual(buildHighlightFacts([{...entry,startsAt:'invalid'}],[table],schedule,now),[]);
+ assert.deepEqual(buildHighlightFacts([{...entry,competitionSlug:'int-world-cup',season:'2027',matchId:-20270052}],[],schedule,now),[]);
+});
+test('general fact input rejects personal reason codes and unknown administrative actions',()=>{
+ for(const code of ['favorite-team','favorite-competition','favorite-country'] as const)assert.equal(evaluateHighlight(entry,{now,facts:[{...fact,code}]}).general,false);
+ assert.equal(evaluateHighlight(entry,{now,facts:[{...fact,action:'unknown' as never}]}).general,false);
+});
+
+test('table evidence expires at the round-age boundary without reloading source data',()=>{
+ const round='2026-11-19T12:00:00Z';const boundary=Date.parse(round)+14*86400000;
+ const table={competitionSlug:'test-division',season:'2026',sourceUrl:'https://official.example.test/table',checkedAt:'2026-12-01T12:00:00Z',roundDate:round,phase:'regular',rows:[{slug:'test-home',position:1},{slug:'test-away',position:2}]};
+ const schedule={competitionSlug:'other',season:'2027',sourceUrl:'https://official.example.test/schedule',checkedAt:'2026-12-01',matches:[]};
+ const facts=buildHighlightFacts([entry],[table],schedule,now);assert.equal(facts.length,1);assert.equal(Date.parse(facts[0].expiresAt),boundary);
+ assert.equal(evaluateHighlight(entry,{now:boundary+1,facts}).general,false);
+});
+test('direct include and exclude corrections cannot authorize an invalid kickoff',()=>{
+ const invalid={...entry,startsAt:'invalid'};assert.equal(evaluateHighlight(invalid,{now,facts:[{...fact,identity:highlightIdentity(invalid),action:'include'}]}).general,false);
+ const national={...invalid,competitionSlug:'int-world-cup'};assert.equal(evaluateHighlight(national,{now,facts:[{...fact,identity:highlightIdentity(national),action:'exclude'}]}).general,true);
+});

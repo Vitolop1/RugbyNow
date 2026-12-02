@@ -21,6 +21,7 @@ import LiveStatusBadge from "@/app/components/LiveStatusBadge";
 import ProgrammeChannels from "@/app/components/ProgrammeChannels";
 import {dailyBroadcastQuery,getInternationalMatchBroadcasts} from "@/lib/internationalBroadcasts";
 import {useMatchHighlights,type HighlightStore} from "@/lib/useMatchHighlights";
+import {HIGHLIGHT_COPY} from "@/lib/highlightCopy";
 import {highlightIdentity} from "@/lib/matchHighlights";
 import MatchHighlightControl from "@/app/components/MatchHighlightControl";
 import HighlightPreferences from "@/app/components/HighlightPreferences";
@@ -54,7 +55,7 @@ function Crest({slug,league=false,name}:{slug?:string;league?:boolean;name:strin
 function ProviderMark({id,name}:{id:string;name:string}) {return <BroadcasterLogo id={id} name={name}/>;}
 
 type AgendaViewContext = {
-  c: typeof DAILY_COPY[Lang]; timeZone:string; now:number; highlights:HighlightStore;
+  c: typeof DAILY_COPY[Lang]; timeZone:string; now:number; highlights:HighlightStore;highlightOnly:boolean;
   formatDay:(day:string,full?:boolean)=>string; formatTime:(entry:DailyEntry)=>string;
   statusLabel:(entry:DailyEntry)=>string;lang:Lang; isSaved:(entry:DailyEntry)=>boolean;
   toggleSaved:(entry:DailyEntry)=>void; calendar:(entry:DailyEntry)=>void;
@@ -85,7 +86,7 @@ function MatchRow({entry,withDate=false,featured=false,context}:{entry:DailyEntr
     const fixture=<><span className={s.homeTeam}><span>{entry.home}</span><Crest slug={entry.homeSlug} name={entry.home}/></span><strong className={`${s.score} ${active?s.liveScore:""}`}>{entry.homeScore!=null&&entry.awayScore!=null?<>{entry.homeScore}<i>–</i>{entry.awayScore}</>:<i>vs</i>}</strong><span className={s.awayTeam}><Crest slug={entry.awaySlug} name={entry.away || ""}/><span>{entry.away}</span></span></>;
     return <article id={featured?`featured-${entry.id}`:entry.id} className={`${s.matchRow} ${active?s.liveRow:""} ${highlighted?hs.emphasized:""}`}>
       <button className={`${s.star} ${isSaved(entry)?s.saved:""}`} title={isSaved(entry)?c.unsave:c.save} aria-label={`${isSaved(entry)?c.unsave:c.save}: ${entry.home} ${entry.away || ""}`} aria-pressed={isSaved(entry)} onClick={()=>toggleSaved(entry)}><Glyph name="bookmark" filled={isSaved(entry)}/></button>
-      <div className={s.matchTime}><MatchHighlightControl entry={entry} store={context.highlights} lang={lang}/>{withDate&&<span className={s.smallDate}>{formatDay(dailyEntryDate(entry,timeZone))}</span>}<time dateTime={entry.startsAt || entry.date}>{formatTime(entry)}</time>{active?<LiveStatusBadge state={state} label={statusLabel(entry)}/>:<span title={state==="pending"?c.noResult:undefined}>{statusLabel(entry)}</span>}{isLiveDataDelayed(entry.status,entry.updatedAt,now)&&<small className="rn-live-delayed" title={entry.updatedAt||undefined}>{({es:"Datos demorados",en:"Delayed data",fr:"Données retardées",it:"Dati in ritardo"})[lang]}</small>}</div>
+      <div className={s.matchTime}><MatchHighlightControl entry={entry} store={context.highlights} lang={lang} hideOnRemove={featured||context.highlightOnly}/>{withDate&&<span className={s.smallDate}>{formatDay(dailyEntryDate(entry,timeZone))}</span>}<time dateTime={entry.startsAt || entry.date}>{formatTime(entry)}</time>{active?<LiveStatusBadge state={state} label={statusLabel(entry)}/>:<span title={state==="pending"?c.noResult:undefined}>{statusLabel(entry)}</span>}{isLiveDataDelayed(entry.status,entry.updatedAt,now)&&<small className="rn-live-delayed" title={entry.updatedAt||undefined}>{({es:"Datos demorados",en:"Delayed data",fr:"Données retardées",it:"Dati in ritardo"})[lang]}</small>}</div>
       {entry.matchId&&entry.competitionSlug?<Link className={s.fixture} title={c.details} href={`/matches/${entry.competitionSlug}/${entry.matchId}`} onClick={()=>trackProductEvent("match_open",{match_id:entry.matchId!,competition:entry.competitionSlug!})}>{fixture}</Link>:<div className={s.fixture}>{fixture}</div>}
       <Watch entry={entry} context={context}/>
       <button className={s.calendar} disabled={!entry.startsAt} title={c.calendar} aria-label={`${c.calendar}: ${entry.home} ${entry.away || ""}`} onClick={()=>calendar(entry)}><Glyph name="calendar"/></button>
@@ -104,7 +105,7 @@ export default function DailyAgendaClient({initialData,initialDate,explicitDate=
   const [filter,setFilter] = useState("all");
   const [highlightOnly,setHighlightOnly]=useState(false);
   const [teamFilter,setTeamFilter]=useState("");const [disciplineFilter,setDisciplineFilter]=useState("");
-  useEffect(()=>{if(!mounted)return;const params=new URL(location.href).searchParams;if(params.get("highlights")==="1"){setHighlightOnly(true);setCompetition(params.get("competition")||"");setTeamFilter(params.get("team")||"");const discipline=params.get("discipline");if(discipline==="rugby-union"||discipline==="rugby-sevens")setDisciplineFilter(discipline);}},[mounted]);
+  useEffect(()=>{if(!mounted)return;const params=new URL(location.href).searchParams;if(params.get("highlights")==="1"){setHighlightOnly(true);setCompetition(params.get("competition")||"");setTeamFilter(params.get("team")||"");const discipline=params.get("discipline");if(discipline==="rugby-union"||discipline==="rugby-sevens"||discipline==="rugby-league")setDisciplineFilter(discipline);}},[mounted]);
   const [region,setRegion] = useState("all");
   const [competition,setCompetition] = useState("");
   const [query,setQuery] = useState("");
@@ -206,7 +207,7 @@ export default function DailyAgendaClient({initialData,initialDate,explicitDate=
     const priority=(entries:DailyEntry[])=>{const rank=prefs.leagues.indexOf(entries[0].competitionSlug || "");return rank<0?1000+Math.min(...entries.map(agendaPriority)):rank;};
     return [...grouped.entries()].sort((a,b)=>priority(a[1])-priority(b[1]) || Math.min(...a[1].map(agendaPriority))-Math.min(...b[1].map(agendaPriority)) || a[1][0].competition.localeCompare(b[1][0].competition));
   },[matches,prefs.leagues]);
-  const featured=filter==="all"&&!query&&!competition&&region==="all"?data.entries.filter(entry=>entry.kind==="match"&&highlights.decisions.get(highlightIdentity(entry))?.selected&&dailyEntryDate(entry,timeZone)>=date&&dailyEntryDate(entry,timeZone)<=shiftAgendaDate(date,7)):[];
+  const featured=data.entries.filter(matchesFilter).filter(entry=>entry.kind==="match"&&highlights.decisions.get(highlightIdentity(entry))?.selected&&dailyEntryDate(entry,timeZone)>=date&&dailyEntryDate(entry,timeZone)<=shiftAgendaDate(date,7));
   const activeFilters=Boolean(teamFilter||disciplineFilter||highlightOnly||filter!=="all"||query||competition||region!=="all"||(dayMatches.length>0&&prefs.hidden.length));
   const dayState=agendaSurfaceState({busy,error,visible:matches.length,filtered:activeFilters});
   const nextTimeline=buildFixtureTimeline({entries:data.entries.filter(matchesFilter),fromDate:date,timeZone,includeFromDate:false});
@@ -232,7 +233,7 @@ export default function DailyAgendaClient({initialData,initialDate,explicitDate=
     if(!isAgendaDate(next))return;
     history.replaceState(null,"",agendaDateUrl(location.href,next));setFollowToday(follow);setDate(next);
   }
-  const view:AgendaViewContext={c,lang,timeZone,now,formatDay,formatTime,statusLabel,isSaved,toggleSaved,calendar,share,highlights};
+  const view:AgendaViewContext={c,lang,timeZone,now,formatDay,formatTime,statusLabel,isSaved,toggleSaved,calendar,share,highlights,highlightOnly};
   return <div className={`${s.page} ${prefs.density==="comfortable"?"rn-comfortable":""}`}>
     <SiteHeader/>
     <main className={`${s.main} rn-sports-main`}>
@@ -249,7 +250,7 @@ export default function DailyAgendaClient({initialData,initialDate,explicitDate=
             <div className={s.minorFilters}><label><span className={s.srOnly}>{c.allRegions}</span><select aria-label={c.allRegions} value={region} onChange={event=>{setRegion(event.target.value);setCompetition("");}}><option value="all">{c.allRegions}</option><option value="argentina">{c.argentina}</option><option value="international">{c.international}</option><option value="pumas">Los Pumas</option></select></label><span>{matches.length} {matches.length===1?c.match:c.matches}{busy&&<small className={s.loading} role="status"><RugbyBall spinning small/>{c.loading}</small>}</span>{featured.length>0&&<button className={s.featuredToggle} aria-expanded={showFeatured} aria-controls="agenda-featured" onClick={()=>setShowFeatured(value=>!value)}><Glyph name="star"/>{showFeatured?c.hideFeatured:c.showFeatured}<span aria-hidden="true">{showFeatured?"−":"+"}</span></button>}</div>
             </details></div>
             <HighlightPreferences store={highlights} lang={lang} only={highlightOnly} onOnly={setHighlightOnly} onReset={reset} scope={teamFilter?(data.entries.find(e=>e.homeSlug===teamFilter)?.home||data.entries.find(e=>e.awaySlug===teamFilter)?.away||teamFilter):competition?data.entries.find(e=>e.competitionSlug===competition)?.competition:undefined}/>
-            {featured.length>0&&<section id="agenda-featured" className={s.featuredPanel} aria-label={c.featuredTitle} hidden={!showFeatured}><div className={s.sectionTitle}><h2>★ {c.featuredTitle}</h2><small>{c.editorialRecommendation}</small></div>{featured.map(entry=><MatchRow key={`featured-${entry.id}`} entry={entry} withDate featured context={view}/>)}</section>}
+            {featured.length>0&&<section id="agenda-featured" className={s.featuredPanel} aria-label={c.featuredTitle} hidden={!showFeatured}><div className={s.sectionTitle}><h2>★ {c.featuredTitle}</h2><small>{HIGHLIGHT_COPY[lang].listHint}</small></div>{featured.map(entry=><MatchRow key={`featured-${entry.id}`} entry={entry} withDate featured context={view}/>)}</section>}
             {error&&<div className={s.error} role="alert">{c.error}<button onClick={()=>setRefresh(value=>value+1)}>{c.retry}</button></div>}
             <div className={s.tableLabels}><span/><span>{c.time}</span><span>{c.teams}</span><span>{c.tv}</span><span/></div>
             {groups.length?groups.map(([key,entries])=><section key={key} className={s.competition} aria-label={entries[0].competition}><AgendaCompetitionHeader name={entries[0].competition} slug={entries[0].competitionSlug} season={entries[0].season} count={entries.length} lang={lang}/>{entries.map(entry=><MatchRow key={entry.id} entry={entry} context={view}/>)}</section>):<div className={u.emptyState} data-agenda-state={dayState}>

@@ -127,3 +127,8 @@ Detalle de la preparación y matriz por PR: [RELEASE-2026-12-01.md](RELEASE-2026
 ## Reanudación operativa — 2/12/2026
 
 PR109/112/113 publicados y verificados en rugby-now.com; Cloudflare Workers Builds y check de main9b41ceb pasaron. Noticias#86 conserva su código y queda bloqueada por el verificador. Corrección en rama fix/autopilot-verification-runtime:208 tests y recorridos reales verdes; revisión ciega completada sin bloqueos de código; prove Failed(exit1) por lock externo bloqueado y bootstrap separado NotProved. Ver docs/AUTOPILOT-VERIFICATION-RUNTIME.md. No integrar este borrador sin cerrar esas verificaciones. Timer observe se conserva; pausa de cuota persistente y hold86 permanecen.
+
+
+## Entrega consolidada — 2/12/2026
+
+PR114 adoptado en main0251474; rama release/consolidated-20261202 reúne PR116(bbb977c),destacados6d97b5c(issue117) y Noticias960167c/dd28228 recuperadas sin pérdida de worktrees. Reparaciones de identidad/vigencia/foco/alcances y almacenamiento con regresiones; ejecución completa del runtime y publicación en curso. Seguir docs/DELIVERY.md y recibo final de la entrega; no confundir preview con publicado. Autopilot temporalmente coordinado para una IA y futura reanudación observe.

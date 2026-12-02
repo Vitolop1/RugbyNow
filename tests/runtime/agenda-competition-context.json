@@ -1,0 +1,126 @@
+{
+  "entry_path": "prompts/agenda-context.prompt.md",
+  "initial_world": {},
+  "steps": [
+    {
+      "id": "larger-agenda-crests",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"surface\": \"crest\"}"
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "38\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "interleaved-competition-order",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"surface\": \"runs\", \"entries\": [{\"id\": \"a\", \"competition\": \"A\", \"season\": \"2026\"}, {\"id\": \"b\", \"competition\": \"B\", \"season\": \"2026\"}, {\"id\": \"c\", \"competition\": \"A\", \"season\": \"2026\"}]}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[[\"a\"],[\"b\"],[\"c\"]]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "americas-not-argentina",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"surface\": \"classify\", \"competition\": {\"slug\": \"sra\", \"name\": \"Super Rugby Américas\"}}"
+      },
+      "checks": {
+        "3": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "{\"group\":\"americas\",\"type\":\"league\"}\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "select-reset-follow-unfollow-real-production-helpers",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"surface\": \"selection\", \"selected\": \"fr-pro-d2\", \"entries\": [{\"id\": \"fixture-a\", \"competitionSlug\": \"fr-pro-d2\"}, {\"id\": \"fixture-b\", \"competitionSlug\": \"fr-top14\"}, {\"id\": \"fixture-c\"}]}"
+      },
+      "checks": {
+        "4": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "{\"selected\":[\"fixture-a\"],\"reset\":[\"fixture-a\",\"fixture-b\",\"fixture-c\"],\"following\":[\"fr-pro-d2\"],\"unfollowed\":[]}\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "unknown-cannot-invent-category",
+      "op": "main",
+      "input": {
+        "argv": [],
+        "stdin": "{\"surface\": \"classify\", \"competition\": {\"slug\": \"unknown\", \"name\": \"Women Seven U20 World Cup\"}}"
+      },
+      "checks": {
+        "5": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "{\"group\":\"other\",\"type\":\"competition\"}\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

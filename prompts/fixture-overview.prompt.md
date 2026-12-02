@@ -8,7 +8,7 @@ None. Caller passes validated groups and a row rendering function; the screen ne
 
 ## Public screen contract
 
-FixtureDayList receives groups:[{date:string,ids:string[]}], lang:es|en|fr|it, renderFixture:(id:string)=>ReactNode and optional initialDays:number (default5). Each group has a full localized weekday/day/month/year heading and a semantic time with dateTime equal to the supplied date. IDs are rendered through the callback in the supplied order, never reinterpreted as scores or source states.
+FixtureDayList receives groups:[{date:string,ids:string[]}], lang:es|en|fr|it, renderFixture:(id:string)=>ReactNode and optional initialDays:number (default5), plus optional renderDay:(ids:string[])=>ReactNode. When supplied renderDay receives the complete supplied ordered IDs of each shown day; otherwise retain renderFixture for each ID. Counts, date headings, focus and pagination remain identical. Each group has a full localized weekday/day/month/year heading and a semantic time with dateTime equal to the supplied date. IDs are rendered through the callback in the supplied order, never reinterpreted as scores or source states.
 
 Show a total of registered fixtures and days. Initially show five complete days; Load more reveals five more days until all supplied IDs are reachable, never silently truncating records. A localized count states what is visible. Loading more keeps keyboard focus on the first newly revealed date heading and announces progress politely. Empty groups render an honest localized no-more-recorded-fixtures message. Preserve count through harmless refreshes; caller keys the component when switching discipline/season/date. Respect reduced motion; no animation is required for browsing.
 

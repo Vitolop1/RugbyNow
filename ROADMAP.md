@@ -28,3 +28,10 @@ Reutiliza #85, #88 y #63; añade #107 (equipos) y #108 (pelota). Una sola entreg
 ## Misión global permanente
 
 [Global Rugby Coverage & Continuous Intelligence](docs/GLOBAL-RUGBY-MISSION.md) complementa las entregas2.0/3.0 sin cambiar su prioridad inmediata. R24#78 inventario/fuentes → S01#110 primera ediciónSevens e I01#111 campeón confirmado; reutiliza D01#100 históricos y R22#56 relaciones editoriales. El inventario inicial del catálogo tiene19identidades pendientes de verificación de cobertura; no declara completo el universo internacional. Descubrimiento existente,misma cuota y frecuencia,observe y aprobación humana.
+
+
+## Agenda: siguiente iteración visual y estructural
+
+Pedido vigente del dueño: E03/#87 toma prioridad inmediata como entrega única de escudos visibles, fechas→competiciones→partidos y explorador de rugby accesible en móvil. Conserva el código de Noticias#86 y las misiones Product Evolution2.0/3.0 y Global Rugby Coverage. No reabre#85 ya resuelta. Próximas ampliaciones reutilizan#78(cobertura femenina/juvenil/Seven verificada),#102(favoritos),#56(noticias e identidades),#59(movimientos),#58(lesiones),#100(historia/estadísticas),#110(Sevens) y#111(campeones); no inventar torneos o datos para llenar categorías.
+
+Derivada concreta de esta iteración:E06/#115 incorpora metadatos verificados de modalidad,género y edad para la navegación; depende de fuentes#78 y Sevens#110, sin duplicar esos trabajos. Permanece diferida mientras se revisa E03.

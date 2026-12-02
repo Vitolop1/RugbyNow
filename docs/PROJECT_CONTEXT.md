@@ -138,3 +138,10 @@ La dirección de [Product Evolution 3.0](PRODUCT-EVOLUTION-3.0.md) actualiza la 
 Los controles manuales de fecha y búsqueda de portada son desplegables: abrirlos en los recorridos automatizados antes de usarlos, conservando las verificaciones de favoritos, TV y persistencia. Capturar estados estables después de hidratación/carga; una captura de «Cargando» no prueba un día vacío.
 
 Jornadas: no filtrar por el campo crudo `round` cuando el servidor resolvió un calendario distinto. Six Nations tenía tres partidos en jornada1, dos con round=6 de origen; `resolvedRound` preserva la asignación del servidor sin alterar la fuente. `competitionRoundAvailability.test.ts` y el recorrido de Six Nations evitan volver a ocultarlos. Exponer las jornadas disponibles también sin `scheduleMeta`; ese metadato describe la fuente enriquecida, no la existencia del calendario.
+
+
+## Agenda con contexto de competición — pedido vigente del 2/12/2026
+
+El dueño prioriza escudos más grandes y una jerarquía fecha→competición/edición→encuentros, junto a navegación por categorías verificadas accesible también en móvil. El marco26px anterior sigue siendo apropiado en tablas; esta iteración usa38px en filas de agenda y32px en móvil. Mantener orden de horarios: si se intercalan torneos, repetir el encabezado sin reagrupar partidos que alterarían la cronología. Super Rugby Américas pertenece a América, no a Argentina. No deducir género, edad, fase o modalidad desde equipos o nombres ambiguos; categorías futuras requieren metadatos verificados.
+
+Verificaci?n de contexto: un slug regional desconocido no acredita su pa?s; usar identidades exactas del cat?logo o metadatos expl?citos. Los bloques contiguos tambi?n se separan cuando cambia el nombre de fuente aunque conserven slug y edici?n (agendaCompetition.formal.test.ts).

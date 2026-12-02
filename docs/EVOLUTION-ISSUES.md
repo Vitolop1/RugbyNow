@@ -1,6 +1,6 @@
 # Product Evolution 2.0: entregas y dependencias
 
-Dirección autorizada el 1/12/2026. E01 y E02 son las próximas tareas listas; la activa #32 se conserva. Los demás pendientes se retienen, no se borran. Los PR de cada entrega esperan aprobación humana.
+Dirección autorizada el 1/12/2026. E01/#85 y E04/#88 quedaron integradas porPR109 (publicación bloqueada por credencialCloudflare); E02/#86 está activa. #32 y PR84 quedaron resueltos. Los demás pendientes se retienen, no se borran. Los PR de cada entrega esperan aprobación humana.
 
 | ID | Entrega | Seguimiento | Dependencias |
 | --- | --- | --- | --- |
@@ -26,3 +26,13 @@ Dirección autorizada el 1/12/2026. E01 y E02 son las próximas tareas listas; l
 | G01 | Definir una medición de calidad visual y utilidad con datos y límites honestos | [#104](https://github.com/Vitolop1/RugbyNow/issues/104) | E01, E02 |
 
 Reutilizar tareas existentes en la fase visual: [R31 teclado/foco](https://github.com/Vitolop1/RugbyNow/issues/62), [R32 estados vacíos](https://github.com/Vitolop1/RugbyNow/issues/63), [R33 búsqueda](https://github.com/Vitolop1/RugbyNow/issues/64), [R34 filtros compartibles](https://github.com/Vitolop1/RugbyNow/issues/65), [R37 móvil](https://github.com/Vitolop1/RugbyNow/issues/67) y [idioma de titulares](https://github.com/Vitolop1/RugbyNow/issues/82). No se crean duplicados.
+
+## Ampliación global sin duplicados
+
+| ID | Entrega | Seguimiento | Dependencias |
+|---|---|---|---|
+| R24 | Inventario y contraste global de fuentes | #78 | E01,E02 antes de promoción |
+| S01 | Primera edición Sevens diferenciada | #110 | R24,E01,E02 |
+| I01 | Campeón confirmado con fuente oficial | #111 | R24,E01,E02 |
+
+Reutilizar #100 para históricos y #56 para noticias relacionadas. Nuevas tareas retenidas con pdd:later; el mecanismo existente solo las promueve al cerrar e integrar sus dependencias. Ningún estado declara publicación sin comprobación.

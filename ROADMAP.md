@@ -24,3 +24,7 @@ El backlog histórico de 60 criterios sigue en [IMPROVEMENT_BACKLOG.md](IMPROVEM
 ## Entrega UX3 en revisión
 
 Reutiliza #85, #88 y #63; añade #107 (equipos) y #108 (pelota). Una sola entrega revisable para la agrupación compartida y sus tres recorridos reales. Noticias #86 conserva su implementación independiente y no comparte cambios de esta entrega. Ningún estado de esta lista declara publicación sin evidencia del pipeline y revisión humana.
+
+## Misión global permanente
+
+[Global Rugby Coverage & Continuous Intelligence](docs/GLOBAL-RUGBY-MISSION.md) complementa las entregas2.0/3.0 sin cambiar su prioridad inmediata. R24#78 inventario/fuentes → S01#110 primera ediciónSevens e I01#111 campeón confirmado; reutiliza D01#100 históricos y R22#56 relaciones editoriales. El inventario inicial del catálogo tiene19identidades pendientes de verificación de cobertura; no declara completo el universo internacional. Descubrimiento existente,misma cuota y frecuencia,observe y aprobación humana.

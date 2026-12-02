@@ -8,7 +8,7 @@ import { EDITORIAL_AGENDA } from "../data/rugbyAgenda";
 import snapshot from "../data/supabase-snapshot.json";
 
 export async function loadDailyAgenda(date: string): Promise<DailyAgendaData> {
-  const from = shiftAgendaDate(date,-7), to = shiftAgendaDate(date,15);
+  const from = shiftAgendaDate(date,-7), to = "9999-12-31";
   const checkedAt = new Date().toISOString();
   let rows: AgendaMatchRow[];
   let source: DailyAgendaData["source"] = "database";
@@ -16,7 +16,7 @@ export async function loadDailyAgenda(date: string): Promise<DailyAgendaData> {
     const supabase = getServerSupabase();
     rows = await readAllRows<AgendaMatchRow>((offset,size) => supabase.from("matches")
       .select("id,match_date,kickoff_time,status,minute,home_score,away_score,updated_at,source_url,home_team:home_team_id(name,slug),away_team:away_team_id(name,slug),season:season_id(name,competition:competition_id(name,slug,region))")
-      .gte("match_date",from).lte("match_date",to).order("id").range(offset,offset+size-1)
+      .gte("match_date",from).order("id").range(offset,offset+size-1)
       .abortSignal(AbortSignal.timeout(8000)) as unknown as PromiseLike<{data:AgendaMatchRow[]|null;error:{message:string}|null}>);
   } catch {
     source = "snapshot";
@@ -47,5 +47,7 @@ export async function loadDailyAgenda(date: string): Promise<DailyAgendaData> {
     rows=rows.filter(r=>r.season?.competition?.slug!=="int-world-cup"||r.match_date<"2027-10-01"||r.match_date>"2027-11-13");
     rows.push(...official.filter(r=>r.match_date>=from&&r.match_date<=to).map(r=>({...r,season:{name:"2027",competition:{name:"Rugby World Cup 2027 · Men",slug:"int-world-cup",region:"International"}}})));
   }
-  return {entries:buildDailyEntries(rows,EDITORIAL_AGENDA).filter(entry => entry.date >= from && entry.date <= to),source,checkedAt,snapshotAt:snapshot.generatedAt,from,to};
+  const entries=buildDailyEntries(rows,EDITORIAL_AGENDA).filter(entry=>entry.date>=from);
+  const lastDate=entries.reduce((last,entry)=>entry.date>last?entry.date:last,date);
+  return {entries,source,checkedAt,snapshotAt:snapshot.generatedAt,from,to:lastDate};
 }

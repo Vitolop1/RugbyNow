@@ -120,7 +120,7 @@ function filterCuratedTeamMatches(slug: string, matches: SnapshotMatch[], season
   return matches;
 }
 
-export function getTeamPageData(slug:string,requestedDiscipline=""){
+export function getTeamPageData(slug:string,requestedDiscipline="",now=Date.now()){
     const snapshot = loadSnapshot();
     if (!snapshot) {
       return null;
@@ -128,6 +128,11 @@ export function getTeamPageData(slug:string,requestedDiscipline=""){
     const calendars=[getLnrCalendarData("fr-pro-d2")!,getLnrCalendarData("fr-top14")!];
     const proD2={matches:calendars.flatMap(c=>c.matches),pending:calendars.flatMap(c=>c.pending)};
     const knownPro=new Map(proD2.matches.map(m=>[m.id,m]));
+    const officialPro=calendars.flatMap((calendar,index)=>{
+      const competitionSlug=index===0?"fr-pro-d2":"fr-top14";
+      const season=snapshot.seasons.find(s=>s.name===calendar.meta.season&&snapshot.competitions.some(c=>c.id===s.competition_id&&c.slug===competitionSlug));
+      return season?calendar.matches.map(m=>({...m,season_id:season.id,home_team_id:m.home_team.id,away_team_id:m.away_team.id})):[];
+    });
     const proSeasons=new Set(snapshot.seasons.filter(s=>s.name==="2026/2027"&&snapshot.competitions.some(c=>c.id===s.competition_id&&["fr-pro-d2","fr-top14"].includes(c.slug))).map(s=>s.id));
     const team = snapshot.teams.find((row) => row.slug === slug);
 
@@ -143,7 +148,7 @@ export function getTeamPageData(slug:string,requestedDiscipline=""){
     const urbaSeason=officialUrba[0].season_id;
     const candidates = filterCuratedTeamMatches(
       slug,
-      [...snapshot.matches.filter(m=>m.season_id!==urbaSeason||!isUrbaRegularDate(m.match_date)).filter(m=>m.season_id!==worldSeason?.id).filter(m=>!proSeasons.has(m.season_id)||knownPro.has(m.id)).map(m=>knownPro.has(m.id)?{...m,match_date:knownPro.get(m.id)!.match_date,kickoff_time:knownPro.get(m.id)!.kickoff_time}:m).filter((match) => match.home_team_id === team.id || match.away_team_id === team.id),...officialUrba.filter(m=>m.home_team_id===team.id||m.away_team_id===team.id),...officialWorld],
+      [...snapshot.matches.filter(m=>m.season_id!==urbaSeason||!isUrbaRegularDate(m.match_date)).filter(m=>m.season_id!==worldSeason?.id).filter(m=>!proSeasons.has(m.season_id)||knownPro.has(m.id)).map(m=>knownPro.has(m.id)?{...m,match_date:knownPro.get(m.id)!.match_date,kickoff_time:knownPro.get(m.id)!.kickoff_time}:m).filter((match) => match.home_team_id === team.id || match.away_team_id === team.id),...officialUrba.filter(m=>m.home_team_id===team.id||m.away_team_id===team.id),...officialPro.filter(m=>m.home_team_id===team.id||m.away_team_id===team.id),...officialWorld],
       seasonsById,
       competitionsById
     );
@@ -169,7 +174,7 @@ export function getTeamPageData(slug:string,requestedDiscipline=""){
         String(b.kickoff_time || "").localeCompare(String(a.kickoff_time || ""))
     );
 
-    const recentMatches = allMatches.filter(match=>match.status==="FT"&&match.home_score!==null&&match.away_score!==null).slice(0, 5).map((match) => {
+    const recentMatches = allMatches.filter(match=>match.status==="FT"&&match.home_score!==null&&match.away_score!==null).map((match) => {
       const season = seasonsById.get(match.season_id) ?? null;
       const competition = season ? competitionsById.get(season.competition_id) ?? null : null;
       const home = snapshot.teams.find((row) => row.id === match.home_team_id) ?? null;
@@ -185,10 +190,9 @@ export function getTeamPageData(slug:string,requestedDiscipline=""){
     });
 
     const upcomingMatches = allMatches
-      .filter((match) => match.status==="LIVE"||match.status==="HT"||(match.status==="NS"&&match.match_date>=new Date().toISOString().slice(0,10)))
+      .filter((match) => match.status==="LIVE"||match.status==="HT"||(match.status==="NS"&&match.match_date>=new Date(now-86400000).toISOString().slice(0,10)))
       .slice()
       .reverse()
-      .slice(0, 6)
       .map((match) => {
         const season = seasonsById.get(match.season_id) ?? null;
         const competition = season ? competitionsById.get(season.competition_id) ?? null : null;
@@ -259,7 +263,7 @@ export function getTeamPageData(slug:string,requestedDiscipline=""){
       staff:teamStaff.teams.find(c=>c.teamSlug===slug&&c.discipline===discipline.selected)||null,
       countryProfile,
       squads:getTeamSquads(slug),
-      pendingFixtures:proD2.pending.filter(m=>m.homeSlug===slug||m.awaySlug===slug).slice(0,6),
+      pendingFixtures:proD2.pending.filter(m=>m.homeSlug===slug||m.awaySlug===slug),
       playerUpdates:getPlayerUpdates(slug),
       positions:officialTables.tables.flatMap(table=>table.rows.filter(row=>row.slug===slug).map(row=>({competitionSlug:table.competitionSlug,season:table.season,position:row.position,pts:row.pts,sourceUrl:table.sourceUrl,checkedAt:table.checkedAt}))),
       stats: {

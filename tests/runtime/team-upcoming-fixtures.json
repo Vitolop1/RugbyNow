@@ -1,0 +1,137 @@
+{
+  "entry_path": "prompts/fixture-timeline.prompt.md",
+  "initial_world": {},
+  "steps": [
+    {
+      "id": "future-across-dates",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/total"
+        ],
+        "stdin": "{\"fromDate\": \"2026-12-01\", \"timeZone\": \"America/Argentina/Buenos_Aires\", \"includeFromDate\": false, \"entries\": [{\"id\": \"future2\", \"date\": \"2027-05-07\", \"startsAt\": null, \"status\": \"NS\"}, {\"id\": \"future1\", \"date\": \"2027-01-12\", \"startsAt\": null, \"status\": \"NS\"}, {\"id\": \"past\", \"date\": \"2026-11-01\", \"startsAt\": null, \"status\": \"FT\"}]}"
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "2\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "results-separate",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/groups/0/ids"
+        ],
+        "stdin": "{\"fromDate\": \"2026-12-01\", \"timeZone\": \"America/Argentina/Buenos_Aires\", \"includeFromDate\": false, \"mode\": \"results\", \"entries\": [{\"id\": \"future\", \"date\": \"2027-01-12\", \"startsAt\": null, \"status\": \"NS\"}, {\"id\": \"past\", \"date\": \"2026-11-01\", \"startsAt\": null, \"status\": \"FT\"}]}"
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"past\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "all-recorded-days-reachable",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/hasMore"
+        ],
+        "stdin": "{\"state\": {\"groups\": [{\"date\": \"2026-12-02\", \"ids\": [\"test-2\"]}, {\"date\": \"2026-12-03\", \"ids\": [\"test-3\"]}, {\"date\": \"2026-12-04\", \"ids\": [\"test-4\"]}, {\"date\": \"2026-12-05\", \"ids\": [\"test-5\"]}, {\"date\": \"2026-12-06\", \"ids\": [\"test-6\"]}, {\"date\": \"2026-12-07\", \"ids\": [\"test-7\"]}, {\"date\": \"2026-12-08\", \"ids\": [\"test-8\"]}], \"lang\": \"en\"}, \"event\": {\"kind\": \"more\"}}"
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "false\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      },
+      "entry_path": "prompts/fixture-overview.prompt.md"
+    },
+    {
+      "id": "distinct-national-ids",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/total"
+        ],
+        "stdin": "{\"fromDate\": \"2026-12-01\", \"timeZone\": \"America/Argentina/Buenos_Aires\", \"includeFromDate\": false, \"entries\": [{\"id\": \"argentina-xv-test\", \"date\": \"2027-01-12\", \"startsAt\": null, \"status\": \"NS\"}, {\"id\": \"argentina-sevens-test\", \"date\": \"2027-01-12\", \"startsAt\": null, \"status\": \"NS\"}]}"
+      },
+      "checks": {
+        "3": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "2\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "caller-context-retained",
+      "op": "main",
+      "input": {
+        "argv": [
+          "/groups/0/ids"
+        ],
+        "stdin": "{\"entries\": [{\"id\": \"source-team-link\", \"date\": \"2027-01-12\", \"startsAt\": null, \"status\": \"NS\"}], \"fromDate\": \"2026-12-01\", \"timeZone\": \"UTC\"}"
+      },
+      "checks": {
+        "4": [
+          [
+            "result",
+            "/stdout",
+            "=",
+            "[\"source-team-link\"]\n"
+          ],
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

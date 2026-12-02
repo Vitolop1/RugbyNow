@@ -1,3 +1,11 @@
+# Punto de reanudación — Product Evolution 3.0
+
+Entrega actual: `feature/evolution3-upcoming`, base main7fd4595. Reutiliza #85/#88/#63 y añade #107/#108. Próximos automáticos en portada/equipos/competiciones, fechas completas, progreso sin corte oculto, pelota discreta. Evidencia: `docs/evidence/ux3-20261202/README.md`. Verificaciones completadas y corrección Six Nations aprobada por revisión ciega. Dueño autorizó integración y publicación de todo lo validado; comprobar pipeline y URL antes de declararlo publicado.
+
+Noticias #86 conserva commit960167c en su worktree independiente. Su último turno llegó al límite4GB de memoria; no borrar ni rehacer ese commit, no duplicar tarea. Mantener una IA, Medium, observe y cuota incluida. El resto del roadmap2.0 continúa.
+
+---
+
 # Continuación de RugbyNOW — 21/10/2026 UTC
 
 ## Agenda completa al entrar — preparado para revisión

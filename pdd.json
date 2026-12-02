@@ -7,7 +7,10 @@
       "prompts/sitemap-dates.prompt.md": "node --import tsx scripts/pdd-code.mjs sitemap",
       "prompts/news-reconciliation.prompt.md": "node --import tsx scripts/pdd-code.mjs news",
       "prompts/news-sources.prompt.md": "node --import tsx scripts/pdd-code.mjs sources",
-      "prompts/official-watch-directory.prompt.md": "node --import tsx scripts/pdd-code.mjs watch"
+      "prompts/official-watch-directory.prompt.md": "node --import tsx scripts/pdd-code.mjs watch",
+      "prompts/fixture-timeline.prompt.md": "node --import tsx scripts/pdd-fixture-timeline.mjs timeline",
+      "prompts/fixture-overview.prompt.md": "node --import tsx scripts/pdd-fixture-timeline.mjs screen",
+      "prompts/rugby-ball.prompt.md": "node --import tsx scripts/pdd-fixture-timeline.mjs ball"
     }
   },
   "verify": {
@@ -82,6 +85,30 @@
           "tests/**"
         ],
         "run": "node --import tsx --test tests/releaseIntegration.formal.test.ts tests/monitorContract.test.ts tests/liveReliabilityV2.test.ts tests/flashscoreRowStatus.test.ts tests/operationalHealth.test.ts && node scripts/verify-release-journeys.mjs",
+        "needs": [
+          "browser",
+          "local-server"
+        ],
+        "scope": "integration"
+      },
+      {
+        "id": "evolution3-usability",
+        "name": "Automatic upcoming fixtures, all days and team/competition journeys",
+        "when": [
+          "app/**",
+          "lib/fixtureTimeline.ts",
+          "lib/dailyAgendaServer.ts",
+          "lib/teamPageData.ts",
+          "tests/fixtureTimeline*",
+          "scripts/pdd-fixture-timeline.mjs",
+          "pages/api/leagues/**",
+          "lib/supabaseSnapshot.ts",
+          "scripts/pdd-fixture-timeline.mjs",
+          "scripts/verify-evolution3*.mjs",
+          "prompts/fixture-*.prompt.md",
+          "prompts/rugby-ball.prompt.md"
+        ],
+        "run": "node scripts/verify-evolution3-browser.mjs && node scripts/verify-evolution3-regressions.mjs",
         "needs": [
           "browser",
           "local-server"

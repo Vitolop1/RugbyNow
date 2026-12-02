@@ -116,3 +116,8 @@ Autopilot0.1.57 permanece observe, Codex cuota incluida, una tarea, builder/revi
 Pendiente de herramientas, sin ocultar: tras adoptar recetas/verificador, pdd prove continúa Not proved porque clasifica el wrapper verify.formal_command como spec-model-only al no seguir sus procesos hijos, aunque los tests formales importan código real y las mutaciones causan aserción. No se alteró el verificador para omitir esa limitación ni se afirmó Proved. La reparación de ese reconocimiento debe revisarse separadamente sin interrumpir86. Permanecen sin acreditar vivo continuo, ingresos/entrega AdSense y métricas privadas. Noticias86 y las ligas/Sevens/campeones/estadísticas futuras no se presentan como publicados por106.
 
 Detalle de la preparación y matriz por PR: [RELEASE-2026-12-01.md](RELEASE-2026-12-01.md).
+
+
+## Reanudación operativa — 2/12/2026
+
+PR109/112/113 publicados y verificados en rugby-now.com; Cloudflare Workers Builds y check de main9b41ceb pasaron. Noticias#86 conserva su código y queda bloqueada por el verificador. Corrección en rama fix/autopilot-verification-runtime:208 tests y recorridos reales verdes; revisión ciega interrumpida por cuota no consultable, prove NotProved. Ver docs/AUTOPILOT-VERIFICATION-RUNTIME.md. No integrar este borrador sin cerrar esas verificaciones. Timer observe se conserva; pausa de cuota persistente y hold86 permanecen.

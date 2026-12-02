@@ -461,6 +461,58 @@
         "E02"
       ],
       "related": []
+    },
+    {
+      "id": "R24",
+      "area": "content",
+      "priority": "P2",
+      "title": "Mantener inventario global y contraste de fuentes verificables",
+      "ready": false,
+      "needs": [],
+      "related": [
+        61,
+        100
+      ],
+      "criteria": [
+        "El inventario diferencia catálogo observado,cobertura parcial,faltante contrastado y pendiente de verificación.",
+        "Generación determinista,idempotente,de solo lectura,con identidad/edición/modalidad/categoría y evidencia."
+      ]
+    },
+    {
+      "id": "S01",
+      "area": "content",
+      "priority": "P1",
+      "title": "Primera edición Sevens diferenciada y verificable",
+      "ready": false,
+      "needs": [
+        "R24"
+      ],
+      "related": [
+        78,
+        100
+      ],
+      "criteria": [
+        "Próximos/resultados/fases de una edición real sin mezclar XV,7s o categorías.",
+        "Fuente,cobertura y límites visibles; recorridos y capturas antes/después."
+      ]
+    },
+    {
+      "id": "I01",
+      "area": "content",
+      "priority": "P1",
+      "title": "Tarjeta de campeón confirmado de una edición",
+      "ready": false,
+      "needs": [
+        "R24"
+      ],
+      "related": [
+        56,
+        100
+      ],
+      "criteria": [
+        "Confirmación oficial explícita y estados pendientes/contradictorios sin celebración.",
+        "Tarjeta accesible con fuente/fecha,identidad y edición exactas."
+      ]
     }
   ],
   "issues": {
@@ -567,6 +619,18 @@
     "N-LANG": {
       "number": 82,
       "url": "https://github.com/Vitolop1/RugbyNow/issues/82"
+    },
+    "R24": {
+      "number": 78,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/78"
+    },
+    "S01": {
+      "number": 110,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/110"
+    },
+    "I01": {
+      "number": 111,
+      "url": "https://github.com/Vitolop1/RugbyNow/issues/111"
     }
   }
 }

@@ -1,0 +1,20 @@
+competition_id,slug,name,region,source_category,recorded_seasons,snapshot_match_rows,distinct_source_urls,coverage_status,snapshot_generated_at
+3,sra,Super Rugby Americas,Argentina,unknown,2025/2026 | 2025/26 | 2026,59,3,pending-verification,2026-12-02T03:34:52.624Z
+14,int-six-nations,Six Nations,International,International,2025/2026 | 2026 | 2027,30,1,pending-verification,2026-12-02T03:34:52.624Z
+15,fr-top14,Top 14,France,Domestic,2025/2026 | 2026 | 2026/2027,364,3,pending-verification,2026-12-02T03:34:52.624Z
+16,it-serie-a-elite,Serie A Elite,Italy,Domestic,2025/2026 | 2025/26 | 2026 | 2026/2027,178,5,pending-verification,2026-12-02T03:34:52.624Z
+17,en-premiership-rugby,Premiership Rugby,,unknown,2025/2026 | 2026/2027 | Current,180,3,pending-verification,2026-12-02T03:34:52.624Z
+20,eu-champions-cup,European Rugby Champions Cup,International,unknown,2025/2026 | 2026/2027 | Current,111,4,pending-verification,2026-12-02T03:34:52.624Z
+21,int-world-cup,Rugby World Cup,International,unknown,2025/2026 | 2027 | Current,42,1,pending-verification,2026-12-02T03:34:52.624Z
+22,int-nations-championship,Nations Championship,International,unknown,2025/2026 | 2026 | Current,42,2,pending-verification,2026-12-02T03:34:52.624Z
+23,int-super-rugby-pacific,Super Rugby Pacific,International,unknown,2025/2026 | 2026 | 2027 | Current,160,4,pending-verification,2026-12-02T03:34:52.624Z
+24,ar-urba-top14,URBA Top 14,Argentina,Domestic,2025/2026 | 2026 | 2026/2027 | Current,185,4,pending-verification,2026-12-02T03:34:52.624Z
+26,us-mlr,Major League Rugby,United States,unknown,2025/2026 | 2026 | Current,33,3,pending-verification,2026-12-02T03:34:52.624Z
+28,ar-liga-norte-grande,Liga Norte Grande,Argentina,club,2026,28,0,pending-verification,2026-12-02T03:34:52.624Z
+29,int-united-rugby-championship,United Rugby Championship,Europe,rugby-union,2025/2026 | 2026/2027,288,3,pending-verification,2026-12-02T03:34:52.624Z
+30,svns-australia,SVNS Australia,World,rugby-union,2025/2026 | 2026,20,4,pending-verification,2026-12-02T03:34:52.624Z
+31,svns-usa,SVNS USA,World,rugby-union,2025/2026 | 2026,20,4,pending-verification,2026-12-02T03:34:52.624Z
+32,svns-hong-kong,SVNS Hong Kong,World,rugby-union,2025/2026 | 2026,64,5,pending-verification,2026-12-02T03:34:52.624Z
+33,svns-singapore,SVNS Singapore,World,rugby-union,2025/2026 | 2026,20,4,pending-verification,2026-12-02T03:34:52.624Z
+34,eu-challenge-cup,Challenge Cup,Europe,rugby-union,2025/2026 | 2026/2027,37,1,pending-verification,2026-12-02T03:34:52.624Z
+35,fr-pro-d2,Pro D2,France,rugby-union,2026/2027,240,2,pending-verification,2026-12-02T03:34:52.624Z

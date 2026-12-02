@@ -8,7 +8,7 @@ max_turns: 12
 timeout_minutes: 30
 max_cost_usd: 1
 max_repair_rounds: 1
-verify_command: "npm test && npm run typecheck && pdd lint --diff && pdd test --target code && pdd prove --base origin/main"
+verify_command: "node scripts/verify-autopilot.mjs"
 merge_strategy: merge-queue
 trusted_users: ["Vitolop1"]
 protected_paths:
@@ -69,3 +69,7 @@ Comenzar con Noticias #86. La portada#85 y competición#88 quedaron cubiertas po
 Prompt propietario e historia antes de implementación; RED→GREEN para defectos, pruebas nativas, TypeScript, lint, escenarios PDD contra código y prove. No debilitar criterios ni sustituir un Not proved por PASS. Builds según alcance. Limitar procesos Next con CIRCLE_NODE_TOTAL=2 y ejecutar build y navegadores secuencialmente; no dejar un servidor dev durante el build. El turno86 agotó4GB al ejecutar verificaciones: preservar su código, no reiniciar en bucle ni elevar el límite de memoria para ocultar el fallo. Para cambios visuales: antes/después, 1440/390 px, claro/oscuro, cuatro idiomas y Playwright con publicidad externa bloqueada. Usar datos e imágenes autorizados y no inventar resultados, minutos, transmisiones ni actividad de usuarios.
 
 Observe obligatorio. Ningún PR futuro se integra automáticamente; el dueño conserva aprobación de main, publicaciones e integraciones sensibles. Las autorizaciones puntuales de integración/publicación del dueño no habilitan auto-merge para futuros PR. Sin escrituras destructivas en producción, gastos adicionales, nuevas cuentas, UGC público o apuestas por inferencia. No modificar el checkout Windows original.
+
+## Verificación ejecutable0.1.57
+
+El parser de verify_command no ejecuta shell ni acepta &&. El comando directo ejecuta tests,TypeScript y todos los escenarios contra código. El gate nativo conserva lint/prove obligatorios antes del comando del repositorio. La receta integrada aprovisiona y comprueba su propio navegador/servidor3100:fallan si no están disponibles;no se declaran capacidades inexistentes. Conserva todos los grupos y recorridos anteriores,sin omitir aserciones. El ajuste local documentado del gate0.1.57 selecciona --target code,como exige este proyecto;no usa el intérprete alojado.

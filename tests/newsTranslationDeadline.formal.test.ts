@@ -1,4 +1,7 @@
-import test from'node:test';import assert from'node:assert/strict';import{setTimeout as delay}from'node:timers/promises';import{translateOnDevice,type TranslationEngine,type TranslationBudget}from'../lib/newsTranslation';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { setTimeout as delay } from 'node:timers/promises';
+import { translateOnDevice, type TranslationEngine, type TranslationBudget } from '../lib/newsTranslation';
 const budget:TranslationBudget={availability:5,creation:5,translation:5};
 test('a stalled capability rejects without creating a model',{timeout:2000},async()=>{let creates=0;const engine:TranslationEngine={availability:()=>new Promise(()=>{}),create:async()=>{creates++;throw Error('must not create');}};await assert.rejects(translateOnDevice(engine,'original','fr','es',()=>true,budget),/deadline/);assert.equal(creates,0);});
 test('unavailable and unknown capabilities and obsolete requests never create a model',async()=>{let creates=0;for(const state of['unavailable','unknown','available']){const engine:TranslationEngine={availability:async()=>state,create:async()=>{creates++;throw Error('must not create');}};await assert.rejects(translateOnDevice(engine,'original','fr','es',()=>state!=='available',budget));}assert.equal(creates,0);});

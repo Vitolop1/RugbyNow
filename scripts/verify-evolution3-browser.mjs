@@ -10,7 +10,7 @@ try{
   const context=await browser.newContext({viewport:{width,height:width===390?844:1000},timezoneId:'America/Argentina/Buenos_Aires',serviceWorkers:'block'});
   await context.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());await context.addInitScript(initial);
   const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  async function go(path){const res=await page.goto(base+path,{waitUntil:'networkidle'});assert.equal(res.status(),200,path);await page.waitForTimeout(1000);}
+  async function go(path){const res=await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:60000});assert.equal(res.status(),200,path);await page.waitForFunction(()=>document.documentElement.lang==='es');await page.locator('main h1').waitFor();if(path==='/')await page.getByRole('heading',{level:1,name:/^Rugby hoy[.]?$/}).waitFor();else if(path.startsWith('/teams/'))await page.locator('#team-upcoming').waitFor();else if(path.startsWith('/leagues/'))await page.locator('[data-competition-fixtures]').waitFor();await page.evaluate(()=>document.fonts.ready);}
   async function noOverflow(){assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`${width} ${page.url()} overflow`);}
   async function reveal(root){let turns=0;while(await root.getByRole('button',{name:/Ver más días/}).count()){const before=await root.locator('h3[data-date]').count();await root.getByRole('button',{name:/Ver más días/}).click();assert.ok(await root.locator('h3[data-date]').count()>before);assert.equal(await page.evaluate(()=>document.activeElement?.matches('h3[data-date]')),true,'focus follows newly revealed day');assert.ok(++turns<100);}return turns;}
   await go('/');await page.locator('[data-agenda-state=loading]').waitFor({state:'hidden'});
@@ -46,6 +46,8 @@ try{
   for(const theme of ['light','dark'])for(const lang of ['es','en','fr','it']){
    await page.evaluate(({theme,lang})=>{localStorage.setItem('theme',theme);localStorage.setItem('lang',lang);dispatchEvent(new Event('theme-change'));dispatchEvent(new Event('lang-change'));},{theme,lang});await page.waitForFunction(({theme,lang})=>document.documentElement.lang===lang&&document.documentElement.classList.contains('theme-'+theme),{theme,lang});await noOverflow();
   }
+  // Today can contain fixtures: exercise the empty-state ball on an explicitly unrecorded date.
+  await page.evaluate(()=>{localStorage.setItem('lang','es');dispatchEvent(new Event('lang-change'));});await go('/?date=2030-01-01');await page.locator('[data-agenda-state=empty]').waitFor();
   await page.emulateMedia({reducedMotion:'no-preference'});const ball=page.locator('.rn-rugby-loader').first();await ball.evaluate(el=>el.classList.add('rn-rugby-spinning'));assert.notEqual(await ball.locator('.rn-ball-body').evaluate(el=>getComputedStyle(el).animationName),'none');await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await ball.locator('.rn-ball-body').evaluate(el=>getComputedStyle(el).animationName),'none');assert.equal(await ball.locator('.rn-ball-shadow').evaluate(el=>getComputedStyle(el).animationName),'none');
   assert.deepEqual(errors,[]);report.push({width,total,loadMoreTurns:turns,languages:4,themes:2,errors});await context.close();
  }

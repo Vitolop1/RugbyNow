@@ -10,6 +10,9 @@ import { getPlayerUpdates } from "@/lib/playerUpdates";
 import { usePrefs } from "@/lib/usePrefs";
 import { headlineText, relativeAge } from "./articleText";
 import styles from "./news.module.css";
+import NewsRail from "./NewsRail";
+import {useHeadlineTranslation} from "./useHeadlineTranslation";
+import type {Lang} from "@/lib/usePrefs";
 
 const copy = {
   es: {
@@ -81,13 +84,15 @@ function NewsPhoto({ image, lead }: { image?: string; lead: boolean }) {
   );
 }
 
-function ArticleCard({ item, date, age, languageLabel, leadLabel }: {
+function ArticleCard({ item, date, age, languageLabel, leadLabel,lang }: {
   item: NewsItem;
   date: string;
   age: string | null;
   languageLabel: string;
   leadLabel?: string;
+  lang:Lang;
 }) {
+  const translation=useHeadlineTranslation(item.href,item.title,item.language,lang);
   const Heading = leadLabel ? "h2" : "h3";
   return (
     <article className={leadLabel ? styles.lead : styles.card}>
@@ -102,16 +107,17 @@ function ArticleCard({ item, date, age, languageLabel, leadLabel }: {
             </span>
             <span className={styles.arrow} aria-hidden="true">↗</span>
           </div>
-          <Heading lang={item.language}>{item.title}</Heading>
+          <Heading lang={translation.language}>{translation.text}</Heading>
           <time className={styles.date} dateTime={item.publishedAt}>{age && `${age} · `}{date}</time>
         </div>
       </a>
+      {translation.controls}
     </article>
   );
 }
 
 export default function NewsClient({ data, viewedAt }: { data: NewsData; viewedAt: string }) {
-  const { lang, timeZone } = usePrefs();
+  const { lang, timeZone, mounted } = usePrefs();
   const labels = copy[lang];
   const [market, setMarket] = useState("");
   const [source, setSource] = useState("");
@@ -137,6 +143,7 @@ export default function NewsClient({ data, viewedAt }: { data: NewsData; viewedA
   const renderCard = (item: NewsItem, leadLabel?: string) => (
     <ArticleCard
       key={item.id}
+      lang={lang}
       item={item}
       date={formatDate(item.publishedAt)}
       age={relativeAge(ageFormatter, item.publishedAt, viewedAt, labels.justNow)}
@@ -147,9 +154,10 @@ export default function NewsClient({ data, viewedAt }: { data: NewsData; viewedA
 
   return (
     <PortalShell title={labels.title}>
-      <div className={styles.screen}>
+      <div className={styles.screen} data-news-ready={mounted?"true":"false"}>
         <div className={styles.controls} role="search" aria-label={labels.search}>
           <select
+            disabled={!mounted}
             value={market}
             onChange={event => { setMarket(event.target.value); setSource(""); }}
             aria-label={labels.market}
@@ -157,7 +165,7 @@ export default function NewsClient({ data, viewedAt }: { data: NewsData; viewedA
             <option value="">{labels.allMarkets}</option>
             {NEWS_MARKETS.map(value => <option key={value} value={value}>{marketName(value)}</option>)}
           </select>
-          <select value={source} onChange={event => setSource(event.target.value)} aria-label={labels.allSources}>
+          <select disabled={!mounted} value={source} onChange={event => setSource(event.target.value)} aria-label={labels.allSources}>
             <option value="">{labels.allSources}</option>
             {NEWS_SOURCES.filter(item => marketSourceIds.has(item.id)).map(item => (
               <option key={item.id} value={item.id}>{item.name}</option>
@@ -165,6 +173,7 @@ export default function NewsClient({ data, viewedAt }: { data: NewsData; viewedA
           </select>
           <input
             type="search"
+            disabled={!mounted}
             value={query}
             onChange={event => setQuery(event.target.value)}
             aria-label={labels.search}
@@ -174,6 +183,7 @@ export default function NewsClient({ data, viewedAt }: { data: NewsData; viewedA
         <button
           type="button"
           className={styles.coverageControl}
+          disabled={!mounted}
           aria-controls="news-coverage"
           onClick={() => {
             const panel = coverage.current;
@@ -192,7 +202,7 @@ export default function NewsClient({ data, viewedAt }: { data: NewsData; viewedA
             {otherItems.length > 0 && (
               <section className={styles.latest} aria-labelledby="news-more">
                 <h2 id="news-more">{labels.more}</h2>
-                <div className={styles.grid}>{otherItems.map(item => renderCard(item))}</div>
+                <NewsRail lang={lang}>{otherItems.slice(0,6).map(item=>renderCard(item))}</NewsRail><div className={styles.grid}>{otherItems.slice(6).map(item => renderCard(item))}</div>
               </section>
             )}
           </>
@@ -201,6 +211,7 @@ export default function NewsClient({ data, viewedAt }: { data: NewsData; viewedA
         )}
 
         <div className={styles.resources}>
+          <details className={styles.disclosure}><summary>{({es:'Idioma de los titulares',en:'Headline language',fr:'Langue des titres',it:'Lingua dei titoli'})[lang]}</summary><p className={styles.translationNote}>{({es:'Los titulares conservan su idioma original. En navegadores compatibles podés traducirlos en tu dispositivo, sin enviar el texto a un servicio externo. Si no aparece la opción, conservamos el original y su fuente.',en:'Headlines retain their original language. Compatible browsers can translate them on your device without sending text to an external service. When unavailable, the original and its source remain visible.',fr:'Les titres conservent leur langue originale. Les navigateurs compatibles peuvent les traduire sur votre appareil sans envoyer le texte à un service externe. Sinon, l’original et sa source restent disponibles.',it:'I titoli mantengono la lingua originale. I browser compatibili possono tradurli sul dispositivo senza inviare il testo a servizi esterni. Altrimenti restano disponibili originale e fonte.'})[lang]}</p></details>
           <details id="news-coverage" className={`rn-news-health ${styles.disclosure}`} ref={coverage}>
             <summary ref={coverageSummary}>{labels.health}</summary>
             <ul>

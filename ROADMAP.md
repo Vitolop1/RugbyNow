@@ -1,6 +1,6 @@
 # RugbyNOW: roadmap Product Evolution 3.0
 
-Prioridad inmediata: comodidad, simplicidad y próximos encuentros automáticos. [Dirección 3.0](docs/PRODUCT-EVOLUTION-3.0.md). Se conserva íntegro el alcance 2.0: transformación visual apreciable, útil y profesional. [Dirección y criterios](docs/PRODUCT-EVOLUTION-2.0.md). [Índice de issues y dependencias](docs/EVOLUTION-ISSUES.md).
+Prioridad inmediata: estabilidad productiva #120 y entrega #121 de simplicidad e identidad visual: Rugby Hoy/Agenda diferenciados, campeonatos plegables, Noticias interactivas y tres temas. Mantener próximos encuentros automáticos. [Dirección 3.0](docs/PRODUCT-EVOLUTION-3.0.md). Se conserva íntegro el alcance 2.0: transformación visual apreciable, útil y profesional. [Dirección y criterios](docs/PRODUCT-EVOLUTION-2.0.md). [Índice de issues y dependencias](docs/EVOLUTION-ISSUES.md).
 
 | Fase | Entregas | Condición de avance |
 | --- | --- | --- |
@@ -13,8 +13,8 @@ Prioridad inmediata: comodidad, simplicidad y próximos encuentros automáticos.
 
 ## Próximos PR
 
-- [ ] [E01 · Transformar la primera pantalla de la portada con una identidad deportiva moderna](https://github.com/Vitolop1/RugbyNow/issues/85)
-- [ ] [E02 · Convertir Noticias en una portada editorial internacional visualmente atractiva](https://github.com/Vitolop1/RugbyNow/issues/86)
+- [x] [E01 · Transformar la primera pantalla de la portada con una identidad deportiva moderna](https://github.com/Vitolop1/RugbyNow/issues/85)
+- [x] [E02 · Convertir Noticias en una portada editorial internacional visualmente atractiva](https://github.com/Vitolop1/RugbyNow/issues/86)
 - [ ] [E03 · Rediseñar la lectura de filas de resultados y estados en vivo](https://github.com/Vitolop1/RugbyNow/issues/87)
 - [ ] [E04 · Modernizar la ficha de competición como hub de calendario, tabla y equipos](https://github.com/Vitolop1/RugbyNow/issues/88)
 - [ ] [E05 · Integrar publicidad y patrocinio en el nuevo diseño sin desplazar el contenido principal](https://github.com/Vitolop1/RugbyNow/issues/89)
@@ -35,3 +35,7 @@ Reutiliza #85, #88 y #63; añade #107 (equipos) y #108 (pelota). Una sola entreg
 Pedido vigente del dueño: E03/#87 toma prioridad inmediata como entrega única de escudos visibles, fechas→competiciones→partidos y explorador de rugby accesible en móvil. Conserva el código de Noticias#86 y las misiones Product Evolution2.0/3.0 y Global Rugby Coverage. No reabre#85 ya resuelta. Próximas ampliaciones reutilizan#78(cobertura femenina/juvenil/Seven verificada),#102(favoritos),#56(noticias e identidades),#59(movimientos),#58(lesiones),#100(historia/estadísticas),#110(Sevens) y#111(campeones); no inventar torneos o datos para llenar categorías.
 
 Derivada concreta de esta iteración:E06/#115 incorpora metadatos verificados de modalidad,género y edad para la navegación; depende de fuentes#78 y Sevens#110, sin duplicar esos trabajos. Permanece diferida mientras se revisa E03.
+
+## Continuidad editorial y navegación
+
+La entrega121 amplía lo publicado por119 sin duplicar85/86/87. Mantener oportunidades de categorías por equipos/competiciones solo con metadatos verificables; traducción móvil y caché compartida pendientes de una solución sin gastos ni dependencia diaria de IA. Estadísticas, fichajes/renovaciones/entrenadores y cuotas exclusivamente informativas siguen en sus fases originales; no crear menú vacío ni habilitar apuestas o integraciones comerciales. Investigación recurrente conserva todos los portales de GLOBAL-RUGBY-MISSION.

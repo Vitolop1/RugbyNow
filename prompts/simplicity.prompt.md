@@ -1,0 +1,63 @@
+# Simple rugby navigation and progressive disclosure
+
+Owns app/components/CompetitionGroup.tsx, lib/competitionDisclosure.ts and scripts/verify-simplicity.mjs in full. Surgical brownfield wiring in DailyAgendaClient, AgendaPageView, home/agenda routes, SiteHeader and shared CSS. Story: user_stories/simplicity-navigation.md.
+
+## Dependencies
+
+Existing agenda-context supplies exact competition identity/header; fixture-overview supplies full ordered day groups; news-editorial owns its separate editorial interactions. No sports source or account changes.
+
+## Runtime contract
+
+Rugby Hoy lives at / with today's full board and a two-day initial upcoming preview with all remaining days reachable by existing load-more and a direct /agenda calendar link. /agenda has its own canonical and localized calendar title, initially expanded date exploration and five initial days. Explicit date/event/highlight URLs and existing polling, future fixtures, bookmarks, stars, TV, filters, chronology and all rows remain intact. Navigation has exactly useful live destinations: Today, Agenda, Competitions, News, TV; no empty Statistics or Transfers placeholders. Four existing languages localize navigation and page identity.
+
+CompetitionGroup renders a section with a native details disclosure. Its summary contains the exact header identity/count as static content, with no nested link/button; the existing competition hub link moves into the disclosed content. Every group begins open, preserving no-JS access. The stored collapsed set uses JSON-encoded [slug-or-name,season-or-empty] identity; not an arbitrary match ID and not an inferred edition. Same exact competition/edition across dates follows the same personal setting, other editions/names remain independent. Key rn:collapsed-competitions:v1; parse arrays defensively, cap500 identities/500 characters each; non-arrays/corrupt/denied storage use open defaults or current tab memory. On toggle update only current identity; notify same-tab peers and listen to real cross-tab storage for this key/clear. Ignore unrelated keys and sessionStorage. No server/global preference writes. Changing filters never deletes fixtures. Disclosure remains keyboard operable, count visible when closed, summary's expanded state exposed natively, visible focus. Scrolling an exact event link opens its containing disclosure without silently changing the saved preference.
+
+Three theme token sets: rugby uses green surfaces; light white/neutral surfaces; dark black/gray surfaces and restrained green accents. Header and editorial lead follow the selected theme, not a forced green. Remove artificial white logo frames while preserving exact original pixels/proportions; retain a narrowly scoped dark contrast surface for the verified white Stormers asset. Never strip white pixels from original raster logos. Existing source-white logos remain authentic until a verified transparent asset exists.
+
+## Real-host acceptance
+
+scripts/verify-simplicity.mjs on an owned server verifies / versus /agenda headings/canonical/active nav, keyboard toggle/reload/cross-date disclosure persistence and invalid/denied storage, exact full row IDs before/after restore, event deep link visibility, news interactions, reduced motion, all4languages ×3themes at1440/390/320, no overflow, transparent crest frames, contrast and before/after screenshots. Pure finite-grid tests directly exercise identity/parser. Existing regression suites remain mandatory. No ads impressions, account credentials or production writes.
+
+<details>
+<summary>Runtime interface</summary>
+
+```json
+{
+  "kind": "partial",
+  "status": "draft",
+  "prose_sha256": "4f504085c75657e15b53c997e99e5e5c9b13494c43ae6aa91af564a9f2c235b2",
+  "limits": { "max_steps": 1, "max_model_calls": 1 },
+  "entries": [
+    {
+      "operation": "main",
+      "input_schema": {
+        "type": "object",
+        "properties": { "argv": { "type": "array", "items": { "type": "string" } } },
+        "required": ["argv"],
+        "additionalProperties": false
+      },
+      "result_schema": {
+        "type": "object",
+        "properties": {
+          "exit_code": { "type": "integer" },
+          "stdout": { "type": "string" },
+          "stderr": { "type": "string" }
+        },
+        "required": ["exit_code", "stdout", "stderr"],
+        "additionalProperties": false
+      },
+      "errors": [],
+      "implementation": {
+        "kind": "cli",
+        "command": "node --import tsx --test --test-reporter=dot"
+      }
+    }
+  ],
+  "conventions": [
+    { "path": "/entries/0/input_schema", "convention": "cli" },
+    { "path": "/entries/0/result_schema", "convention": "cli" }
+  ],
+  "resources": []
+}
+```
+</details>

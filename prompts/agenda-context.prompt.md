@@ -33,3 +33,8 @@ Offline scripts/pdd-agenda-context.mjs reads JSON stdin and returns JSON; surfac
 Illustrative relational screen: navigation, day-heading, competition-heading, match-rows and next-day. Green identity, compact editorial borders, stronger date/competition contrast and breathing room without giant cards. Shared variable colours support all themes. Navigation controls44px where practical, visible focus and no animation required. Scoped CSS avoids unrelated news changes. No new dependency or external images.
 
 At320px large French text, the agenda title/update status wraps in its existing header so the refresh control remains within the viewport.
+
+## Disclosure integration
+AgendaCompetitionHeader accepts optional linked=false to render static text inside a native CompetitionGroup summary; default linked=true retains existing direct hub links. The full count, edition and exact identity are always visible. The separate group owns persistence; this header never changes stored preferences. Logo has no forced white background.
+
+Outside the agenda callback surface, All matches links to /agenda, the full calendar. The / home callback keeps its existing in-place reset semantics.

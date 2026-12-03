@@ -22,6 +22,7 @@ const env = {
   AGENDA_QA_URL: base,
   HIGHLIGHTS_QA_URL: base,
   EVOLUTION_QA_URL: base,
+  SIMPLICITY_QA_URL: base,
 };
 const processes = superviseProcesses();
 
@@ -112,6 +113,7 @@ try {
     'verify-evolution3-regressions.mjs',
     'verify-agenda-context.mjs',
     'verify-smart-highlights.mjs',
+    'verify-simplicity.mjs',
   ]) {
     serverExit.throwIfAborted();
     await processes.run(process.execPath, ['scripts/' + name], { env });

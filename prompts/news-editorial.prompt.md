@@ -39,7 +39,7 @@ El navegador local recorre la edición con un fallo de consulta reproducible y t
 {
   "kind": "partial",
   "status": "draft",
-  "prose_sha256": "c8c9d99b2f5a987d0582701272ac5e45ecf758177b9806ac5037e9017a1ae33f",
+  "prose_sha256": "1a438d893b9a75d9cf44848c137fcacfec65447833e076a21acaa69cb9c9f3d2",
   "limits": { "max_steps": 1, "max_model_calls": 1 },
   "entries": [
     {
@@ -75,3 +75,12 @@ El navegador local recorre la edición con un fallo de consulta reproducible y t
 }
 ```
 </details>
+
+## Controlled editorial rail and local translations
+Also owns app/news/NewsRail.tsx, app/news/useHeadlineTranslation.tsx and lib/newsTranslation.ts in full. Following the lead, the first up-to-six secondary headlines appear exactly once in an accessible horizontal native CSS scroll-snap rail with localized previous/next controls, no auto-play and reduced-motion-safe scroll. Remaining secondary headlines keep the existing grid. Rail is labeled from a localized heading and keyboard focus can reach every link. Native scrolling/touch is always available; arrow controls act on the actual rail. Original publication order/source links are preserved.
+
+useHeadlineTranslation(href,title,sourceLanguage,targetLanguage) supplies the heading and an optional manual button inside an article but outside its source link. Original title stays the source of search and is always recoverable. Chrome's native Translator API is optional; no external translation endpoint, API credential, Codex model or paid fallback. No model is created before an explicit button click. Check availability for the exact language pair; unavailable/unsupported/error keep the original, declared lang and honest localized status. On request, create the browser translator and sequentially translate only this headline, destroy it in finally, reject empty/oversized results. A changed requested language or headline invalidates in-flight results. Successful translated text uses the target lang and a visible automatic-translation label; the user can restore the original, and the original remains available in a native details text disclosure. Never translate source names, invent summaries or change the destination.
+
+Cache key JSON tuple [sourceHref,originalTitle,sourceLanguage,targetLanguage]; version1 bounded localStorage dictionary, at most150 entries, key<=6000 and value<=4000 characters, prototype-safe own entries. Parse corrupt/unexpected arrays/objects defensively and retain only string entries with tuple identity. Storage denied still permits current-tab translation. Cache is read only when a person requests translation; no automatic browser-model work. Helper translationKey/parseTranslationCache/cacheTranslation directly tested by finite grid and invalid input tests. Native API behavior is verified with an explicit browser-only test double; real engine availability remains device-dependent and is reported separately. Original language is displayed even without translation. A compact localized explanation beneath the news content describes the optional local feature without exposing internal implementation details.
+
+News search/market/source and coverage controls are disabled in server markup until their own preference hook has mounted; mark data-news-ready accordingly. Rail buttons are disabled until that rail mounts. This prevents lost input and dead early clicks during slow hydration. Native HTML headings/articles remain readable without JavaScript. Real browser delays scripts and verifies disabled→enabled transition; carousel tests require scrollLeft to increase beyond its prior value, not merely a nonzero snap offset.

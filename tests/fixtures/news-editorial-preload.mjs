@@ -13,7 +13,7 @@ const sourceByHost = new Map([
   ["www.federugby.it", "fir"],
 ]);
 
-globalThis.Date = new Proxy(Date, {
+if (!process.env.RN_PRESERVE_DATE) globalThis.Date = new Proxy(Date, {
   apply: target => new target(editionTime).toString(),
   construct: (target, args, newTarget) => Reflect.construct(target, args.length ? args : [editionTime], newTarget),
 });

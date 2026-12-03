@@ -23,3 +23,6 @@ Illustrative, Relational fidelity. The `overview` region contains `date-heading`
 ## Verification
 
 Real browser checks cover every supplied row after load more, first-screen dates, language/theme changes, keyboard focus and no external advertising requests. Row identity, sports status, favourites and TV links belong to the caller and must remain unchanged.
+
+## Distinct routes
+Rugby Hoy at / initially reveals two upcoming days; Agenda at /agenda initially reveals five and opens date exploration. Both retain the exact same complete ordered groups and existing load-more behavior; no row is deleted or unavailable. Agenda canonical is /agenda.

@@ -1,0 +1,224 @@
+{
+  "passed": true,
+  "reports": [
+    {
+      "width": 1440,
+      "lang": "es",
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "theme": "rugby",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "theme": "rugby",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "lang": "fr",
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "lang": "fr",
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "lang": "fr",
+      "theme": "rugby",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "lang": "it",
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "lang": "it",
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "lang": "it",
+      "theme": "rugby",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "lang": "es",
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "lang": "es",
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "lang": "es",
+      "theme": "rugby",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "rugby",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "lang": "fr",
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "lang": "fr",
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "lang": "fr",
+      "theme": "rugby",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "lang": "it",
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "lang": "it",
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "lang": "it",
+      "theme": "rugby",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "lang": "es",
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "lang": "es",
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "lang": "es",
+      "theme": "rugby",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "theme": "rugby",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "lang": "fr",
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "lang": "fr",
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "lang": "fr",
+      "theme": "rugby",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "lang": "it",
+      "theme": "light",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "lang": "it",
+      "theme": "dark",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "lang": "it",
+      "theme": "rugby",
+      "passed": true
+    }
+  ],
+  "translation": "browser-only double: cache, original, failure; native model device-dependent",
+  "fullFixtureIdentityParity": true,
+  "blockedStorage": true
+}

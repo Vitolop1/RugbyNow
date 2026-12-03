@@ -437,8 +437,8 @@ span.rn-rugby-loader>svg{width:100px;height:89px}span.rn-rugby-small>svg{width:2
   padding: 2px;
   box-sizing: border-box;
   border-radius: 3px;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px #122d2414;
+  background: transparent;
+  box-shadow: none;
   overflow: hidden;
 }
 
@@ -460,3 +460,19 @@ span.rn-rugby-loader>svg{width:100px;height:89px}span.rn-rugby-small>svg{width:2
 .rn-share-page{display:inline-flex;align-items:center;gap:8px;font-size:11px;margin:8px 0}.rn-share-page button{min-height:40px;padding:8px 12px;border:1px solid var(--rn-border);border-radius:3px}.rn-share-page button:focus-visible{outline:2px solid var(--rn-accent);outline-offset:2px}
 
 .rn-analytics-consent button{color:#174b33!important;background:#fff!important;border-color:#174b33!important}.rn-analytics-consent button:hover{background:#edf6ef!important}.rn-analytics-consent button:focus-visible{outline:2px solid #174b33;outline-offset:3px}
+
+/* Simplicity: shared identities without fixed green surfaces in every theme. */
+:root,html.theme-rugby{--rn-bg:#0b382a;--rn-surface:#104331;--rn-surface-soft:#17523d;--rn-text:#f1f7f1;--rn-text-muted:#bdd3c5;--rn-border:#386550;--rn-accent:#c0e99d;--rn-header-bg:#07291f;--rn-header-text:#f1f7f1;--rn-header-muted:#c5dbcc}
+html.theme-light{--rn-bg:#f4f6f7;--rn-surface:#fff;--rn-surface-soft:#eef2f3;--rn-text:#1d2932;--rn-text-muted:#55656e;--rn-border:#d9e1e5;--rn-accent:#24683e;--rn-header-bg:#fff;--rn-header-text:#1d2932;--rn-header-muted:#4b5c66}
+html.theme-dark{--rn-bg:#0d0f12;--rn-surface:#16191e;--rn-surface-soft:#20242b;--rn-text:#edf0f3;--rn-text-muted:#b2bbc5;--rn-border:#353c46;--rn-accent:#b9df9c;--rn-header-bg:#111419;--rn-header-text:#edf0f3;--rn-header-muted:#b2bbc5}
+.rn-site-header.rn-site-header{background:var(--rn-header-bg);color:var(--rn-header-text);border-bottom:1px solid var(--rn-border)}
+.rn-site-header.rn-site-header nav a{color:var(--rn-header-muted)}.rn-site-header.rn-site-header nav a[aria-current=page]{color:var(--rn-header-text)}.rn-site-header nav a[aria-current=page]::after{background:var(--rn-accent)}.rn-site-header>a b,.rn-site-header>div>a b{color:var(--rn-accent)}
+.rn-header-tools .rn-settings-button,.rn-header-tools .rn-more-button,.rn-header-tools .rn-language-picker>button{color:var(--rn-header-text);border-color:var(--rn-border)}
+.rn-header-tools .rn-settings-button:hover,.rn-header-tools .rn-more-button[aria-expanded=true]{background:var(--rn-surface-soft);color:var(--rn-accent)}
+.rn-site-header nav.rn-primary-nav{gap:20px}.rn-primary-nav>a{min-height:40px}
+.rn-fixture-disclosure>summary{position:relative;list-style:none;cursor:pointer;min-height:56px}.rn-fixture-disclosure>summary::-webkit-details-marker{display:none}.rn-fixture-disclosure>summary>[data-agenda-competition]{padding-right:36px}.rn-disclosure-chevron{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--rn-text-muted)}.rn-fixture-disclosure[open]>summary>.rn-disclosure-chevron{transform:translateY(-50%) rotate(180deg)}.rn-fixture-disclosure>summary:focus-visible{outline:2px solid var(--rn-accent);outline-offset:-3px}.rn-fixture-disclosure:not([open])>summary{border-radius:7px;overflow:clip}.rn-competition-hub{display:flex;justify-content:flex-end;padding:0 12px;border-bottom:1px solid var(--rn-border);background:var(--rn-surface)}.rn-competition-hub>a{display:inline-flex;align-items:center;min-height:36px;font-size:11px;font-weight:650;color:var(--rn-accent)}.rn-calendar-link{display:inline-flex;min-height:44px;align-items:center;font-size:12px;font-weight:700;color:var(--rn-accent)!important;text-decoration:underline!important;text-underline-offset:3px}
+.rn-team-crest.rn-team-crest{background:transparent;box-shadow:none;padding:1px;border-radius:0;overflow:visible}.rn-team-crest[data-crest-surface="dark"]{background:#123349;border-radius:3px}.rn-team-crest>svg{color:var(--rn-text-muted)}
+@media(max-width:1050px){.rn-site-header>div{gap:16px}.rn-site-header nav.rn-primary-nav{gap:14px!important}}
+@media(max-width:800px){.rn-site-header nav.rn-primary-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:0!important;height:auto;min-height:44px}.rn-primary-nav>a{font-size:10px;line-height:1.25;padding:4px 2px;min-height:44px}}
+@media(max-width:360px){.rn-primary-nav>a{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}

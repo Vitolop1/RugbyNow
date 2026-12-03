@@ -39,7 +39,7 @@ El navegador local recorre la edición con un fallo de consulta reproducible y t
 {
   "kind": "partial",
   "status": "draft",
-  "prose_sha256": "1a438d893b9a75d9cf44848c137fcacfec65447833e076a21acaa69cb9c9f3d2",
+  "prose_sha256": "f45bfe05565e831fc45974a36250a3feb8d7e44c6b4375a85dcf97ac2bae0c86",
   "limits": { "max_steps": 1, "max_model_calls": 1 },
   "entries": [
     {
@@ -84,3 +84,9 @@ useHeadlineTranslation(href,title,sourceLanguage,targetLanguage) supplies the he
 Cache key JSON tuple [sourceHref,originalTitle,sourceLanguage,targetLanguage]; version1 bounded localStorage dictionary, at most150 entries, key<=6000 and value<=4000 characters, prototype-safe own entries. Parse corrupt/unexpected arrays/objects defensively and retain only string entries with tuple identity. Storage denied still permits current-tab translation. Cache is read only when a person requests translation; no automatic browser-model work. Helper translationKey/parseTranslationCache/cacheTranslation directly tested by finite grid and invalid input tests. Native API behavior is verified with an explicit browser-only test double; real engine availability remains device-dependent and is reported separately. Original language is displayed even without translation. A compact localized explanation beneath the news content describes the optional local feature without exposing internal implementation details.
 
 News search/market/source and coverage controls are disabled in server markup until their own preference hook has mounted; mark data-news-ready accordingly. Rail buttons are disabled until that rail mounts. This prevents lost input and dead early clicks during slow hydration. Native HTML headings/articles remain readable without JavaScript. Real browser delays scripts and verifies disabled→enabled transition; carousel tests require scrollLeft to increase beyond its prior value, not merely a nonzero snap offset.
+
+## Native engine liveness and cleanup
+
+A browser exposing Translator is not proof that its native service responds. lib/newsTranslation.ts exports TranslationEngine and translateOnDevice(engine,title,source,target,isCurrent?,budget?). Default phase budgets: availability5000ms, creation/download45000ms, translation15000ms. Each phase rejects after its budget; only known available/downloadable/downloading states may create a session. Unavailable, unknown, expired or obsolete requests never return translated content. Validate the returned text as nonempty and<=4000characters. Reject before creation if the requested generation is no longer current. Destroy every created session exactly once on success/error/translation timeout, including sessions that resolve after a creation timeout or generation change. A deadline does not invent a translation or retry automatically. Hook catches failure, preserves original/link/language and re-enables the button with its localized unavailable message. Cache receives only a completed valid current result. No remote fallback or background model work.
+
+Regression: a native-engine double whose availability promise never settles must release the real UI control and retain its original by6200ms; RED reproduced against the published implementation. Native async tests call actual translateOnDevice with shortened budgets to cover unavailable/unknown, stalled phases, late-session destruction, successful cleanup and obsolete generation. Actual engine/device support remains a separate limitation.

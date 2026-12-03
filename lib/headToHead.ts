@@ -17,7 +17,7 @@ export type HeadToHeadCandidate = {
   awayScore: number | null;
   homeTeam: HeadToHeadTeam | null;
   awayTeam: HeadToHeadTeam | null;
-  competition: { name: string; slug: string } | null;
+  competition: { name: string; slug: string; season?: string } | null;
   discipline?: RugbyDiscipline;
 };
 export type HeadToHeadGame = {
@@ -28,7 +28,7 @@ export type HeadToHeadGame = {
   awayTeam: HeadToHeadTeam;
   homeScore: number;
   awayScore: number;
-  competition: { name: string; slug: string };
+  competition: { name: string; slug: string; season?: string };
 };
 export type HeadToHeadData = {
   homeTeam: HeadToHeadTeam;

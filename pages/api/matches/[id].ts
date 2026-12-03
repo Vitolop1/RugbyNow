@@ -1,5 +1,5 @@
 import {parseMatchId} from "@/lib/operationalHealth";
-import {getUrbaCalendarData} from "@/lib/urbaCalendarData";
+import {getUrbaCalendarData, isUrbaRegularDate} from "@/lib/urbaCalendarData";
 import snapshotData from "@/data/supabase-snapshot.json";
 import {getLnrCalendarData} from "@/lib/proD2CalendarData";
 import {officialWorldCupFixture} from "@/lib/worldCup2027";
@@ -9,9 +9,10 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { hasConsistentStandingsCache } from "@/lib/matchIntegrity";
 import { getServerSupabase } from "@/lib/serverSupabase";
 import { getFallbackMatchDetail, isCuratedOnlyCompetition } from "@/lib/fallbackData";
-import { getSnapshotMatchDetail } from "@/lib/supabaseSnapshot";
+import { getSnapshotMatchDetail, getSnapshotCalendarMatchForm } from "@/lib/supabaseSnapshot";
 import { getDatabaseHeadToHead, getSnapshotHeadToHead } from "@/lib/headToHeadServer";
-import type { HeadToHeadReference } from "@/lib/headToHead";
+import { rugbyDiscipline, type HeadToHeadReference } from "@/lib/headToHead";
+import { buildFormFromSeasonRows } from "@/lib/matchCenterForm";
 
 type MatchStatus = "NS" | "LIVE" | "HT" | "FT" | "CANC";
 
@@ -50,6 +51,7 @@ type MatchRow = {
   away_score: number | null;
   round: number | null;
   venue?: string | null;
+  calendarSourceUrl?: string;
   home_team: TeamRef | TeamRef[] | null;
   away_team: TeamRef | TeamRef[] | null;
   season:
@@ -160,82 +162,6 @@ function buildRecentForm(rows: MatchRow[]) {
   return formMap;
 }
 
-function buildComputedStandings(rows: MatchRow[]) {
-  const table = new Map<number, StandingRow>();
-  const recentForm = buildRecentForm(rows);
-
-  for (const row of rows.filter((item) => item.status === "FT")) {
-    const home = unwrapTeam(row.home_team);
-    const away = unwrapTeam(row.away_team);
-    if (!home || !away) continue;
-
-    if (!table.has(home.id)) {
-      table.set(home.id, {
-        position: 0,
-        teamId: home.id,
-        team: home.name,
-        teamSlug: home.slug,
-        pj: 0,
-        w: 0,
-        d: 0,
-        l: 0,
-        pf: 0,
-        pa: 0,
-        pts: 0,
-        badge: null,
-      });
-    }
-
-    if (!table.has(away.id)) {
-      table.set(away.id, {
-        position: 0,
-        teamId: away.id,
-        team: away.name,
-        teamSlug: away.slug,
-        pj: 0,
-        w: 0,
-        d: 0,
-        l: 0,
-        pf: 0,
-        pa: 0,
-        pts: 0,
-        badge: null,
-      });
-    }
-
-    if (row.home_score == null || row.away_score == null) continue;
-
-    const h = table.get(home.id)!;
-    const a = table.get(away.id)!;
-
-    h.pj += 1;
-    a.pj += 1;
-    h.pf += row.home_score;
-    h.pa += row.away_score;
-    a.pf += row.away_score;
-    a.pa += row.home_score;
-
-    if (row.home_score > row.away_score) {
-      h.w += 1;
-      h.pts += 4;
-      a.l += 1;
-    } else if (row.away_score > row.home_score) {
-      a.w += 1;
-      a.pts += 4;
-      h.l += 1;
-    } else {
-      h.d += 1;
-      a.d += 1;
-      h.pts += 2;
-      a.pts += 2;
-    }
-  }
-
-  return Array.from(table.values())
-    .sort((a, b) => b.pts - a.pts || (b.pf - b.pa) - (a.pf - a.pa) || b.pf - a.pf || a.team.localeCompare(b.team))
-    .map((row, index) => ({ ...row, position: index + 1, form: recentForm.get(row.teamId) ?? [] }));
-}
-
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
@@ -245,16 +171,29 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const matchId = parseMatchId(req.query.id);
   if(matchId===null)return res.status(400).json({error:"Invalid match id"});
   const competitionSlug = firstString(req.query.competition);
+  const now = Date.now();
   const refISO = /^\d{4}-\d{2}-\d{2}$/.test(firstString(req.query.date))
     ? firstString(req.query.date)
     : new Date().toISOString().slice(0, 10);
 
-  const proD2Pending=getLnrCalendarData(competitionSlug)?.pending.find(m=>m.id===matchId);
-  if(proD2Pending)return res.status(200).json({pendingFixture:proD2Pending,source:"official-lnr"});
+  const lnrCalendar = getLnrCalendarData(competitionSlug);
+  const proD2Pending = lnrCalendar?.pending.find(match => match.id === matchId);
+  if (proD2Pending) {
+    const form = getSnapshotCalendarMatchForm(competitionSlug, proD2Pending.season, {
+      id: matchId, match_date: proD2Pending.windowFrom, kickoff_time: null,
+      homeSlug: proD2Pending.homeSlug, awaySlug: proD2Pending.awaySlug,
+    }, now);
+    return res.status(200).json({ pendingFixture: proD2Pending, source: "official-lnr", form });
+  }
   const officialFixture=competitionSlug==="int-world-cup"?officialWorldCupFixture(matchId):null;
   if(officialFixture&&matchId<0)return res.status(200).json({competition:{id:21,name:"Rugby World Cup 2027 · Men",slug:"int-world-cup",region:"International"},season:{id:29,name:"2027"},match:officialFixture,standings:[],standingsSource:"unavailable",homeStanding:null,awayStanding:null,headToHead:null,source:"official-world-rugby"});
   const urbaFixture=competitionSlug==="ar-urba-top14"?getUrbaCalendarData().matches.find(m=>m.id===matchId):null;
-  if(urbaFixture&&matchId<0)return res.status(200).json(withOfficialStandings({competition:snapshotData.competitions.find(c=>c.slug===competitionSlug)!,season:{id:urbaFixture.season_id,name:"2026"},match:urbaFixture,standings:[],standingsSource:"unavailable",homeStanding:null,awayStanding:null,headToHead:null,source:"official-urba"}));
+  if (urbaFixture && matchId < 0) {
+    const form = getSnapshotCalendarMatchForm(competitionSlug, "2026", {
+      ...urbaFixture, homeSlug: urbaFixture.home_team.slug, awaySlug: urbaFixture.away_team.slug,
+    }, now);
+    return res.status(200).json(withOfficialStandings({form,competition:snapshotData.competitions.find(c=>c.slug===competitionSlug)!,season:{id:urbaFixture.season_id,name:"2026"},match:urbaFixture,standings:[],standingsSource:"unavailable",homeStanding:null,awayStanding:null,headToHead:null,source:"official-urba"}));
+  }
   if (!Number.isInteger(matchId) || matchId <= 0) {
     return res.status(400).json({ error: "Invalid match id" });
   }
@@ -301,12 +240,24 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     if (matchError || !match) throw new Error("Match not found in Supabase");
 
     const typedMatch = match as unknown as MatchRow;
-    const officialSlot=getLnrCalendarData(competitionSlug)?.matches.find(m=>m.id===matchId)||urbaFixture||officialFixture;
-    if(officialSlot){typedMatch.match_date=officialSlot.match_date;typedMatch.kickoff_time=officialSlot.kickoff_time;typedMatch.venue=officialSlot.venue||typedMatch.venue;}
-    if(urbaFixture)Object.assign(typedMatch,{status:urbaFixture.status,minute:null,home_score:urbaFixture.home_score,away_score:urbaFixture.away_score,source_url:urbaFixture.source_url,updated_at:urbaFixture.updated_at});
     const season = unwrapSeason(typedMatch.season);
     const competition = season?.competition ?? null;
     if (!season || !competition) throw new Error("Competition context missing for match");
+
+    const matchingCompetition = competition.slug === competitionSlug;
+    const lnrSlot = matchingCompetition && season.name === lnrCalendar?.meta.season
+      ? lnrCalendar?.matches.find(row => row.id === matchId) : undefined;
+    const urbaSlot = matchingCompetition && season.name === "2026" ? urbaFixture : undefined;
+    const worldCupSlot = matchingCompetition && season.name === "2027" ? officialFixture : undefined;
+    const officialSlot = lnrSlot || urbaSlot || worldCupSlot;
+    if (lnrSlot) typedMatch.calendarSourceUrl = lnrSlot.calendarSourceUrl;
+    if (officialSlot) {
+      typedMatch.match_date = officialSlot.match_date;
+      typedMatch.kickoff_time = officialSlot.kickoff_time;
+      typedMatch.venue = officialSlot.venue || typedMatch.venue;
+    }
+    if (urbaSlot) Object.assign(typedMatch, { status: urbaSlot.status, minute: null, home_score: urbaSlot.home_score,
+      away_score: urbaSlot.away_score, source_url: urbaSlot.source_url, updated_at: urbaSlot.updated_at });
 
     const { data: seasonMatches, error: seasonMatchesError } = await serverSupabase
       .from("matches")
@@ -385,6 +336,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     const homeTeam = unwrapTeam(typedMatch.home_team);
     const awayTeam = unwrapTeam(typedMatch.away_team);
+    const scope = { competitionSlug: competition.slug, seasonId: season.id, seasonName: season.name,
+      discipline: rugbyDiscipline(competition.slug), namespace: "supabase" as const };
+    const urbaEdition = competition.slug === "ar-urba-top14" && season.name === "2026";
+    const rows = ((seasonMatches || []) as MatchRow[]).filter(row => !urbaEdition || !isUrbaRegularDate(row.match_date))
+      .map(row => ({ ...row, home_team: unwrapTeam(row.home_team), away_team: unwrapTeam(row.away_team) }));
+    const form = buildFormFromSeasonRows(scope, { ...typedMatch, home_team: homeTeam, away_team: awayTeam },
+      // Official URBA results use the catalog team IDs and supersede imported regular-season rows.
+      urbaEdition ? [...rows, ...getUrbaCalendarData().matches] : rows, now);
     const reference = historyReference(typedMatch, competition.slug);
     const headToHead = reference ? await getDatabaseHeadToHead(serverSupabase, reference) : null;
 
@@ -401,10 +360,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       homeStanding: standings.find((item) => item.teamId === homeTeam?.id) ?? null,
       awayStanding: standings.find((item) => item.teamId === awayTeam?.id) ?? null,
       source: "supabase",
+      form,
       headToHead,
     }));
   } catch (error) {
-    const snapshot = competitionSlug ? getSnapshotMatchDetail(competitionSlug, matchId, refISO) : null;
+    const snapshot = competitionSlug ? getSnapshotMatchDetail(competitionSlug, matchId, now) : null;
     if (snapshot) {
       const reference = historyReference(snapshot.match, snapshot.competition.slug);
       return res.status(200).json(withOfficialStandings({ ...snapshot, source: "snapshot", headToHead: reference ? getSnapshotHeadToHead(reference) : null }));

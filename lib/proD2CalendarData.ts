@@ -22,7 +22,7 @@ export function getLnrCalendarData(competitionSlug:string,observations:Observati
   if(!m.date){pending.push({...m,id,competitionSlug});return [];}
   const observed=observedById.get(id)||existing;
   return [{id,match_date:m.startsAt?.slice(0,10)||m.date,kickoff_time:m.startsAt?.slice(11,19)||(observed?.status==="FT"&&existing?.match_date===m.date?existing.kickoff_time:null),status:(observed?.status||"NS") as "NS"|"LIVE"|"HT"|"FT"|"CANC",minute:observed?.minute??null,home_score:observed?.home_score??null,away_score:observed?.away_score??null,
-   home_team:home,away_team:away,round:m.round,venue:existing?.venue??null,source_url:observed?.source_url||m.sourceUrl,updated_at:observed?.updated_at||calendar.checkedAt}];
+   home_team:home,away_team:away,calendarSourceUrl:m.sourceUrl,round:m.round,venue:existing?.venue??null,source_url:observed?.source_url||m.sourceUrl,updated_at:observed?.updated_at||calendar.checkedAt}];
  });
  matches.sort((a,b)=>a.match_date.localeCompare(b.match_date)||String(a.kickoff_time||"99").localeCompare(String(b.kickoff_time||"99"))||a.id-b.id);
  return {matches,pending,meta:{sourceUrl:calendar.sourceUrl,sourceName:calendar.sourceName,checkedAt:calendar.checkedAt,season:calendar.season,total:calendar.fixtures.length,regularFrom:calendar.fixtures.map(m=>m.windowFrom).sort()[0],regularTo:calendar.fixtures.map(m=>m.windowTo).sort().at(-1)!,category:"men-xv",phase:"regular"}};

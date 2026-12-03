@@ -5,6 +5,8 @@ import type { HeadToHeadData, HeadToHeadGame } from "@/lib/headToHead";
 import type { Lang } from "@/lib/usePrefs";
 import s from "./headToHead.module.css";
 
+const editionMissing = { es: "Edición sin verificar", en: "Edition unverified", fr: "Édition non vérifiée", it: "Edizione non verificata" };
+
 const COPY = {
   es: { title: "Últimos enfrentamientos", wins: "Victorias", draws: "Empates", losses: "Derrotas", marks: ["G", "E", "P"], note: "Hasta 5 resultados previos disponibles. Cobertura parcial; el resumen corresponde a estos partidos.", empty: "Todavía no tenemos resultados previos verificados entre estos equipos." },
   en: { title: "Previous meetings", wins: "Wins", draws: "Draws", losses: "Losses", marks: ["W", "D", "L"], note: "Up to 5 available previous results. Partial coverage; the summary covers these matches.", empty: "We do not yet have verified previous results between these teams." },
@@ -35,7 +37,7 @@ export default function HeadToHead({ data, lang, timeZone }: { data?: HeadToHead
       </div>
       <ul className={s.list}>{data.matches.map(game => <li key={game.id}>
         <Link href={`/matches/${game.competition.slug}/${game.id}`} className={s.game}>
-          <span className={s.context}><time dateTime={game.startsAt ?? game.matchDate}>{formatDate(game, lang, timeZone)}</time><small>{game.competition.name}</small></span>
+          <span className={s.context}><time dateTime={game.startsAt ?? game.matchDate}>{formatDate(game, lang, timeZone)}</time><small>{game.competition.name} · {game.competition.season || editionMissing[lang]}</small></span>
           <span className={s.teams}><span>{game.homeTeam.name}</span><strong>{game.homeScore} – {game.awayScore}</strong><span>{game.awayTeam.name}</span></span>
         </Link>
       </li>)}</ul>

@@ -1,0 +1,69 @@
+{
+  "entry_path": "prompts/match-center.prompt.md",
+  "initial_world": {},
+  "steps": [
+    {
+      "id": "prior-results-and-broadcast-evidence",
+      "op": "main",
+      "input": {
+        "argv": [
+          "tests/matchCenterForm.formal.test.ts",
+          "tests/matchBroadcasts.test.ts"
+        ]
+      },
+      "checks": {
+        "2": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "4": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "real-match-center-journey",
+      "op": "main",
+      "input": {
+        "argv": [
+          "tests/match-center-browser.test.mjs"
+        ]
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "3": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "5": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

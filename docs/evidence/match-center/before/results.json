@@ -1,0 +1,5 @@
+{
+  "base": "http://localhost:3117",
+  "shots": 12,
+  "live": "browser-only test fixture"
+}

@@ -9,6 +9,7 @@ import { getConfirmedMatchBroadcasts, getMatchTelevision, type ConfirmedMatchBro
 import { parseLnrBroadcastRound, parseLnrProD2Broadcasts } from "../lib/lnrBroadcasts";
 import { replaceLnrBroadcastRound } from "../lib/lnrBroadcastIntegrity";
 import { getBroadcastLogo } from "../lib/broadcasts";
+import { getMatchCenterBroadcasts } from "../lib/internationalBroadcasts";
 
 const first: ConfirmedMatchBroadcast = { id: "lnr-12068-fr", competitionSlug: "fr-pro-d2", season: "2026-2027",
   home: "Montauban", away: "Oyonnax", startsAt: "2026-10-22T19:00:00.000Z", country: "FR",
@@ -152,4 +153,22 @@ test("real broadcast refresh CLI preserves invalid rounds and applies a valid wi
     if (dirname(resolve(directory)) !== resolve(tmpdir()) || !basename(directory).startsWith("rugbynow-tv-")) throw Error("Unexpected temporary directory");
     fs.rmSync(directory, { recursive: true });
   }
+});
+
+test("Match Center's edition-bound broadcast index keeps exact LNR and Norte Rugby sources", () => {
+  const sic = { competitionSlug: "ar-urba-top14", season: "2026", home: "SIC", away: "Buenos Aires", startsAt: "2026-10-17T18:30:00Z" };
+  assert.deepEqual(getMatchCenterBroadcasts(sic).map(signal => [signal.name, signal.countries, signal.evidence[0].sourceName]),
+    [["Disney+", ["AR"], "Norte Rugby · Horacio Cortez"]]);
+  assert.deepEqual(getMatchCenterBroadcasts({ ...sic, competitionSlug: "fr-top14" }), []);
+  assert.deepEqual(getMatchCenterBroadcasts({ ...sic, season: "2025" }), []);
+  assert.deepEqual(getMatchCenterBroadcasts({ ...sic, startsAt: null }), []);
+  const montauban = { calendarSourceUrl: first.sourceUrl, competitionSlug: "fr-pro-d2", season: "2026/2027", home: "Montauban", away: "Oyonnax", startsAt: "2026-10-22T19:00:00Z" };
+  const signals = getMatchCenterBroadcasts(montauban);
+  assert.ok(signals.length);
+  assert.ok(signals.every(signal => signal.evidence.every(evidence =>
+    evidence.country === "FR" && evidence.sourceUrl?.includes("12068-montauban-oyonnax"))));
+  assert.deepEqual(getMatchCenterBroadcasts({ ...montauban, season: "2025/2026" }), []);
+  assert.deepEqual(getMatchCenterBroadcasts({ ...montauban, calendarSourceUrl: undefined }), []);
+  assert.deepEqual(getMatchCenterBroadcasts({ ...montauban, startsAt: "2026-10-23T19:00:00Z" }), []);
+  assert.deepEqual(getMatchCenterBroadcasts({ ...montauban, away: "Brive" }), []);
 });

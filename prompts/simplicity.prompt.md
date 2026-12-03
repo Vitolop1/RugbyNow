@@ -25,7 +25,7 @@ scripts/verify-simplicity.mjs on an owned server verifies / versus /agenda headi
 {
   "kind": "partial",
   "status": "draft",
-  "prose_sha256": "4f504085c75657e15b53c997e99e5e5c9b13494c43ae6aa91af564a9f2c235b2",
+  "prose_sha256": "a68ca109e83f6b0cc322ec3c155f6f75e0a45045f927fcb27d5c0e65df7d6cf1",
   "limits": { "max_steps": 1, "max_model_calls": 1 },
   "entries": [
     {
@@ -61,3 +61,5 @@ scripts/verify-simplicity.mjs on an owned server verifies / versus /agenda headi
 }
 ```
 </details>
+
+The real browser journey also installs a browser-only Translator whose availability never settles: after6200ms the original headline is unchanged,the localized unavailable status appears and the same control is enabled again. This extends AC4 without reducing any previous checks.

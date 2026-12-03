@@ -1,25 +1,315 @@
 {
-  "generatedAt": "2026-12-02T03:34:46.741Z",
+  "generatedAt": "2026-12-03T03:08:26.727Z",
   "items": [
     {
-      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/01/xv-de-france-sondage-ou-situez-vous-ce-france-afrique-du-sud-dans-la-legende-de-lequipe-de-france-13680472.php",
-      "title": "XV de France - Sondage. Où situez-vous ce France - Afrique du Sud dans la légende de l&#039;équipe de France ?",
-      "href": "https://www.rugbyrama.fr/2026/12/01/xv-de-france-sondage-ou-situez-vous-ce-france-afrique-du-sud-dans-la-legende-de-lequipe-de-france-13680472.php",
-      "publishedAt": "2026-12-01T19:58:13.000Z",
+      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/02/france-afrique-du-sud-son-pire-match-sous-le-maillot-des-springboks-lancien-selectionneur-sud-africain-nick-mallett-pas-tendre-avec-la-performance-de-13682152.php",
+      "title": "France - Afrique du Sud - \"Son pire match sous le maillot des Springboks\" : l&#039;ancien sélectionneur sud-africain Nick Mallett pas tendre avec la performance de Manie Libbok face aux Bleus",
+      "href": "https://www.rugbyrama.fr/2026/12/02/france-afrique-du-sud-son-pire-match-sous-le-maillot-des-springboks-lancien-selectionneur-sud-africain-nick-mallett-pas-tendre-avec-la-performance-de-13682152.php",
+      "publishedAt": "2026-12-02T22:48:18.000Z",
       "sourceId": "rugbyrama",
       "sourceName": "Rugbyrama",
       "language": "fr",
-      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b0ed9515f2c8711000341be/standard/image.jpg?v=12"
+      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b0fe8585b7c593ed904cce5/standard/image.jpg?v=6"
     },
     {
-      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/keo-zels-win-lose-blood-green-gold/",
-      "title": "Keo &#038; Zels: Win or lose, our blood is green and gold",
-      "href": "https://www.sarugbymag.co.za/keo-zels-win-lose-blood-green-gold/",
-      "publishedAt": "2026-12-01T19:41:55.000Z",
+      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/02/championnat-des-nations-pourquoi-malgre-la-victoire-face-aux-springboks-la-france-ne-touchera-pas-de-prime-du-vainqueur-13680756.php",
+      "title": "Championnat des nations. Pourquoi, malgré la victoire face aux Springboks, la France ne touchera pas de prime du vainqueur ?",
+      "href": "https://www.rugbyrama.fr/2026/12/02/championnat-des-nations-pourquoi-malgre-la-victoire-face-aux-springboks-la-france-ne-touchera-pas-de-prime-du-vainqueur-13680756.php",
+      "publishedAt": "2026-12-02T18:46:22.000Z",
+      "sourceId": "rugbyrama",
+      "sourceName": "Rugbyrama",
+      "language": "fr",
+      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b10664410df1eb5c40a63b3/standard/image.jpg?v=12"
+    },
+    {
+      "id": "bbc:https://www.bbc.co.uk/sport/rugby-union/articles/cqwy0x2pe17no?at_medium=RSS&at_campaign=rss",
+      "title": "Revamped Allianz could reignite bid to host men's Rugby World Cup",
+      "href": "https://www.bbc.co.uk/sport/rugby-union/articles/cqwy0x2pe17no?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-02T18:30:23.000Z",
+      "sourceId": "bbc",
+      "sourceName": "BBC Rugby Union",
+      "language": "en",
+      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9ba2/live/d04be960-ee7b-11f1-8c7b-073ab5a87cc4.jpg"
+    },
+    {
+      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/02/top-14-jespere-quil-pourra-avoir-le-meme-impact-que-camille-lopez-ou-arthur-iturria-les-bayonnais-reagissent-au-recrutement-de-charles-ollivon-13682926.php",
+      "title": "Top 14 - \"J’espère qu’il pourra avoir le même impact que Camille Lopez ou Arthur Iturria\" : les Bayonnais réagissent au recrutement de Charles Ollivon",
+      "href": "https://www.rugbyrama.fr/2026/12/02/top-14-jespere-quil-pourra-avoir-le-meme-impact-que-camille-lopez-ou-arthur-iturria-les-bayonnais-reagissent-au-recrutement-de-charles-ollivon-13682926.php",
+      "publishedAt": "2026-12-02T18:10:11.000Z",
+      "sourceId": "rugbyrama",
+      "sourceName": "Rugbyrama",
+      "language": "fr",
+      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b102e9060cc3ccbed08bbe1/standard/image.jpg?v=13"
+    },
+    {
+      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/02/top-14-le-match-bayonne-pau-delocalise-a-anoeta-au-printemps-prochain-13683186.php",
+      "title": "Top 14. Le match Bayonne - Pau délocalisé à Anoeta au printemps prochain",
+      "href": "https://www.rugbyrama.fr/2026/12/02/top-14-le-match-bayonne-pau-delocalise-a-anoeta-au-printemps-prochain-13683186.php",
+      "publishedAt": "2026-12-02T18:04:44.000Z",
+      "sourceId": "rugbyrama",
+      "sourceName": "Rugbyrama",
+      "language": "fr",
+      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b105d542d3ce4d3c200b95e/standard/image.jpg?v=4"
+    },
+    {
+      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/02/top-14-plus-de-peur-que-de-mal-pour-lewis-ludlam-plusieurs-cadres-absents-a-lentrainement-du-jour-a-toulon-avant-la-reception-de-lubb-13682583.php",
+      "title": "Top 14 - Plus de peur que de mal pour Lewis Ludlam, plusieurs cadres absents à l&#039;entraînement du jour à Toulon avant la réception de l&#039;UBB",
+      "href": "https://www.rugbyrama.fr/2026/12/02/top-14-plus-de-peur-que-de-mal-pour-lewis-ludlam-plusieurs-cadres-absents-a-lentrainement-du-jour-a-toulon-avant-la-reception-de-lubb-13682583.php",
+      "publishedAt": "2026-12-02T17:01:03.000Z",
+      "sourceId": "rugbyrama",
+      "sourceName": "Rugbyrama",
+      "language": "fr",
+      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b1024e8149ce7e8d1000c68/standard/image.jpg?v=1"
+    },
+    {
+      "id": "bbc:https://www.bbc.co.uk/sport/rugby-union/articles/cwkgrmjmldxdo?at_medium=RSS&at_campaign=rss",
+      "title": "Edwards in Six Nations race as Ospreys seek cover",
+      "href": "https://www.bbc.co.uk/sport/rugby-union/articles/cwkgrmjmldxdo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-02T16:51:55.000Z",
+      "sourceId": "bbc",
+      "sourceName": "BBC Rugby Union",
+      "language": "en",
+      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b094/live/996a1490-ee70-11f1-b90e-97940d1d4fba.jpg"
+    },
+    {
+      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/hatton-follows-sharks-legends-lead/",
+      "title": "Hatton follows Sharks legend&#8217;s lead",
+      "href": "https://www.sarugbymag.co.za/hatton-follows-sharks-legends-lead/",
+      "publishedAt": "2026-12-02T16:16:53.000Z",
       "sourceId": "sa-rugby-mag",
       "sourceName": "SA Rugby Magazine",
       "language": "en",
-      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-7.50.09-PM.jpeg"
+      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/12/Nick-Hatton-1-December-2026-Steve-Haag-Gallo-Images-e1796227958366.jpg"
+    },
+    {
+      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/02/transferts-top-14-jiuta-wainiqolo-prolonge-avec-lyon-jusquen-2030-13683032.php",
+      "title": "Transferts. Top 14. Jiuta Wainiqolo prolonge avec Lyon jusqu&#039;en 2030",
+      "href": "https://www.rugbyrama.fr/2026/12/02/transferts-top-14-jiuta-wainiqolo-prolonge-avec-lyon-jusquen-2030-13683032.php",
+      "publishedAt": "2026-12-02T16:09:21.000Z",
+      "sourceId": "rugbyrama",
+      "sourceName": "Rugbyrama",
+      "language": "fr",
+      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b1041ab65729d197e0fb38d/standard/image.jpg?v=1"
+    },
+    {
+      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/02/top-14-on-avait-tous-vingt-ans-et-benjamin-urdapilleta-nous-entourait-cetait-assez-drole-raconte-yerim-fall-avant-perpignan-clermont-13682277.php",
+      "title": "Top 14 - \"On avait tous vingt ans et Benjamin Urdapilleta nous entourait, c&#039;était assez drôle !\" raconte Yerim Fall avant Perpignan - Clermont",
+      "href": "https://www.rugbyrama.fr/2026/12/02/top-14-on-avait-tous-vingt-ans-et-benjamin-urdapilleta-nous-entourait-cetait-assez-drole-raconte-yerim-fall-avant-perpignan-clermont-13682277.php",
+      "publishedAt": "2026-12-02T16:00:04.000Z",
+      "sourceId": "rugbyrama",
+      "sourceName": "Rugbyrama",
+      "language": "fr",
+      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b0fe8b7a86ae771dd093191/standard/image.jpg?v=5"
+    },
+    {
+      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/02/top-14-ubb-jalibert-poirot-et-woki-a-lentrainement-13683040.php",
+      "title": "Top 14 - UBB : Jalibert, Poirot et Woki à l’entraînement",
+      "href": "https://www.rugbyrama.fr/2026/12/02/top-14-ubb-jalibert-poirot-et-woki-a-lentrainement-13683040.php",
+      "publishedAt": "2026-12-02T15:37:37.000Z",
+      "sourceId": "rugbyrama",
+      "sourceName": "Rugbyrama",
+      "language": "fr",
+      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b10399371cbd98c950e7fb0/standard/image.jpg?v=12"
+    },
+    {
+      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/02/top-14-battre-toulouse-netait-surtout-pas-une-finalite-rappelle-karim-ghezal-entraineur-principal-de-lyon-13682957.php",
+      "title": "Top 14 - \"Battre Toulouse n&#039;était surtout pas une finalité\", rappelle Karim Ghezal, entraîneur principal de Lyon",
+      "href": "https://www.rugbyrama.fr/2026/12/02/top-14-battre-toulouse-netait-surtout-pas-une-finalite-rappelle-karim-ghezal-entraineur-principal-de-lyon-13682957.php",
+      "publishedAt": "2026-12-02T14:58:38.000Z",
+      "sourceId": "rugbyrama",
+      "sourceName": "Rugbyrama",
+      "language": "fr",
+      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b1030ee457af659d00ea688/standard/image.jpg?v=1"
+    },
+    {
+      "id": "bbc:https://www.bbc.co.uk/sport/rugby-union/articles/crvg2qkjyl9lo?at_medium=RSS&at_campaign=rss",
+      "title": "Harlequins sign USA captain Zackary",
+      "href": "https://www.bbc.co.uk/sport/rugby-union/articles/crvg2qkjyl9lo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-02T14:13:32.000Z",
+      "sourceId": "bbc",
+      "sourceName": "BBC Rugby Union",
+      "language": "en",
+      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9253/live/404ab7c0-ee57-11f1-b874-cd6f22e3a956.jpg"
+    },
+    {
+      "id": "bbc:https://www.bbc.co.uk/sport/rugby-union/articles/cwj3kz306kdzo?at_medium=RSS&at_campaign=rss",
+      "title": "Sir Gareth helps Cardiff celebrate 150th anniversary",
+      "href": "https://www.bbc.co.uk/sport/rugby-union/articles/cwj3kz306kdzo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-02T14:01:48.000Z",
+      "sourceId": "bbc",
+      "sourceName": "BBC Rugby Union",
+      "language": "en",
+      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/914d/live/6e9ba480-ed95-11f1-ab94-57f965707d21.jpg"
+    },
+    {
+      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/big-vern-stormers-out-to-rectify-durban-defeat/",
+      "title": "Big Vern, Stormers got history at the Tank",
+      "href": "https://www.sarugbymag.co.za/big-vern-stormers-out-to-rectify-durban-defeat/",
+      "publishedAt": "2026-12-02T13:39:41.000Z",
+      "sourceId": "sa-rugby-mag",
+      "sourceName": "SA Rugby Magazine",
+      "language": "en",
+      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/10/TL_2634650-e1792315531572.jpg"
+    },
+    {
+      "id": "bbc:https://www.bbc.co.uk/sport/rugby-union/articles/cx4gn5z8ez3eo?at_medium=RSS&at_campaign=rss",
+      "title": "Baloucoune keen to kick on after breakthrough year",
+      "href": "https://www.bbc.co.uk/sport/rugby-union/articles/cx4gn5z8ez3eo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-02T13:32:22.000Z",
+      "sourceId": "bbc",
+      "sourceName": "BBC Rugby Union",
+      "language": "en",
+      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4688/live/7756b990-ee51-11f1-b874-cd6f22e3a956.jpg"
+    },
+    {
+      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/02/top-14-mauvaises-nouvelles-pour-bayonne-mateo-carreras-et-arthur-iturria-absents-plusieurs-semaines-lailier-argentin-pourrait-se-faire-operer-de-13682704.php",
+      "title": "Top 14 - Mauvaises nouvelles pour Bayonne : Mateo Carreras et Arthur Iturria absents plusieurs semaines, l&#039;ailier argentin pourrait se faire opérer de l&#039;épaule",
+      "href": "https://www.rugbyrama.fr/2026/12/02/top-14-mauvaises-nouvelles-pour-bayonne-mateo-carreras-et-arthur-iturria-absents-plusieurs-semaines-lailier-argentin-pourrait-se-faire-operer-de-13682704.php",
+      "publishedAt": "2026-12-02T13:28:13.000Z",
+      "sourceId": "rugbyrama",
+      "sourceName": "Rugbyrama",
+      "language": "fr",
+      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b101c0a3239f2451c0a4296/standard/image.jpg?v=12"
+    },
+    {
+      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/02/championnat-des-nations-le-coup-de-griffe-des-pumas-largentine-sest-reprise-face-a-lecosse-13677339.php",
+      "title": "Championnat des Nations - \"Le coup de griffe des Pumas\" : l&#039;Argentine s&#039;est reprise face à l&#039;Écosse",
+      "href": "https://www.rugbyrama.fr/2026/12/02/championnat-des-nations-le-coup-de-griffe-des-pumas-largentine-sest-reprise-face-a-lecosse-13677339.php",
+      "publishedAt": "2026-12-02T13:01:03.000Z",
+      "sourceId": "rugbyrama",
+      "sourceName": "Rugbyrama",
+      "language": "fr",
+      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b0f11f1a657124e21066d35/standard/image.jpg?v=2"
+    },
+    {
+      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/cheslins-plea-dobbo-put-anything-table/",
+      "title": "Cheslin&#8217;s plea to Dobbo: Put anything on the table",
+      "href": "https://www.sarugbymag.co.za/cheslins-plea-dobbo-put-anything-table/",
+      "publishedAt": "2026-12-02T13:01:01.000Z",
+      "sourceId": "sa-rugby-mag",
+      "sourceName": "SA Rugby Magazine",
+      "language": "en",
+      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/11/TL_2630134-e1796046761516.jpg"
+    },
+    {
+      "id": "bbc:https://www.bbc.co.uk/sounds/play/p0pr0rx3?at_medium=RSS&at_campaign=rss",
+      "title": "The Ireland Rugby Social Podcast",
+      "href": "https://www.bbc.co.uk/sounds/play/p0pr0rx3?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-02T11:51:00.000Z",
+      "sourceId": "bbc",
+      "sourceName": "BBC Rugby Union",
+      "language": "en",
+      "image": "https://ichef.bbci.co.uk/images/ic/240x135/p0pl873w.jpg"
+    },
+    {
+      "id": "bbc:https://www.bbc.co.uk/sport/rugby-union/articles/cr7823v054n2o?at_medium=RSS&at_campaign=rss",
+      "title": "England back row Curry has hip surgery",
+      "href": "https://www.bbc.co.uk/sport/rugby-union/articles/cr7823v054n2o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-02T11:28:59.000Z",
+      "sourceId": "bbc",
+      "sourceName": "BBC Rugby Union",
+      "language": "en",
+      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e317/live/2dece1e0-ee41-11f1-95b3-bff07e36c896.jpg"
+    },
+    {
+      "id": "bbc:https://www.bbc.co.uk/sport/rugby-union/articles/ck8dvy0yq4zmo?at_medium=RSS&at_campaign=rss",
+      "title": "Exeter hold talks with Nowell over return",
+      "href": "https://www.bbc.co.uk/sport/rugby-union/articles/ck8dvy0yq4zmo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-02T10:39:32.000Z",
+      "sourceId": "bbc",
+      "sourceName": "BBC Rugby Union",
+      "language": "en",
+      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b88d/live/817f5bb0-ee39-11f1-83a2-e1dbe21ba024.jpg"
+    },
+    {
+      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/father-and-son-banned-in-doping-crackdown/",
+      "title": "Father and son banned in doping crackdown",
+      "href": "https://www.sarugbymag.co.za/father-and-son-banned-in-doping-crackdown/",
+      "publishedAt": "2026-12-02T10:37:55.000Z",
+      "sourceId": "sa-rugby-mag",
+      "sourceName": "SA Rugby Magazine",
+      "language": "en",
+      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2019/08/Doping_general_pic.jpg"
+    },
+    {
+      "id": "bbc:https://www.bbc.co.uk/sport/rugby-union/articles/crq8ld4z3dx8o?at_medium=RSS&at_campaign=rss",
+      "title": "Exeter's Roots likely to miss season with knee injury",
+      "href": "https://www.bbc.co.uk/sport/rugby-union/articles/crq8ld4z3dx8o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-02T10:29:30.000Z",
+      "sourceId": "bbc",
+      "sourceName": "BBC Rugby Union",
+      "language": "en",
+      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/08af/live/4cded540-ee37-11f1-83a2-e1dbe21ba024.jpg"
+    },
+    {
+      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/02/rugby-a-7-entretien-on-est-revanchards-le-debut-de-saison-a-dubai-les-jeux-olympiques-louis-bielle-biarrey-enahemo-artaud-se-livre-13680462.php",
+      "title": "Rugby à 7 - Entretien. \"On est revanchards\" : le début de saison à Dubaï, les Jeux Olympiques, Louis Bielle-Biarrey, Enahemo Artaud se livre",
+      "href": "https://www.rugbyrama.fr/2026/12/02/rugby-a-7-entretien-on-est-revanchards-le-debut-de-saison-a-dubai-les-jeux-olympiques-louis-bielle-biarrey-enahemo-artaud-se-livre-13680462.php",
+      "publishedAt": "2026-12-02T10:02:03.000Z",
+      "sourceId": "rugbyrama",
+      "sourceName": "Rugbyrama",
+      "language": "fr",
+      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b0ea5257b50911d0e05697c/standard/image.jpg?v=8"
+    },
+    {
+      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/horn-relishes-ellis-park-return/",
+      "title": "Horn relishes Ellis Park return",
+      "href": "https://www.sarugbymag.co.za/horn-relishes-ellis-park-return/",
+      "publishedAt": "2026-12-02T08:47:53.000Z",
+      "sourceId": "sa-rugby-mag",
+      "sourceName": "SA Rugby Magazine",
+      "language": "en",
+      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/09/TL_2624887-e1790429838904.jpg"
+    },
+    {
+      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/mallett-pauls-gone-past-kwagga/",
+      "title": "Mallett: Paul&#8217;s gone past Kwagga",
+      "href": "https://www.sarugbymag.co.za/mallett-pauls-gone-past-kwagga/",
+      "publishedAt": "2026-12-02T08:02:17.000Z",
+      "sourceId": "sa-rugby-mag",
+      "sourceName": "SA Rugby Magazine",
+      "language": "en",
+      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/12/2305056227-e1796196329148.jpg"
+    },
+    {
+      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/blast-from-our-past-rassie-to-the-rescue/",
+      "title": "Blast from our past: Rassie to the rescue",
+      "href": "https://www.sarugbymag.co.za/blast-from-our-past-rassie-to-the-rescue/",
+      "publishedAt": "2026-12-02T07:12:49.000Z",
+      "sourceId": "sa-rugby-mag",
+      "sourceName": "SA Rugby Magazine",
+      "language": "en",
+      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/12/SA-Rugby-magazine-May-2018-e1796195435371.jpg"
+    },
+    {
+      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/big-vic-loss-good-for-boks/",
+      "title": "Big Vic: Loss good for Boks",
+      "href": "https://www.sarugbymag.co.za/big-vic-loss-good-for-boks/",
+      "publishedAt": "2026-12-02T06:50:50.000Z",
+      "sourceId": "sa-rugby-mag",
+      "sourceName": "SA Rugby Magazine",
+      "language": "en",
+      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/12/2307392840-e1796194234792.jpg"
+    },
+    {
+      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/butch-i-love-watching-yaqeen-play/",
+      "title": "Butch: I love watching Yaqeen play",
+      "href": "https://www.sarugbymag.co.za/butch-i-love-watching-yaqeen-play/",
+      "publishedAt": "2026-12-02T06:35:28.000Z",
+      "sourceId": "sa-rugby-mag",
+      "sourceName": "SA Rugby Magazine",
+      "language": "en",
+      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/11/Yaqeen-Ahmed-31-October-2026-Grant-Pitcher-Gallo-Images-e1793525016766.jpg"
+    },
+    {
+      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/win-pair-cat-footwear/",
+      "title": "Win a pair of Cat footwear",
+      "href": "https://www.sarugbymag.co.za/win-pair-cat-footwear/",
+      "publishedAt": "2026-12-02T05:48:01.000Z",
+      "sourceId": "sa-rugby-mag",
+      "sourceName": "SA Rugby Magazine",
+      "language": "en",
+      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/12/RugbyMag_Competition-1280x720-Surge-Hiker-Win.jpg"
     },
     {
       "id": "fir:https://www.federugby.it/addio-a-beppe-vigasio-coach-dello-scudetto-del-brescia-e-consigliere-federale/",
@@ -42,36 +332,6 @@
       "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ab66/live/6c346250-edb2-11f1-8bdf-df569e9474f5.jpg"
     },
     {
-      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/01/xv-de-france-attissogbe-moefana-jalibert-si-la-liste-experimentale-des-33-premiums-devait-sappliquer-plusieurs-cadres-seraient-prives-dune-partie-du-13680330.php",
-      "title": "XV de France - Attissogbe, Moefana, Jalibert... Si la liste expérimentale des 33 \"premiums\" devait s&#039;appliquer, plusieurs cadres seraient privés d&#039;une partie du Tournoi",
-      "href": "https://www.rugbyrama.fr/2026/12/01/xv-de-france-attissogbe-moefana-jalibert-si-la-liste-experimentale-des-33-premiums-devait-sappliquer-plusieurs-cadres-seraient-prives-dune-partie-du-13680330.php",
-      "publishedAt": "2026-12-01T18:01:03.000Z",
-      "sourceId": "rugbyrama",
-      "sourceName": "Rugbyrama",
-      "language": "fr",
-      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b0e9681452613510902004c/standard/image.jpg?v=1"
-    },
-    {
-      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/01/nationale-le-debut-de-saison-dalbi-la-pluriactivite-dans-le-rugby-le-mag-de-la-nationale-avec-theo-siboul-en-plateau-13681116.php",
-      "title": "Nationale - Le début de saison d&#039;Albi, la pluriactivité dans le rugby... Le Mag de la Nationale avec Théo Siboul en plateau !",
-      "href": "https://www.rugbyrama.fr/2026/12/01/nationale-le-debut-de-saison-dalbi-la-pluriactivite-dans-le-rugby-le-mag-de-la-nationale-avec-theo-siboul-en-plateau-13681116.php",
-      "publishedAt": "2026-12-01T17:54:18.000Z",
-      "sourceId": "rugbyrama",
-      "sourceName": "Rugbyrama",
-      "language": "fr",
-      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b0f08e69795012327095a4e/standard/image.png?v=7"
-    },
-    {
-      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/01/top-14-toulouse-ramos-et-jelonch-sur-le-pont-pour-la-reception-du-racing-dupont-et-plusieurs-bleus-en-conges-13680974.php",
-      "title": "Top 14. Toulouse : Ramos et Jelonch sur le pont pour la réception du Racing, Dupont et plusieurs Bleus en congés",
-      "href": "https://www.rugbyrama.fr/2026/12/01/top-14-toulouse-ramos-et-jelonch-sur-le-pont-pour-la-reception-du-racing-dupont-et-plusieurs-bleus-en-conges-13680974.php",
-      "publishedAt": "2026-12-01T17:53:25.000Z",
-      "sourceId": "rugbyrama",
-      "sourceName": "Rugbyrama",
-      "language": "fr",
-      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b0ef4176356dfedae063ea0/standard/image.jpg?v=1"
-    },
-    {
       "id": "bbc:https://www.bbc.co.uk/sport/rugby-union/articles/cmn0lk24wjn7o?at_medium=RSS&at_campaign=rss",
       "title": "Wales experience boosts uncapped Dragons - Tiatia",
       "href": "https://www.bbc.co.uk/sport/rugby-union/articles/cmn0lk24wjn7o?at_medium=RSS&at_campaign=rss",
@@ -80,76 +340,6 @@
       "sourceName": "BBC Rugby Union",
       "language": "en",
       "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6297/live/454ebd90-ed79-11f1-99a1-253766e7ad8b.png"
-    },
-    {
-      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/01/top-14-bayonne-plusieurs-internationaux-de-retour-a-lentrainement-avant-le-deplacement-a-vannes-13680639.php",
-      "title": "Top 14 - Bayonne : plusieurs internationaux de retour à l’entraînement avant le déplacement à Vannes",
-      "href": "https://www.rugbyrama.fr/2026/12/01/top-14-bayonne-plusieurs-internationaux-de-retour-a-lentrainement-avant-le-deplacement-a-vannes-13680639.php",
-      "publishedAt": "2026-12-01T15:01:02.000Z",
-      "sourceId": "rugbyrama",
-      "sourceName": "Rugbyrama",
-      "language": "fr",
-      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b0ebd802d66b2eafd071290/standard/image.jpg?v=1"
-    },
-    {
-      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/01/xv-de-france-florian-verhaeghe-au-charbon-la-melee-a-assure-les-chiffres-du-match-quon-retiendra-de-ce-succes-francais-face-aux-springboks-13679393.php",
-      "title": "XV de France. Florian Verhaeghe au charbon, la mêlée a assuré... Les statistiques qu&#039;on retiendra de ce succès français face aux Springboks",
-      "href": "https://www.rugbyrama.fr/2026/12/01/xv-de-france-florian-verhaeghe-au-charbon-la-melee-a-assure-les-chiffres-du-match-quon-retiendra-de-ce-succes-francais-face-aux-springboks-13679393.php",
-      "publishedAt": "2026-12-01T14:47:40.000Z",
-      "sourceId": "rugbyrama",
-      "sourceName": "Rugbyrama",
-      "language": "fr",
-      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b0ecad834ac07a9250ade6e/standard/image.jpg?v=11"
-    },
-    {
-      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/mongalo-ready-bone-bone-battle/",
-      "title": "Sharks brace for &#8216;bone-on-bone&#8217; battle",
-      "href": "https://www.sarugbymag.co.za/mongalo-ready-bone-bone-battle/",
-      "publishedAt": "2026-12-01T14:47:28.000Z",
-      "sourceId": "sa-rugby-mag",
-      "sourceName": "SA Rugby Magazine",
-      "language": "en",
-      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/12/TL_2630377-e1796136239598.jpg"
-    },
-    {
-      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/01/transferts-top-14-ubb-un-jeune-sud-africain-aux-mensurations-impressionnantes-arrive-en-janvier-a-lubb-13680696.php",
-      "title": "Transferts. Top 14. UBB - Un jeune sud-africain aux mensurations impressionnantes arrive en janvier à l&#039;UBB",
-      "href": "https://www.rugbyrama.fr/2026/12/01/transferts-top-14-ubb-un-jeune-sud-africain-aux-mensurations-impressionnantes-arrive-en-janvier-a-lubb-13680696.php",
-      "publishedAt": "2026-12-01T14:16:26.000Z",
-      "sourceId": "rugbyrama",
-      "sourceName": "Rugbyrama",
-      "language": "fr",
-      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b0ed5bbfd0e96721d051cf2/standard/image.jpg?v=11"
-    },
-    {
-      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/marcell-hungry-lions-will-test-bulls/",
-      "title": "Marcell: Hungry Lions will test Bulls",
-      "href": "https://www.sarugbymag.co.za/marcell-hungry-lions-will-test-bulls/",
-      "publishedAt": "2026-12-01T13:59:52.000Z",
-      "sourceId": "sa-rugby-mag",
-      "sourceName": "SA Rugby Magazine",
-      "language": "en",
-      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/12/Marcell-Coetzee-27-Nov-2026-Vodacom-Bulls-e1796133347353.jpg"
-    },
-    {
-      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/sharks-coy-boks-derby-duty/",
-      "title": "Sharks coy on Boks&#8217; derby duty",
-      "href": "https://www.sarugbymag.co.za/sharks-coy-boks-derby-duty/",
-      "publishedAt": "2026-12-01T13:46:10.000Z",
-      "sourceId": "sa-rugby-mag",
-      "sourceName": "SA Rugby Magazine",
-      "language": "en",
-      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/12/TL_2645579-e1796132540712.jpg"
-    },
-    {
-      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/lions-keen-get-krappie-back/",
-      "title": "Lions keen to get Krappie back",
-      "href": "https://www.sarugbymag.co.za/lions-keen-get-krappie-back/",
-      "publishedAt": "2026-12-01T13:45:39.000Z",
-      "sourceId": "sa-rugby-mag",
-      "sourceName": "SA Rugby Magazine",
-      "language": "en",
-      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/10/TL_2629930-e1793281286353.jpg"
     },
     {
       "id": "fir:https://www.federugby.it/serie-a-maschile-i-tabellini-del-5-turno/",
@@ -172,116 +362,6 @@
       "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/860a/live/c47f8530-ed89-11f1-97fd-45a1fb62e199.jpg"
     },
     {
-      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/01/xv-de-france-world-rugby-devoile-le-xv-de-lannee-2026-avec-six-springboks-et-cinq-francais-dont-le-capitaine-des-bleus-antoine-dupont-13680550.php",
-      "title": "XV de France - World Rugby dévoile le XV de l&#039;année 2026 avec six Springboks et cinq Français dont le capitaine des Bleus Antoine Dupont",
-      "href": "https://www.rugbyrama.fr/2026/12/01/xv-de-france-world-rugby-devoile-le-xv-de-lannee-2026-avec-six-springboks-et-cinq-francais-dont-le-capitaine-des-bleus-antoine-dupont-13680550.php",
-      "publishedAt": "2026-12-01T13:08:34.000Z",
-      "sourceId": "rugbyrama",
-      "sourceName": "Rugbyrama",
-      "language": "fr",
-      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b0eb03124924cd9d80fbc42/standard/image.jpg?v=10"
-    },
-    {
-      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/cheetahs-appoint-new-coach/",
-      "title": "Cheetahs appoint new coach",
-      "href": "https://www.sarugbymag.co.za/cheetahs-appoint-new-coach/",
-      "publishedAt": "2026-12-01T12:44:05.000Z",
-      "sourceId": "sa-rugby-mag",
-      "sourceName": "SA Rugby Magazine",
-      "language": "en",
-      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/12/Bafana-Nhleko-Swys-de-Bruin-14-July-2025-Grant-Pitcher-Gallo-Images-e1796128263857.jpg"
-    },
-    {
-      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/01/top-14-pro-d2-sniper-performance-la-machine-a-lancer-revolutionnaire-de-laurent-albinet-13679507.php",
-      "title": "Top 14 / Pro D2 - \"Sniper performance\", la machine à lancer révolutionnaire de Laurent Albinet",
-      "href": "https://www.rugbyrama.fr/2026/12/01/top-14-pro-d2-sniper-performance-la-machine-a-lancer-revolutionnaire-de-laurent-albinet-13679507.php",
-      "publishedAt": "2026-12-01T12:01:04.000Z",
-      "sourceId": "rugbyrama",
-      "sourceName": "Rugbyrama",
-      "language": "fr",
-      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b0dd8b1dfcc02d356065f6f/standard/image.png?v=12"
-    },
-    {
-      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/boks-dominate-worlds-dream-xv/",
-      "title": "Boks dominate world&#8217;s Dream XV",
-      "href": "https://www.sarugbymag.co.za/boks-dominate-worlds-dream-xv/",
-      "publishedAt": "2026-12-01T11:30:34.000Z",
-      "sourceId": "sa-rugby-mag",
-      "sourceName": "SA Rugby Magazine",
-      "language": "en",
-      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/11/TL_2648478-e1795509575605.jpg"
-    },
-    {
-      "id": "rugbyrama:https://www.rugbyrama.fr/2026/11/30/top-14-la-course-au-sommet-saccelere-avant-un-week-end-electrique-13678437.php",
-      "title": "TOP 14 - La course au sommet s&#039;accélère avant un week-end électrique",
-      "href": "https://www.rugbyrama.fr/2026/11/30/top-14-la-course-au-sommet-saccelere-avant-un-week-end-electrique-13678437.php",
-      "publishedAt": "2026-12-01T11:09:14.000Z",
-      "sourceId": "rugbyrama",
-      "sourceName": "Rugbyrama",
-      "language": "fr",
-      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b0eaab544b2d976ed02af1d/standard/image.png?v=1"
-    },
-    {
-      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/watch-dupont-act-aimed-eben-rassie/",
-      "title": "Watch: Dupont act ‘directed at Eben, Rassie’",
-      "href": "https://www.sarugbymag.co.za/watch-dupont-act-aimed-eben-rassie/",
-      "publishedAt": "2026-12-01T11:05:36.000Z",
-      "sourceId": "sa-rugby-mag",
-      "sourceName": "SA Rugby Magazine",
-      "language": "en",
-      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/12/2307401058-e1796122556588.jpg"
-    },
-    {
-      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/schalk-rants-refs-klas-red-card/",
-      "title": "Schalk rants over refs, KLA’s red card",
-      "href": "https://www.sarugbymag.co.za/schalk-rants-refs-klas-red-card/",
-      "publishedAt": "2026-12-01T11:04:26.000Z",
-      "sourceId": "sa-rugby-mag",
-      "sourceName": "SA Rugby Magazine",
-      "language": "en",
-      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/12/2307393035-e1796119816562.jpg"
-    },
-    {
-      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/watch-karmas-bitch-rassies-boks/",
-      "title": "Watch: &#8216;Karma&#8217;s a bitch for Rassie&#8217;s Boks&#8217;",
-      "href": "https://www.sarugbymag.co.za/watch-karmas-bitch-rassies-boks/",
-      "publishedAt": "2026-12-01T11:03:42.000Z",
-      "sourceId": "sa-rugby-mag",
-      "sourceName": "SA Rugby Magazine",
-      "language": "en",
-      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/12/Matt-Williams-Kurt-Lee-Arendse-hip-drop-tackle-e1796122900754.jpg"
-    },
-    {
-      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/01/top-14-technique-willis-et-shvangiradze-savent-tout-faire-la-chronique-de-patrice-lagisquet-13680250.php",
-      "title": "Top 14 - Technique. \"Willis et Shvangiradze savent tout faire\" : la chronique de Patrice Lagisquet",
-      "href": "https://www.rugbyrama.fr/2026/12/01/top-14-technique-willis-et-shvangiradze-savent-tout-faire-la-chronique-de-patrice-lagisquet-13680250.php",
-      "publishedAt": "2026-12-01T11:01:05.000Z",
-      "sourceId": "rugbyrama",
-      "sourceName": "Rugbyrama",
-      "language": "fr",
-      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b0e84abeea99e545e0dcbee/standard/image.jpg?v=10"
-    },
-    {
-      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/01/pro-d2-exclu-midol-lailier-enslin-claasen-beziers-prete-a-albi-13680432.php",
-      "title": "Pro D2 – Exclu Midol. L’ailier Enslin Claasen (Béziers) prêté à Albi",
-      "href": "https://www.rugbyrama.fr/2026/12/01/pro-d2-exclu-midol-lailier-enslin-claasen-beziers-prete-a-albi-13680432.php",
-      "publishedAt": "2026-12-01T10:46:07.000Z",
-      "sourceId": "rugbyrama",
-      "sourceName": "Rugbyrama",
-      "language": "fr",
-      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b0ea25cad867053f10f8d4c/standard/image.jpg?v=10"
-    },
-    {
-      "id": "bbc:https://www.bbc.co.uk/sport/rugby-union/articles/cq4gnkw4wj9jo?at_medium=RSS&at_campaign=rss",
-      "title": "Premiership Women's Rugby plans league expansion",
-      "href": "https://www.bbc.co.uk/sport/rugby-union/articles/cq4gnkw4wj9jo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-01T06:30:55.000Z",
-      "sourceId": "bbc",
-      "sourceName": "BBC Rugby Union",
-      "language": "en",
-      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f898/live/d0faec90-ed53-11f1-9331-5f10f19f68d9.jpg"
-    },
-    {
       "id": "espn:https://www.espn.com/rugby/story/_/id/50638848/wallabies-rugby-world-cup-quarterfinal-team",
       "title": "Wallabies finished with a whimper. They are a RWC quarterfinal team -- at best",
       "href": "https://www.espn.com/rugby/story/_/id/50638848/wallabies-rugby-world-cup-quarterfinal-team",
@@ -292,36 +372,6 @@
       "image": "https://a2.espncdn.com/combiner/i?img=%2Fphoto%2F2026%2F1129%2Fr1753305_1296x729_16%2D9.jpg"
     },
     {
-      "id": "bbc:https://www.bbc.co.uk/sounds/play/p0pqpyxk?at_medium=RSS&at_campaign=rss",
-      "title": "Rugby Union Weekly",
-      "href": "https://www.bbc.co.uk/sounds/play/p0pqpyxk?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-11-30T21:21:00.000Z",
-      "sourceId": "bbc",
-      "sourceName": "BBC Rugby Union",
-      "language": "en",
-      "image": "https://ichef.bbci.co.uk/images/ic/240x135/p0lwzcxx.jpg"
-    },
-    {
-      "id": "bbc:https://www.bbc.co.uk/sport/rugby-union/articles/cmn4k0wpzqzeo?at_medium=RSS&at_campaign=rss",
-      "title": "Wales flanker Reffell signs new Leicester deal",
-      "href": "https://www.bbc.co.uk/sport/rugby-union/articles/cmn4k0wpzqzeo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-11-30T18:03:02.000Z",
-      "sourceId": "bbc",
-      "sourceName": "BBC Rugby Union",
-      "language": "en",
-      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f94a/live/9de546f0-ecc4-11f1-b324-798a232d0975.jpg"
-    },
-    {
-      "id": "bbc:https://www.bbc.co.uk/sport/rugby-union/articles/cqy7rev2dxkzo?at_medium=RSS&at_campaign=rss",
-      "title": "One England player - who makes Opta's team of the autumn?",
-      "href": "https://www.bbc.co.uk/sport/rugby-union/articles/cqy7rev2dxkzo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-11-30T17:37:03.000Z",
-      "sourceId": "bbc",
-      "sourceName": "BBC Rugby Union",
-      "language": "en",
-      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f3d3/live/5ea1d030-ecd8-11f1-9bde-a990e3a760d4.png"
-    },
-    {
       "id": "uar:https://uar.com.ar/las-cuatro-franquicias-argentinas-confirmaron-a-sus-entrenadores-para-el-super-rugby-americas-2027/",
       "title": "Las cuatro franquicias argentinas confirmaron a sus entrenadores para el Súper Rugby Américas 2027",
       "href": "https://uar.com.ar/las-cuatro-franquicias-argentinas-confirmaron-a-sus-entrenadores-para-el-super-rugby-americas-2027/",
@@ -330,16 +380,6 @@
       "sourceName": "Unión Argentina de Rugby",
       "language": "es",
       "image": "https://uar.com.ar/wp-content/uploads/entrenadores-franquicias-TW-1.jpg"
-    },
-    {
-      "id": "bbc:https://www.bbc.co.uk/sport/rugby-union/articles/cw8083xypdr3o?at_medium=RSS&at_campaign=rss",
-      "title": "Ireland's Osborne a doubt for Six Nations start",
-      "href": "https://www.bbc.co.uk/sport/rugby-union/articles/cw8083xypdr3o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-11-30T16:01:02.000Z",
-      "sourceId": "bbc",
-      "sourceName": "BBC Rugby Union",
-      "language": "en",
-      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/0d0c/live/d89d14e0-eccd-11f1-9bde-a990e3a760d4.jpg"
     },
     {
       "id": "fir:https://www.federugby.it/nations-championship-conclusa-ledizione-inaugurale-con-il-successo-della-francia/",
@@ -372,16 +412,6 @@
       "image": "https://a1.espncdn.com/combiner/i?img=%2Fphoto%2F2026%2F1130%2Fr1753497_1296x729_16%2D9.jpg"
     },
     {
-      "id": "bbc:https://www.bbc.co.uk/sport/rugby-union/articles/c81dv0xnpl7wo?at_medium=RSS&at_campaign=rss",
-      "title": "Jordie Barrett named world player of the year",
-      "href": "https://www.bbc.co.uk/sport/rugby-union/articles/c81dv0xnpl7wo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-11-30T11:03:16.000Z",
-      "sourceId": "bbc",
-      "sourceName": "BBC Rugby Union",
-      "language": "en",
-      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a31d/live/f0ad5490-ecab-11f1-aefe-a973a49fb758.png"
-    },
-    {
       "id": "espn:https://www.espn.com/rugby/story/_/id/49076874/what-nations-championship-rugby-newest-competition-explained-fixtures-format-how-watch",
       "title": "What is the Nations Championship? Explaining rugby's new competition, fixtures, format, how to watch in UK",
       "href": "https://www.espn.com/rugby/story/_/id/49076874/what-nations-championship-rugby-newest-competition-explained-fixtures-format-how-watch",
@@ -412,16 +442,6 @@
       "image": "https://a3.espncdn.com/combiner/i?img=%2Fphoto%2F2026%2F1028%2Fr1737504_1296x729_16%2D9.jpg"
     },
     {
-      "id": "bbc:https://www.bbc.co.uk/sport/rugby-union/articles/cqm2j7lr1jpdo?at_medium=RSS&at_campaign=rss",
-      "title": "Flaky Scotland bookend year with soft moments",
-      "href": "https://www.bbc.co.uk/sport/rugby-union/articles/cqm2j7lr1jpdo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-11-30T08:54:43.000Z",
-      "sourceId": "bbc",
-      "sourceName": "BBC Rugby Union",
-      "language": "en",
-      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3167/live/5be97020-ec9a-11f1-99a1-253766e7ad8b.jpg"
-    },
-    {
       "id": "espn:https://www.espn.com/espn/story/_/id/50634083/france-rugby-world-cup-springboks-nations-championship",
       "title": "France the team to beat at World Cup if Springboks don't rebound quickly",
       "href": "https://www.espn.com/espn/story/_/id/50634083/france-rugby-world-cup-springboks-nations-championship",
@@ -430,26 +450,6 @@
       "sourceName": "ESPN Scrum",
       "language": "en",
       "image": "https://a.espncdn.com/combiner/i?img=%2Fphoto%2F2026%2F1129%2Fr1753155_2_1296x729_16%2D9.jpg"
-    },
-    {
-      "id": "bbc:https://www.bbc.co.uk/sport/rugby-union/articles/cm62pl440e60o?at_medium=RSS&at_campaign=rss",
-      "title": "Farrell eyes big 2027 after 'great year for growth'",
-      "href": "https://www.bbc.co.uk/sport/rugby-union/articles/cm62pl440e60o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-11-30T08:06:46.000Z",
-      "sourceId": "bbc",
-      "sourceName": "BBC Rugby Union",
-      "language": "en",
-      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7634/live/48211460-ebed-11f1-a13d-afbe46c7013a.jpg"
-    },
-    {
-      "id": "bbc:https://www.bbc.co.uk/sport/rugby-union/articles/cw8dvrq9q032o?at_medium=RSS&at_campaign=rss",
-      "title": "Flop or fly? How did Nations Championship fare in debut year?",
-      "href": "https://www.bbc.co.uk/sport/rugby-union/articles/cw8dvrq9q032o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-11-30T07:52:13.000Z",
-      "sourceId": "bbc",
-      "sourceName": "BBC Rugby Union",
-      "language": "en",
-      "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b691/live/b8df3350-ec45-11f1-ba15-df0a292b8db2.jpg"
     },
     {
       "id": "uar:https://uar.com.ar/buenos-aires-y-tucuman-fueron-los-mejores-en-el-seven-de-la-republica-copa-imperial/",
@@ -686,16 +686,16 @@
     {
       "sourceId": "uar",
       "ok": true,
-      "checkedAt": "2026-12-02T03:34:46.741Z",
+      "checkedAt": "2026-12-03T03:08:26.727Z",
       "count": 12,
-      "lastSuccessAt": "2026-12-02T03:34:46.741Z",
+      "lastSuccessAt": "2026-12-03T03:08:26.727Z",
       "status": "fresh",
       "retainedCount": 0
     },
     {
       "sourceId": "espn",
       "ok": false,
-      "checkedAt": "2026-12-02T03:34:46.741Z",
+      "checkedAt": "2026-12-03T03:08:26.727Z",
       "count": 0,
       "lastSuccessAt": "2026-12-01T15:48:25.105Z",
       "status": "fallback",
@@ -704,36 +704,36 @@
     {
       "sourceId": "bbc",
       "ok": true,
-      "checkedAt": "2026-12-02T03:34:46.741Z",
+      "checkedAt": "2026-12-03T03:08:26.727Z",
       "count": 12,
-      "lastSuccessAt": "2026-12-02T03:34:46.741Z",
+      "lastSuccessAt": "2026-12-03T03:08:26.727Z",
       "status": "fresh",
       "retainedCount": 0
     },
     {
       "sourceId": "rugbyrama",
       "ok": true,
-      "checkedAt": "2026-12-02T03:34:46.741Z",
+      "checkedAt": "2026-12-03T03:08:26.727Z",
       "count": 12,
-      "lastSuccessAt": "2026-12-02T03:34:46.741Z",
+      "lastSuccessAt": "2026-12-03T03:08:26.727Z",
       "status": "fresh",
       "retainedCount": 0
     },
     {
       "sourceId": "sa-rugby-mag",
       "ok": true,
-      "checkedAt": "2026-12-02T03:34:46.741Z",
+      "checkedAt": "2026-12-03T03:08:26.727Z",
       "count": 10,
-      "lastSuccessAt": "2026-12-02T03:34:46.741Z",
+      "lastSuccessAt": "2026-12-03T03:08:26.727Z",
       "status": "fresh",
       "retainedCount": 0
     },
     {
       "sourceId": "fir",
       "ok": true,
-      "checkedAt": "2026-12-02T03:34:46.741Z",
+      "checkedAt": "2026-12-03T03:08:26.727Z",
       "count": 10,
-      "lastSuccessAt": "2026-12-02T03:34:46.741Z",
+      "lastSuccessAt": "2026-12-03T03:08:26.727Z",
       "status": "fresh",
       "retainedCount": 0
     }

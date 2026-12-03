@@ -318,3 +318,15 @@
 @container news (min-width: 820px) {
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+.railShell{margin-top:12px;min-width:0}.railTools{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--rn-text-muted);font-size:13px}.railTools>div{display:flex;gap:6px}.screen .railTools button{border:1px solid var(--rn-border);border-radius:50%;width:44px;height:44px;background:var(--rn-surface);color:var(--rn-text);font-size:20px}.rail{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:10px 2px 16px;scrollbar-width:thin;min-width:0}.rail>.card{scroll-snap-align:start}.rail .card>a{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.rail .card .photo{aspect-ratio:1.9;border-radius:11px 11px 0 0}.rail .articleBody{justify-content:flex-start}.rail .date{margin-top:auto}.lead,.card{display:flex;flex-direction:column}.lead>a,.card>a{height:auto;flex:1}
+.translation{padding:9px 12px;border-top:1px solid var(--rn-border);font-size:12px;color:var(--rn-text-muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.screen .translation button{min-height:40px;padding:4px 0;font-size:12px;color:var(--rn-accent);text-decoration:underline;text-underline-offset:3px}.translation>details{width:100%}.translation>details>summary{min-height:36px;padding:6px 0;cursor:pointer}.translation p{margin:4px 0;line-height:1.6}.translationNote{font-size:13px;line-height:1.7;padding:0 13px 13px;color:var(--rn-text-muted)}.lead .translation{color:var(--news-lead-muted)}.lead .translation button{color:var(--news-lead-accent)}.screen button:focus-visible,.rail:focus-visible{outline:2px solid var(--news-focus);outline-offset:2px}
+:global(html.theme-dark) .screen{--news-lead:#20242b;--news-lead-text:#f3f5f8;--news-lead-muted:#c6ced8;--news-lead-accent:#b9df9c}
+:global(html.theme-dark) .lead{border-color:var(--rn-border)}
+:global(html.theme-rugby) .screen{--news-lead:#1b593d;--news-lead-muted:#d1e6d7}
+@container news (min-width:540px){.rail{grid-auto-columns:46%}}
+@container news (min-width:820px){.rail{grid-auto-columns:32%}}
+@media(prefers-reduced-motion:reduce){.screen *{scroll-behavior:auto!important;transition:none!important}}
+
+/* Keep absolute screen-reader labels inside their scrolling article. */
+.lead,.card{position:relative}

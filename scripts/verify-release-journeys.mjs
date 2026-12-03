@@ -10,7 +10,7 @@ for(const width of [1440,390,320]){
  await context.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
  await context.addInitScript(()=>{localStorage.setItem('lang','es');localStorage.setItem('tz','America/Argentina/Buenos_Aires');localStorage.setItem('rn:analytics-consent','denied');});
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
- const ids=async()=>await page.locator('article[id^="match-"]').evaluateAll(rows=>rows.map(r=>r.id).sort());
+ const ids=async()=>await page.locator('section[aria-label="Agenda"] article[id^="match-"]').evaluateAll(rows=>rows.map(r=>r.id).sort());
  await page.goto(base+'/?date=2026-10-17',{waitUntil:'networkidle'});const rootIds=await ids();assert.ok(rootIds.length>0);
  const rootCanonical=await page.locator('link[rel="canonical"]').getAttribute('href');assert.equal(rootCanonical,'https://rugby-now.com');
  await page.locator('[data-fixture-filters] > summary').click();
@@ -18,8 +18,8 @@ for(const width of [1440,390,320]){
  const search=page.getByRole('searchbox');await search.fill('Toulouse');
  const next=page.getByRole('button',{name:'Día siguiente',exact:true});await next.click();
  assert.equal(await search.inputValue(),'Toulouse');assert.equal(new URL(page.url()).searchParams.get('date'),'2026-10-18');
- await page.goto(base+'/agenda?date=2026-10-17',{waitUntil:'networkidle'});assert.deepEqual(await ids(),rootIds,'home and agenda must retain the same full list');
- assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),rootCanonical);
+ await page.goto(base+'/agenda?date=2026-10-17',{waitUntil:'networkidle'});assert.deepEqual(await ids(),rootIds,'home and calendar retain the exact selected-day fixtures; complete future IDs are checked by verify-simplicity');
+ assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://rugby-now.com/agenda');
  const tv=page.locator('article details summary:visible').first();await tv.click();
  assert.ok(await page.locator('article details[open] a').count()>0,'TV panel preserves actionable links and evidence');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);

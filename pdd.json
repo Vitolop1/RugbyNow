@@ -13,7 +13,8 @@
       "prompts/fixture-overview.prompt.md": "node --import tsx scripts/pdd-fixture-timeline.mjs screen",
       "prompts/rugby-ball.prompt.md": "node --import tsx scripts/pdd-fixture-timeline.mjs ball",
       "prompts/agenda-context.prompt.md": "node --import tsx scripts/pdd-agenda-context.mjs",
-      "prompts/news-editorial.prompt.md": "node --import tsx --test --test-reporter=dot"
+      "prompts/news-editorial.prompt.md": "node --import tsx --test --test-reporter=dot",
+      "prompts/simplicity.prompt.md": "node --import tsx --test --test-reporter=dot"
     }
   },
   "verify": {

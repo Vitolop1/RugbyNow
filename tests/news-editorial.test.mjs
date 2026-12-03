@@ -91,6 +91,7 @@ async function visit({ width, lang, theme }, exercise) {
     const response = await page.goto(`${base}/news`);
     assert.equal(response.status(), 200);
     await page.getByRole("heading", { level: 1, name: new RegExp(languages[lang].title) }).waitFor();
+    await page.locator("[data-news-ready=true]").waitFor();
     await page.waitForFunction(theme => document.documentElement.classList.contains(`theme-${theme}`), theme);
     await exercise(page, external);
     assert.deepEqual(errors, []);

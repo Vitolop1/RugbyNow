@@ -9,13 +9,18 @@ export function getLnrCalendarData(competitionSlug:string,observations:Observati
  const calendar=(competitionSlug==="fr-top14"?top14Stored:stored) as ProD2Calendar;
  const season=snapshot.seasons.find(s=>s.name===calendar.season&&snapshot.competitions.some(c=>c.id===s.competition_id&&c.slug===competitionSlug));
  const teams=new Map(snapshot.teams.map(t=>[t.slug,t]));
+ // Preserve Array.find's first-row precedence while resolving the calendar in linear work.
+ const fixturesByPair=new Map<string,(typeof snapshot.matches)[number]>();
+ for(const row of snapshot.matches){const key=`${row.season_id}|${row.home_team_id}|${row.away_team_id}`;if(!fixturesByPair.has(key))fixturesByPair.set(key,row);}
+ const observedById=new Map<number,Observation>();
+ for(const row of observations){const id=row.id;if(!observedById.has(id))observedById.set(id,row);}
  const pending:PendingProD2Fixture[]=[];
  const matches=calendar.fixtures.flatMap(m=>{
   const home=teams.get(m.homeSlug),away=teams.get(m.awaySlug);if(!home||!away)throw Error("Official calendar team identity missing");
-  const existing=snapshot.matches.find(r=>r.season_id===season?.id&&r.home_team_id===home.id&&r.away_team_id===away.id);
+  const existing=fixturesByPair.get(`${season?.id}|${home.id}|${away.id}`);
   const id=existing?.id??-((competitionSlug==="fr-top14"?50000000:40000000)+m.sourceId);
   if(!m.date){pending.push({...m,id,competitionSlug});return [];}
-  const observed=observations.find(r=>r.id===id)||existing;
+  const observed=observedById.get(id)||existing;
   return [{id,match_date:m.startsAt?.slice(0,10)||m.date,kickoff_time:m.startsAt?.slice(11,19)||(observed?.status==="FT"&&existing?.match_date===m.date?existing.kickoff_time:null),status:(observed?.status||"NS") as "NS"|"LIVE"|"HT"|"FT"|"CANC",minute:observed?.minute??null,home_score:observed?.home_score??null,away_score:observed?.away_score??null,
    home_team:home,away_team:away,round:m.round,venue:existing?.venue??null,source_url:observed?.source_url||m.sourceUrl,updated_at:observed?.updated_at||calendar.checkedAt}];
  });

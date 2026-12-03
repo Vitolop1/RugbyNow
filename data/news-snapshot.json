@@ -1,6 +1,36 @@
 {
-  "generatedAt": "2026-12-03T03:08:26.727Z",
+  "generatedAt": "2026-12-03T05:16:43.331Z",
   "items": [
+    {
+      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/willie-rassie-knows-hes/",
+      "title": "Willie: Rassie knows what he&#8217;s doing",
+      "href": "https://www.sarugbymag.co.za/willie-rassie-knows-hes/",
+      "publishedAt": "2026-12-03T05:02:55.000Z",
+      "sourceId": "sa-rugby-mag",
+      "sourceName": "SA Rugby Magazine",
+      "language": "en",
+      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/11/TL_2649401-e1795193656925.jpg"
+    },
+    {
+      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/03/top-14-la-ferme-intention-de-tout-mettre-en-oeuvre-pour-aider-ce-club-apres-le-depart-de-xavier-sadourny-christophe-laussucq-a-pris-ses-marques-13683073.php",
+      "title": "Top 14 - \"La ferme intention de tout mettre en œuvre pour aider ce club\" : après le départ de Xavier Sadourny, Christophe Laussucq a pris ses marques",
+      "href": "https://www.rugbyrama.fr/2026/12/03/top-14-la-ferme-intention-de-tout-mettre-en-oeuvre-pour-aider-ce-club-apres-le-depart-de-xavier-sadourny-christophe-laussucq-a-pris-ses-marques-13683073.php",
+      "publishedAt": "2026-12-03T05:01:05.000Z",
+      "sourceId": "rugbyrama",
+      "sourceName": "Rugbyrama",
+      "language": "fr",
+      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b1058cd006341d26e0eb8dc/standard/image.jpg?v=12"
+    },
+    {
+      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/watch-new-angle-on-dupont-controversy/",
+      "title": "Watch: New angle on Dupont controversy",
+      "href": "https://www.sarugbymag.co.za/watch-new-angle-on-dupont-controversy/",
+      "publishedAt": "2026-12-03T04:48:09.000Z",
+      "sourceId": "sa-rugby-mag",
+      "sourceName": "SA Rugby Magazine",
+      "language": "en",
+      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/12/Antoine-Dupont-crying-gesture-e1796273218726.jpg"
+    },
     {
       "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/02/france-afrique-du-sud-son-pire-match-sous-le-maillot-des-springboks-lancien-selectionneur-sud-africain-nick-mallett-pas-tendre-avec-la-performance-de-13682152.php",
       "title": "France - Afrique du Sud - \"Son pire match sous le maillot des Springboks\" : l&#039;ancien sélectionneur sud-africain Nick Mallett pas tendre avec la performance de Manie Libbok face aux Bleus",
@@ -242,16 +272,6 @@
       "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/08af/live/4cded540-ee37-11f1-83a2-e1dbe21ba024.jpg"
     },
     {
-      "id": "rugbyrama:https://www.rugbyrama.fr/2026/12/02/rugby-a-7-entretien-on-est-revanchards-le-debut-de-saison-a-dubai-les-jeux-olympiques-louis-bielle-biarrey-enahemo-artaud-se-livre-13680462.php",
-      "title": "Rugby à 7 - Entretien. \"On est revanchards\" : le début de saison à Dubaï, les Jeux Olympiques, Louis Bielle-Biarrey, Enahemo Artaud se livre",
-      "href": "https://www.rugbyrama.fr/2026/12/02/rugby-a-7-entretien-on-est-revanchards-le-debut-de-saison-a-dubai-les-jeux-olympiques-louis-bielle-biarrey-enahemo-artaud-se-livre-13680462.php",
-      "publishedAt": "2026-12-02T10:02:03.000Z",
-      "sourceId": "rugbyrama",
-      "sourceName": "Rugbyrama",
-      "language": "fr",
-      "image": "https://images.rugbyrama.fr/api/v1/images/view/6b0ea5257b50911d0e05697c/standard/image.jpg?v=8"
-    },
-    {
       "id": "sa-rugby-mag:https://www.sarugbymag.co.za/horn-relishes-ellis-park-return/",
       "title": "Horn relishes Ellis Park return",
       "href": "https://www.sarugbymag.co.za/horn-relishes-ellis-park-return/",
@@ -290,26 +310,6 @@
       "sourceName": "SA Rugby Magazine",
       "language": "en",
       "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/12/2307392840-e1796194234792.jpg"
-    },
-    {
-      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/butch-i-love-watching-yaqeen-play/",
-      "title": "Butch: I love watching Yaqeen play",
-      "href": "https://www.sarugbymag.co.za/butch-i-love-watching-yaqeen-play/",
-      "publishedAt": "2026-12-02T06:35:28.000Z",
-      "sourceId": "sa-rugby-mag",
-      "sourceName": "SA Rugby Magazine",
-      "language": "en",
-      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/11/Yaqeen-Ahmed-31-October-2026-Grant-Pitcher-Gallo-Images-e1793525016766.jpg"
-    },
-    {
-      "id": "sa-rugby-mag:https://www.sarugbymag.co.za/win-pair-cat-footwear/",
-      "title": "Win a pair of Cat footwear",
-      "href": "https://www.sarugbymag.co.za/win-pair-cat-footwear/",
-      "publishedAt": "2026-12-02T05:48:01.000Z",
-      "sourceId": "sa-rugby-mag",
-      "sourceName": "SA Rugby Magazine",
-      "language": "en",
-      "image": "https://www.sarugbymag.co.za/wp-content/uploads/2026/12/RugbyMag_Competition-1280x720-Surge-Hiker-Win.jpg"
     },
     {
       "id": "fir:https://www.federugby.it/addio-a-beppe-vigasio-coach-dello-scudetto-del-brescia-e-consigliere-federale/",
@@ -686,16 +686,16 @@
     {
       "sourceId": "uar",
       "ok": true,
-      "checkedAt": "2026-12-03T03:08:26.727Z",
+      "checkedAt": "2026-12-03T05:16:43.331Z",
       "count": 12,
-      "lastSuccessAt": "2026-12-03T03:08:26.727Z",
+      "lastSuccessAt": "2026-12-03T05:16:43.331Z",
       "status": "fresh",
       "retainedCount": 0
     },
     {
       "sourceId": "espn",
       "ok": false,
-      "checkedAt": "2026-12-03T03:08:26.727Z",
+      "checkedAt": "2026-12-03T05:16:43.331Z",
       "count": 0,
       "lastSuccessAt": "2026-12-01T15:48:25.105Z",
       "status": "fallback",
@@ -704,36 +704,36 @@
     {
       "sourceId": "bbc",
       "ok": true,
-      "checkedAt": "2026-12-03T03:08:26.727Z",
+      "checkedAt": "2026-12-03T05:16:43.331Z",
       "count": 12,
-      "lastSuccessAt": "2026-12-03T03:08:26.727Z",
+      "lastSuccessAt": "2026-12-03T05:16:43.331Z",
       "status": "fresh",
       "retainedCount": 0
     },
     {
       "sourceId": "rugbyrama",
       "ok": true,
-      "checkedAt": "2026-12-03T03:08:26.727Z",
+      "checkedAt": "2026-12-03T05:16:43.331Z",
       "count": 12,
-      "lastSuccessAt": "2026-12-03T03:08:26.727Z",
+      "lastSuccessAt": "2026-12-03T05:16:43.331Z",
       "status": "fresh",
       "retainedCount": 0
     },
     {
       "sourceId": "sa-rugby-mag",
       "ok": true,
-      "checkedAt": "2026-12-03T03:08:26.727Z",
+      "checkedAt": "2026-12-03T05:16:43.331Z",
       "count": 10,
-      "lastSuccessAt": "2026-12-03T03:08:26.727Z",
+      "lastSuccessAt": "2026-12-03T05:16:43.331Z",
       "status": "fresh",
       "retainedCount": 0
     },
     {
       "sourceId": "fir",
       "ok": true,
-      "checkedAt": "2026-12-03T03:08:26.727Z",
+      "checkedAt": "2026-12-03T05:16:43.331Z",
       "count": 10,
-      "lastSuccessAt": "2026-12-03T03:08:26.727Z",
+      "lastSuccessAt": "2026-12-03T05:16:43.331Z",
       "status": "fresh",
       "retainedCount": 0
     }

@@ -1,0 +1,47 @@
+{
+  "sourceCommit": "491485f9e4aa2c4a0765b4360c5b8df1fe8e5c67",
+  "sourceTreeUnchangedAfterChecks": true,
+  "nativeTests": {
+    "passed": 230,
+    "failed": 0
+  },
+  "typecheck": 0,
+  "pddStories": {
+    "previousUnchangedStories": 12,
+    "newsEditorial": 0,
+    "simplicityNavigation": 0,
+    "target": "code",
+    "aiCalls": 0
+  },
+  "browserRuntime": 0,
+  "fullCloudflareBuild": 0,
+  "simplicityMatrix": {
+    "combinations": 36,
+    "widths": [
+      1440,
+      390,
+      320
+    ],
+    "languages": [
+      "es",
+      "en",
+      "fr",
+      "it"
+    ],
+    "themes": [
+      "light",
+      "dark",
+      "rugby"
+    ]
+  },
+  "independentFreshVerifier": "passed mutation RED exact restore GREEN",
+  "blindReviewer": "approved",
+  "pddProve": {
+    "exit": 3,
+    "status": "Not proved",
+    "reason": "verification-script bootstrap trust; direct complete runtime passed"
+  },
+  "nativeTranslatorEngine": "not verified; browser-only double proves wiring",
+  "production": "pending",
+  "noPaidServices": true
+}

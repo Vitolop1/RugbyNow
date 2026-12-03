@@ -25,7 +25,7 @@ scripts/verify-simplicity.mjs on an owned server verifies / versus /agenda headi
 {
   "kind": "partial",
   "status": "draft",
-  "prose_sha256": "2acf5a70f3fd9d66abd705dbf3990ad9228edcbba42b2513abc0fba8586abf99",
+  "prose_sha256": "1cef6823581790f95f0f0cba958af88bb4b24a952694d2def026de12f3f6132a",
   "limits": { "max_steps": 1, "max_model_calls": 1 },
   "entries": [
     {
@@ -65,3 +65,5 @@ scripts/verify-simplicity.mjs on an owned server verifies / versus /agenda headi
 The real browser journey also installs a browser-only Translator whose availability never settles: after6200ms the original headline is unchanged,the localized unavailable status appears and the same control is enabled again. This extends AC4 without reducing any previous checks.
 
 Expose data-disclosure-ready=true only after the current identity preference and optional hash reveal are committed. This is a key-bound readiness marker, initially false in server HTML; does not change the open-by-default no-JS contract. Browser oracles wait for actual preference readiness after reload rather than assuming networkidle proves client hydration. The real-host Story runner preserves its child stdout/stderr privately for diagnosis without rerunning successful checks.
+
+Deep-link discovery must survive the parent moving a future fixture into the selected day after hydration. Subscribe to browser preference/hash snapshots with server-open defaults; mark readiness only with the current client preference snapshot. Observe the containing group for a late arriving exact hash target and stop observing once revealed or on cleanup. Reveal is temporary, never a storage write; a deliberate later close remains respected. No timer polling or global DOM observer.

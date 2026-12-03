@@ -25,7 +25,7 @@ scripts/verify-simplicity.mjs on an owned server verifies / versus /agenda headi
 {
   "kind": "partial",
   "status": "draft",
-  "prose_sha256": "c4371f1413df3bb00d4f65fdd221a893433d15f00876c6c8553e59fd72724ec7",
+  "prose_sha256": "85ad576955f2a9260b61336927e8ea1bfa90fd3836788ba15871f52cb3e38877",
   "limits": { "max_steps": 1, "max_model_calls": 1 },
   "entries": [
     {
@@ -67,3 +67,5 @@ The real browser journey also installs a browser-only Translator whose availabil
 Expose data-disclosure-ready=true when the current identity client preference snapshot is rendered. Hash-target discovery can complete later as the parent selects the event day; consumers testing deep links must wait for target visibility separately. This is a key-bound readiness marker, initially false in server HTML; does not change the open-by-default no-JS contract. Browser oracles wait for actual preference readiness after reload rather than assuming networkidle proves client hydration. The real-host Story runner preserves its child stdout/stderr privately for diagnosis without rerunning successful checks.
 
 Deep-link discovery must survive the parent moving a future fixture into the selected day after hydration. Subscribe to browser preference/hash snapshots with server-open defaults; mark readiness only with the current client preference snapshot. Observe the containing group for a late arriving exact hash target and stop observing once revealed or on cleanup. Reveal is temporary, never a storage write; a deliberate later close remains respected. No timer polling or global DOM observer.
+
+Deep-link browser assertions first wait until the referenced future fixture has moved out of the upcoming preview into the selected day, then require its visibility and unchanged collapsed storage. A briefly visible preview copy cannot stand in for the final selected-day fixture.

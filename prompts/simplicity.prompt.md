@@ -25,7 +25,7 @@ scripts/verify-simplicity.mjs on an owned server verifies / versus /agenda headi
 {
   "kind": "partial",
   "status": "draft",
-  "prose_sha256": "9e2f22b6fc8c4d720bb3c76164f4990e62ad2bb990c2db6ab6e1266069806433",
+  "prose_sha256": "761cffdd707c4a0b1fe250ff46f7c9715776cfa67874cffffec862651071143f",
   "limits": { "max_steps": 1, "max_model_calls": 1 },
   "entries": [
     {

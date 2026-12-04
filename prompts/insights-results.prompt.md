@@ -31,7 +31,7 @@ Native tests exercise the real current snapshot and finite input worlds through 
 {
   "kind": "partial",
   "status": "draft",
-  "prose_sha256": "067f3e1fe01f13864176b134e4deb9bf37994997da3627fe7c50fbe9b437fadb",
+  "prose_sha256": "3ea0dc80ee9ebe75a6b7de037674e73a4094972eb43fd684ddb3074e22810eb7",
   "limits": {
     "max_steps": 6,
     "max_model_calls": 1

@@ -26,7 +26,7 @@ Native code receipts cover admission and primary production rendering with snaps
 {
   "kind": "partial",
   "status": "draft",
-  "prose_sha256": "aef781332de58bb33aad8a49ca82394496e96c1c71d051237f918156b0c32030",
+  "prose_sha256": "e0bf9320396086ace0f0c38b0f018dc2a24b5e895122a1bc98e35795e200153e",
   "limits": {
     "max_steps": 6,
     "max_model_calls": 1

@@ -120,6 +120,7 @@ try {
     'verify-smart-highlights.mjs',
     'verify-simplicity.mjs',
     'verify-match-center.mjs',
+    'verify-sevens-calendar.mjs',
   ]) {
     serverExit.throwIfAborted();
     await processes.run(process.execPath, ['scripts/' + name], { env });

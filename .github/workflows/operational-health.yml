@@ -1,6 +1,8 @@
 name: Operational health (read only)
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '37 */4 * * *'
 permissions:
   contents: read
   actions: read
@@ -23,9 +25,19 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: npm run audit:health -- --strict
       - name: Preserve diagnostics including failed probes
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: operational-health
           path: logs/operational-health/
           retention-days: 14
+      - name: Summarize independent monitoring
+        if: always()
+        shell: python
+        run: |
+          import pathlib, os
+          reports = sorted(pathlib.Path('logs/operational-health').glob('*.json'))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+              out.write('## Independent read-only health checks\n')
+              for report in reports[-3:]:
+                  out.write('```json\n' + report.read_text()[:30000] + '\n```\n')

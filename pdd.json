@@ -15,7 +15,9 @@
       "prompts/agenda-context.prompt.md": "node --import tsx scripts/pdd-agenda-context.mjs",
       "prompts/news-editorial.prompt.md": "node --import tsx --test --test-reporter=dot",
       "prompts/simplicity.prompt.md": "node --import tsx --test --test-reporter=dot",
-      "prompts/match-center.prompt.md": "node --import tsx --test --test-reporter=dot"
+      "prompts/match-center.prompt.md": "node --import tsx --test --test-reporter=dot",
+      "prompts/sevens-calendar.prompt.md": "node --import tsx --test --test-reporter=dot",
+      "prompts/autopilot-discovery.prompt.md": "node --import tsx --test --test-reporter=dot"
     }
   },
   "verify": {
@@ -116,6 +118,18 @@
         "run": "python3 scripts/autopilot/test_quota_policy.py && python3 scripts/autopilot/test_opportunities.py && python3 scripts/autopilot/test_progress.py && python3 scripts/autopilot/opportunities.py && python3 scripts/autopilot/progress.py",
         "needs": [],
         "scope": "integration"
+      },
+      {
+        "id": "autopilot-discovery-native",
+        "name": "Deterministic discovery, queue and publisher native boundaries",
+        "when": [
+          "scripts/autopilot/**",
+          "prompts/autopilot-discovery.prompt.md",
+          "user_stories/autopilot-discovery.md",
+          ".github/workflows/competition-discovery.yml"
+        ],
+        "run": "node --import tsx --test tests/autopilotDiscovery.test.ts",
+        "needs": []
       }
     ]
   },

@@ -1,0 +1,34 @@
+# Prompt: prompts/autopilot-discovery.prompt.md
+name: Verified competition discovery
+on:
+  schedule:
+    - cron: '13 7 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: rugbynow-competition-discovery
+  cancel-in-progress: false
+jobs:
+  discover:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify deterministic discovery and dispatch rules
+        run: python3 -m unittest discover -s scripts/autopilot -p 'test_*.py'
+      - name: Compare authorised calendars and publish bounded tasks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/autopilot/opportunities.py --apply --repo-root . --report "$RUNNER_TEMP/discovery.json"
+      - name: Preserve the bounded report in the run summary
+        if: always()
+        shell: python
+        run: |
+          import os, pathlib
+          report = pathlib.Path(os.environ['RUNNER_TEMP']) / 'discovery.json'
+          text = report.read_text() if report.exists() else 'No report produced; inspect the failed step.'
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('## Verified competition discovery\n```json\n' + text[:100000] + '\n```\n')

@@ -58,7 +58,7 @@ Una tarea de IA simultánea, una reparación por entrega, treinta minutos por et
 
 Solo se permite autenticación ChatGPT y cuota incluida. El wrapper rechaza API keys, créditos adicionales, saldo distinto de cero o estado desconocido. Revisa la cuota antes de cada etapa y cada treinta segundos durante la ejecución; al llegar al 95% detiene únicamente su proceso y pausa hasta renovación. No compra créditos, no usa resets ni cuentas alternativas. PDD Cloud facturable queda inaccesible mediante un origen loopback sin servicio. El campo max_cost_usd es un límite técnico obligatorio del esquema, no autorización de facturación; nunca sustituye esos bloqueos.
 
-El dispatcher y un lock global impiden IA paralela, incluso para investigación. Tick cada diez minutos; pausas de cuota guardadas en disco, sin repetir llamadas mientras están vigentes. Descubrimiento IA como máximo quincenal; probes, tablero y promoción son deterministas. Métricas de tokens se conservan cuando el proveedor las informa; no equivalen a un costo monetario exacto.
+El dispatcher y un lock global impiden IA paralela, incluso para investigación. Tick cada diez minutos; pausas de cuota guardadas en disco, sin repetir llamadas mientras están vigentes. Investigación IA como máximo semanal, solo cuando no hay otro turno y la cuota lo permite; probes, tablero y descubrimiento diario son deterministas. El único publicador de oportunidades es GitHub Actions; el proceso local solo informa. Métricas de tokens se conservan cuando el proveedor las informa; no equivalen a un costo monetario exacto.
 
 ## Cola y producto
 
@@ -73,3 +73,9 @@ Observe obligatorio. Ningún PR futuro se integra automáticamente; el dueño co
 ## Verificación ejecutable0.1.57
 
 El parser de verify_command no ejecuta shell ni acepta &&. El comando directo ejecuta tests,TypeScript y todos los escenarios contra código. El gate nativo conserva lint/prove obligatorios antes del comando del repositorio. La receta integrada aprovisiona y comprueba su propio navegador/servidor3100:fallan si no están disponibles;no se declaran capacidades inexistentes. Conserva todos los grupos y recorridos anteriores,sin omitir aserciones. El ajuste local documentado del gate0.1.57 selecciona --target code,como exige este proyecto;no usa el intérprete alojado.
+
+## Autopilot 2.0: descubrimiento y recuperación
+
+La prioridad vigente es P0, luego eventos verificados próximos (14 días), prioridad editorial y disponibilidad; nunca el número del issue por sí solo. Revisar dependencias y PR existentes antes del turno. Un checkpoint interrumpido solo se reanuda en su árbol registrado tras validar identidad Git, lease y ausencia de procesos; una segunda interrupción exige revisión. No borrar trabajo ni liberar reservas por inferencia.
+
+Descubrimiento de calendario diario en GitHub Actions, máximo dos nuevas tareas por día UTC con deduplicación entre issues abiertos y cerrados. Solo fuentes y ediciones del catálogo revisado; cambios remotos son pistas pendientes de contraste, no datos deportivos confirmados. No habilitar scraping de organizadores sin derechos. Monitoreo estricto cada cuatro horas, independiente de la PC. El roadmap completo permanece vigente. Ver docs/AUTOPILOT.md y docs/AUTOPILOT-CLOUD.md.

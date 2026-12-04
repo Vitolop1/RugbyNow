@@ -7,7 +7,7 @@ Type=oneshot
 WorkingDirectory=/home/pc/rugbynow
 Environment=PATH=/home/pc/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 Environment=PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64
-ExecStart=/usr/bin/python3 /home/pc/.local/lib/rugbynow-autopilot/opportunities.py --apply --inspect
+ExecStart=/usr/bin/python3 /home/pc/.local/lib/rugbynow-autopilot/opportunities.py --inspect
 TimeoutStartSec=30min
 Nice=10
 CPUQuota=100%

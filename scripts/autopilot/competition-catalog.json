@@ -1,0 +1,301 @@
+{
+  "attribution": "Calendar facts curated from Wikipedia contributors, 2026–27 SVNS (CC BY-SA 4.0); manually cross-checked against World Rugby official announcement 28 July 2026. No article text, images or fixture data copied.",
+  "rights": "World Rugby and HSBC SVNS are manual verification links. Automated access is limited to the approved Wikimedia endpoint with attribution and its reuse terms.",
+  "events": [
+    {
+      "id": "svns-2026-2027-dubai",
+      "competitionSlug": "svns-dubai",
+      "competitionAliases": [],
+      "season": "2026/2027",
+      "seasonAliases": [
+        "2026/2027",
+        "2026/27",
+        "2026-2027",
+        "2026-27"
+      ],
+      "name": "HSBC SVNS Dubai",
+      "city": "Dubai",
+      "country": "AE",
+      "startsOn": "2026-11-28",
+      "endsOn": "2026-11-29",
+      "venue": "The Sevens Stadium",
+      "timeZone": "Asia/Dubai",
+      "phase": "series",
+      "discipline": "rugby-sevens",
+      "genders": [
+        "men",
+        "women"
+      ],
+      "verifiedOn": "2026-12-04",
+      "source": "https://www.world.rugby/news/1045878/hsbc-svns-series-and-world-championship-2027-schedule-confirmed-as-road-to-los-angeles-2028-gathers-pace?lang=es",
+      "licensedCalendarSource": "https://en.wikipedia.org/wiki/2026%E2%80%9327_SVNS",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "svns-2026-2027-cape-town",
+      "competitionSlug": "svns-cape-town",
+      "competitionAliases": [],
+      "season": "2026/2027",
+      "seasonAliases": [
+        "2026/2027",
+        "2026/27",
+        "2026-2027",
+        "2026-27"
+      ],
+      "name": "HSBC SVNS Cape Town",
+      "city": "Cape Town",
+      "country": "ZA",
+      "startsOn": "2026-12-05",
+      "endsOn": "2026-12-06",
+      "venue": "Cape Town Stadium",
+      "timeZone": "Africa/Johannesburg",
+      "phase": "series",
+      "discipline": "rugby-sevens",
+      "genders": [
+        "men",
+        "women"
+      ],
+      "verifiedOn": "2026-12-04",
+      "source": "https://www.world.rugby/news/1045878/hsbc-svns-series-and-world-championship-2027-schedule-confirmed-as-road-to-los-angeles-2028-gathers-pace?lang=es",
+      "licensedCalendarSource": "https://en.wikipedia.org/wiki/2026%E2%80%9327_SVNS",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "svns-2026-2027-singapore",
+      "competitionSlug": "svns-singapore",
+      "competitionAliases": [
+        "svns-singapore"
+      ],
+      "season": "2026/2027",
+      "seasonAliases": [
+        "2026/2027",
+        "2026/27",
+        "2026-2027",
+        "2026-27"
+      ],
+      "name": "HSBC SVNS Singapore",
+      "city": "Singapore",
+      "country": "SG",
+      "startsOn": "2027-01-30",
+      "endsOn": "2027-01-31",
+      "venue": "The Kallang",
+      "timeZone": "Asia/Singapore",
+      "phase": "series",
+      "discipline": "rugby-sevens",
+      "genders": [
+        "men",
+        "women"
+      ],
+      "verifiedOn": "2026-12-04",
+      "source": "https://www.world.rugby/news/1045878/hsbc-svns-series-and-world-championship-2027-schedule-confirmed-as-road-to-los-angeles-2028-gathers-pace?lang=es",
+      "licensedCalendarSource": "https://en.wikipedia.org/wiki/2026%E2%80%9327_SVNS",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "svns-2026-2027-perth",
+      "competitionSlug": "svns-perth",
+      "competitionAliases": [
+        "svns-australia"
+      ],
+      "season": "2026/2027",
+      "seasonAliases": [
+        "2026/2027",
+        "2026/27",
+        "2026-2027",
+        "2026-27"
+      ],
+      "name": "HSBC SVNS Perth",
+      "city": "Perth",
+      "country": "AU",
+      "startsOn": "2027-02-06",
+      "endsOn": "2027-02-07",
+      "venue": "HBF Park",
+      "timeZone": "Australia/Perth",
+      "phase": "series",
+      "discipline": "rugby-sevens",
+      "genders": [
+        "men",
+        "women"
+      ],
+      "verifiedOn": "2026-12-04",
+      "source": "https://www.world.rugby/news/1045878/hsbc-svns-series-and-world-championship-2027-schedule-confirmed-as-road-to-los-angeles-2028-gathers-pace?lang=es",
+      "licensedCalendarSource": "https://en.wikipedia.org/wiki/2026%E2%80%9327_SVNS",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "svns-2026-2027-vancouver",
+      "competitionSlug": "svns-vancouver",
+      "competitionAliases": [],
+      "season": "2026/2027",
+      "seasonAliases": [
+        "2026/2027",
+        "2026/27",
+        "2026-2027",
+        "2026-27"
+      ],
+      "name": "HSBC SVNS Vancouver",
+      "city": "Vancouver",
+      "country": "CA",
+      "startsOn": "2027-03-06",
+      "endsOn": "2027-03-07",
+      "venue": "BC Place",
+      "timeZone": "America/Vancouver",
+      "phase": "series",
+      "discipline": "rugby-sevens",
+      "genders": [
+        "men",
+        "women"
+      ],
+      "verifiedOn": "2026-12-04",
+      "source": "https://www.world.rugby/news/1045878/hsbc-svns-series-and-world-championship-2027-schedule-confirmed-as-road-to-los-angeles-2028-gathers-pace?lang=es",
+      "licensedCalendarSource": "https://en.wikipedia.org/wiki/2026%E2%80%9327_SVNS",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "svns-2026-2027-new-york",
+      "competitionSlug": "svns-new-york",
+      "competitionAliases": [
+        "svns-usa"
+      ],
+      "season": "2026/2027",
+      "seasonAliases": [
+        "2026/2027",
+        "2026/27",
+        "2026-2027",
+        "2026-27"
+      ],
+      "name": "HSBC SVNS New York",
+      "city": "New York",
+      "country": "US",
+      "startsOn": "2027-03-13",
+      "endsOn": "2027-03-14",
+      "venue": "Sports Illustrated Stadium",
+      "timeZone": "America/New_York",
+      "phase": "series",
+      "discipline": "rugby-sevens",
+      "genders": [
+        "men",
+        "women"
+      ],
+      "verifiedOn": "2026-12-04",
+      "source": "https://www.world.rugby/news/1045878/hsbc-svns-series-and-world-championship-2027-schedule-confirmed-as-road-to-los-angeles-2028-gathers-pace?lang=es",
+      "licensedCalendarSource": "https://en.wikipedia.org/wiki/2026%E2%80%9327_SVNS",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "svns-2026-2027-hong-kong",
+      "competitionSlug": "svns-hong-kong",
+      "competitionAliases": [
+        "svns-hong-kong"
+      ],
+      "season": "2026/2027",
+      "seasonAliases": [
+        "2026/2027",
+        "2026/27",
+        "2026-2027",
+        "2026-27"
+      ],
+      "name": "HSBC SVNS Hong Kong",
+      "city": "Hong Kong",
+      "country": "HK",
+      "startsOn": "2027-04-09",
+      "endsOn": "2027-04-11",
+      "venue": "Kai Tak Sports Park",
+      "timeZone": "Asia/Hong_Kong",
+      "phase": "championship",
+      "discipline": "rugby-sevens",
+      "genders": [
+        "men",
+        "women"
+      ],
+      "verifiedOn": "2026-12-04",
+      "source": "https://www.world.rugby/news/1045878/hsbc-svns-series-and-world-championship-2027-schedule-confirmed-as-road-to-los-angeles-2028-gathers-pace?lang=es",
+      "licensedCalendarSource": "https://en.wikipedia.org/wiki/2026%E2%80%9327_SVNS",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "svns-2026-2027-valladolid",
+      "competitionSlug": "svns-valladolid",
+      "competitionAliases": [],
+      "season": "2026/2027",
+      "seasonAliases": [
+        "2026/2027",
+        "2026/27",
+        "2026-2027",
+        "2026-27"
+      ],
+      "name": "HSBC SVNS Valladolid",
+      "city": "Valladolid",
+      "country": "ES",
+      "startsOn": "2027-05-21",
+      "endsOn": "2027-05-23",
+      "venue": "Estadio José Zorrilla",
+      "timeZone": "Europe/Madrid",
+      "phase": "championship",
+      "discipline": "rugby-sevens",
+      "genders": [
+        "men",
+        "women"
+      ],
+      "verifiedOn": "2026-12-04",
+      "source": "https://www.world.rugby/news/1045878/hsbc-svns-series-and-world-championship-2027-schedule-confirmed-as-road-to-los-angeles-2028-gathers-pace?lang=es",
+      "licensedCalendarSource": "https://en.wikipedia.org/wiki/2026%E2%80%9327_SVNS",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "svns-2026-2027-bordeaux",
+      "competitionSlug": "svns-bordeaux",
+      "competitionAliases": [],
+      "season": "2026/2027",
+      "seasonAliases": [
+        "2026/2027",
+        "2026/27",
+        "2026-2027",
+        "2026-27"
+      ],
+      "name": "HSBC SVNS Bordeaux",
+      "city": "Bordeaux",
+      "country": "FR",
+      "startsOn": "2027-05-28",
+      "endsOn": "2027-05-30",
+      "venue": "Stade Atlantique",
+      "timeZone": "Europe/Paris",
+      "phase": "championship",
+      "discipline": "rugby-sevens",
+      "genders": [
+        "men",
+        "women"
+      ],
+      "verifiedOn": "2026-12-04",
+      "source": "https://www.world.rugby/news/1045878/hsbc-svns-series-and-world-championship-2027-schedule-confirmed-as-road-to-los-angeles-2028-gathers-pace?lang=es",
+      "licensedCalendarSource": "https://en.wikipedia.org/wiki/2026%E2%80%9327_SVNS",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "feeds": [
+    {
+      "kind": "mediawiki-svns",
+      "edition": "2026/27",
+      "automatedAllowed": true,
+      "license": "CC-BY-SA-4.0",
+      "terms": "https://www.mediawiki.org/wiki/API:Etiquette"
+    },
+    {
+      "kind": "mediawiki-svns",
+      "edition": "2027/28",
+      "automatedAllowed": true,
+      "license": "CC-BY-SA-4.0",
+      "terms": "https://www.mediawiki.org/wiki/API:Etiquette",
+      "allowNotPublished": true
+    }
+  ]
+}

@@ -21,3 +21,5 @@ Owns `scripts/autopilot/queue_policy.py` and `scripts/autopilot/competition_disc
 None.
 
 The production daily cloud workflow owns deterministic publication, writes no repository content or sports database, runs the same checked Python publisher with only the repository GITHUB_TOKEN, caps issues by complete GitHub UTC-day history and preserves reports in job summaries without extra artifact storage. The local research service never publishes deterministic issues. The existing operational health workflow is independently scheduled, retains strict checks and manual artifact handling. Native scenarios run actual Python regression suites through tests/autopilotDiscovery.test.ts.
+
+Reject duplicate canonical competition/edition aliases and duplicate edition/host identities, even when event IDs differ. Empty competition or season inventory is incomplete, never evidence of missing tournaments. A failed calendar read yields zero proposals and zero writes.

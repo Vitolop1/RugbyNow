@@ -317,7 +317,7 @@ def main():
                     state['lastInspectionAt'] = now.timestamp()
         allowed = {p['url'] for p in probes} | {'https://github.com/'+REPO}
         allowed.update(e['url'] for lead in calendar_leads for e in lead['evidence'])
-        accepted = plan_candidates(candidates, records, allowed, published)
+        accepted = plan_candidates(candidates, records, allowed, published) if calendar['ok'] else []
         report = {'checkedAt': now.isoformat(), 'apply': args.apply, 'probes': probes, 'calendar': calendar,
                   'proposals': accepted, 'publishedToday': published, 'created': []}
         if args.report:

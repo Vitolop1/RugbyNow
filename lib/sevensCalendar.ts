@@ -6,7 +6,7 @@ const day=(value:unknown):value is string=>typeof value==="string"&&/^[0-9]{4}-[
 function safe(value:unknown,host:string){try{const u=new URL(String(value));return u.protocol==="https:"&&u.hostname===host&&!u.username&&!u.password;}catch{return false;}}
 export function verifiedSevensStops(catalog:unknown):SevensStop[]{
  if(!catalog||typeof catalog!=="object"||!Array.isArray((catalog as {events?:unknown}).events))return [];
- const rows=(catalog as {events:unknown[]}).events, ids=new Set<string>(), out:SevensStop[]=[];
+ const rows=(catalog as {events:unknown[]}).events, ids=new Set<string>(), hosts=new Set<string>(), editions=new Set<string>(), out:SevensStop[]=[];
  for(const raw of rows){
   if(!raw||typeof raw!=="object")return [];const row=raw as Record<string,unknown>;
   if(!["id","city","venue","season"].every(k=>typeof row[k]==="string"&&String(row[k]).trim().length>0&&String(row[k]).length<200)
@@ -17,6 +17,10 @@ export function verifiedSevensStops(catalog:unknown):SevensStop[]{
    ||!["series","championship"].includes(String(row.phase))||ids.has(String(row.id)))return [];
   const years=String(row.season).match(/^([0-9]{4})\/([0-9]{4})$/);
   if(!years||Number(years[2])!==Number(years[1])+1||row.startsOn.slice(0,4)<years[1]||row.endsOn.slice(0,4)>years[2])return [];
+  const hostKey=String(row.season)+"|"+String(row.city).trim().toLowerCase();
+  const canonical=[row.competitionSlug,...(Array.isArray(row.competitionAliases)?row.competitionAliases:[])].map(slug=>String(row.season)+"|"+String(slug));
+  if(typeof row.competitionSlug!=="string"||hosts.has(hostKey)||canonical.some(key=>editions.has(key)))return [];
+  hosts.add(hostKey);canonical.forEach(key=>editions.add(key));
   ids.add(String(row.id));out.push({id:String(row.id),city:String(row.city),startsOn:row.startsOn,endsOn:row.endsOn,venue:String(row.venue),season:String(row.season),phase:row.phase as SevensStop["phase"],source:String(row.source),calendarSource:String(row.licensedCalendarSource),licenseUrl:String(row.licenseUrl),verifiedOn:row.verifiedOn});
  }
  return out.sort((a,b)=>a.startsOn.localeCompare(b.startsOn)||a.id.localeCompare(b.id));

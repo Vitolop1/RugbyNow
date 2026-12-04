@@ -135,6 +135,8 @@ def index_inventory(inventory, today):
         rows = inventory[kind]
         if not isinstance(rows, list) or len({r['id'] for r in rows}) != len(rows):
             raise ValueError(f'Duplicate or invalid inventory {kind}')
+    if not inventory['competitions'] or not inventory['seasons']:
+        raise ValueError('Inventory competitions or seasons are empty; completeness is unknown')
     competitions = {c['slug']: c['id'] for c in inventory['competitions']}
     if len(competitions) != len(inventory['competitions']):
         raise ValueError('Duplicate inventory competition slug')
@@ -192,6 +194,7 @@ def audit(catalog, inventory, today, *, offline=False, fetch=fetch_json):
     reviewed = {}
     reports = []
     event_ids = set()
+    canonical_editions = set()
     for event in events:
         source = urlsplit(event['source'])
         if (source.scheme != 'https' or source.netloc not in OFFICIAL_HOSTS
@@ -199,6 +202,11 @@ def audit(catalog, inventory, today, *, offline=False, fetch=fetch_json):
                 or event['id'] in event_ids):
             raise ValueError('Reviewed event identity or official source is invalid')
         event_ids.add(event['id'])
+        identities = {(slug, normalize_edition(event['season'])) for slug in
+                      [event['competitionSlug'], *event.get('competitionAliases', [])]}
+        if canonical_editions & identities:
+            raise ValueError('Reviewed catalog contains duplicate canonical competition edition')
+        canonical_editions.update(identities)
         start, end = date.fromisoformat(event['startsOn']), date.fromisoformat(event['endsOn'])
         if end < start:
             raise ValueError('Reviewed event end precedes the start')

@@ -14,6 +14,7 @@ test("nine confirmed 2026/2027 venues retain all civil dates, source attribution
 test("bounded corrupt catalogue worlds fail closed and leave inputs unchanged",()=>{
  for(const change of[{startsOn:"2026-02-30"},{endsOn:"2026-01-01"},{source:"javascript:alert(1)"},{source:"https://www.world.rugby@evil.invalid/news"},{season:"2026"},{season:"2026/2028"},{genders:["men"]},{discipline:"rugby-union"},{license:"unknown"},{licensedCalendarSource:"https://evil.invalid"}]){const bad={...catalog,events:[{...catalog.events[1],...change}]};const before=JSON.stringify(bad);assert.deepEqual(verifiedSevensStops(bad),[]);assert.equal(JSON.stringify(bad),before);}
  assert.deepEqual(verifiedSevensStops({events:[catalog.events[1],catalog.events[1]]}),[]);
+ assert.deepEqual(verifiedSevensStops({events:[catalog.events[1],{...catalog.events[1],id:"alternate-id"}]}),[]);
 });
 test("actual SSR component covers four languages, accessible disclosure, search and honest coverage",()=>{
  const stops=verifiedSevensStops(catalog);for(const lang of["es","en","fr","it"]as const){const html=renderToStaticMarkup(React.createElement(SevensCalendar,{stops,lang,today:"2026-12-04"}));assert.ok(html.includes(SEVENS_COPY[lang].title));assert.ok(html.includes(SEVENS_COPY[lang].note));assert.equal((html.match(/data-sevens-stop=/g)||[]).length,9);assert.ok(html.includes("<details"));assert.ok(html.includes("CC BY-SA 4.0"));assert.ok(!html.includes("match-"));assert.ok(html.includes("2026-12-05"));}

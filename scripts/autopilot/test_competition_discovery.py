@@ -87,7 +87,7 @@ class DiscoveryTests(unittest.TestCase):
             catalog = Path(folder) / "catalog.json"
             inventory = Path(folder) / "inventory.json"
             catalog.write_text(json.dumps(CATALOG))
-            inventory.write_text(json.dumps({**INVENTORY, "competitions": [], "seasons": [], "matches": []}))
+            inventory.write_text(json.dumps({**INVENTORY, "competitions": [{"id": 90, "slug": "other"}], "seasons": [{"id": 91, "competition_id": 90, "name": "2026/2027"}], "matches": []}))
             command = [sys.executable, str(ROOT / "competition_discovery.py"),
                        "--catalog", str(catalog), "--inventory", str(inventory), "--today", TODAY.isoformat()]
             result = subprocess.run(command, capture_output=True, text=True, check=True)
@@ -100,6 +100,16 @@ class DiscoveryTests(unittest.TestCase):
             self.assertFalse(json.loads(failed.stdout)["ok"])
             self.assertEqual(inventory.read_text(), json.dumps(bad_inventory))
             self.assertNotEqual(before, inventory.read_bytes())
+
+    def test_empty_inventory_and_duplicate_canonical_editions_fail_closed(self):
+        with self.assertRaises(ValueError):
+            audit(CATALOG, {**INVENTORY, "competitions": [], "seasons": [], "matches": []}, TODAY)
+        duplicate = {**EVENT, "id": "different-event", "city": "Different city"}
+        with self.assertRaises(ValueError):
+            audit({"events": [EVENT, duplicate]}, INVENTORY, TODAY)
+        alias = {**duplicate, "competitionSlug": "svns-test", "competitionAliases": []}
+        with self.assertRaises(ValueError):
+            audit({"events": [EVENT, alias]}, INVENTORY, TODAY)
 
     def test_transport_reads_real_http_and_rejects_redirects(self):
         class Handler(BaseHTTPRequestHandler):

@@ -11,3 +11,5 @@ Verify actual SSR output and rules natively, then the real directory in the prod
 ## Dependencies
 
 None.
+
+Reject duplicate edition/host and canonical competition/edition identities even when event IDs differ; return no calendar rather than publishing a partial ambiguous one.

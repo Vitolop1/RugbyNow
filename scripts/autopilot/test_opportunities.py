@@ -1,6 +1,9 @@
 import importlib.util
 from pathlib import Path
 import unittest
+from unittest.mock import patch
+import tempfile, io, json
+from contextlib import redirect_stdout
 
 spec = importlib.util.spec_from_file_location('opportunities',Path(__file__).with_name('opportunities.py'))
 module = importlib.util.module_from_spec(spec)
@@ -9,6 +12,17 @@ spec.loader.exec_module(module)
 class DiscoveryGuards(unittest.TestCase):
     def candidate(self):
         return {'title':'Revisar errores al cargar noticias','summary':'Dos observaciones reproducibles de un fallo al cargar noticias.','fingerprint':'news-load-evidence','priority':'P0','kind':'bug','safeForAutopilot':True,'evidence':[{'url':'https://rugby-now.com/news','observation':'Respuesta 503 repetida en dos observaciones fechadas.'}],'acceptanceCriteria':['La página conserva el contenido disponible.','Los errores de red tienen un estado diferenciado.']}
+
+    def test_failed_calendar_suppresses_proposals_and_all_writes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            home = Path(folder)
+            with patch.object(module.Path, 'home', return_value=home), patch('sys.argv', ['opportunities.py', '--apply', '--repo-root', folder]), patch.object(module, 'list_records', return_value=[]), patch.object(module, 'probe', side_effect=lambda url: {'url': url, 'status': 503}), patch.object(module, 'read_calendar', return_value={'ok': False, 'events': [], 'observations': [], 'errors': ['incomplete source']}), patch.object(module, 'gh') as writer, patch.object(module, 'promote_events') as promote, redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(module.main(), 1)
+                report = json.loads(output.getvalue())
+                self.assertEqual(report['proposals'], [])
+                self.assertEqual(report['created'], [])
+                writer.assert_not_called()
+                promote.assert_not_called()
 
     def test_exact_fingerprint_closed_work_is_not_reopened(self):
         self.assertTrue(module.duplicate(self.candidate(),[{'title':'Otro título','body':'<!-- rugbynow:opportunity:news-load-evidence -->','state':'closed'}]))

@@ -92,7 +92,13 @@
           "app/news/**",
           "prompts/news-editorial.prompt.md",
           "tests/news-editorial.test.mjs",
-          "tests/newsEditorialText.test.ts"
+          "tests/newsEditorialText.test.ts",
+          "app/components/SevensCalendar.tsx",
+          "lib/sevensCalendar.ts",
+          "scripts/verify-sevens-calendar.mjs",
+          "scripts/autopilot/**",
+          ".github/workflows/competition-discovery.yml",
+          ".github/workflows/operational-health.yml"
         ],
         "run": "node scripts/verify-browser-suite.mjs",
         "needs": []

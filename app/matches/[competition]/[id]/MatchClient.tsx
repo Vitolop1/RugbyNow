@@ -1,23 +1,26 @@
 "use client";
 
 import TeamCrest from "@/app/components/TeamCrest";
-import PendingCalendar from "@/app/components/PendingCalendar";
 import type {PendingProD2Fixture} from "@/lib/proD2CalendarData";
 import LiveStatusBadge from "@/app/components/LiveStatusBadge";
 import {sourceStatusLabel,readSourceStatusDetail} from "@/lib/sourceStatusDetail";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useParams } from "next/navigation";
 import PortalShell from "@/app/components/PortalShell";
 import RugbyBall from "@/app/components/RugbyBall";
 import LiveFreshness from "@/app/components/LiveFreshness";
 import {preferNewerReading} from "@/lib/liveRefresh";
 import HeadToHead from "@/app/components/HeadToHead";
-import type { HeadToHeadData } from "@/lib/headToHead";
+import { rugbyDiscipline, type HeadToHeadData } from "@/lib/headToHead";
+import type { MatchCenterFormData } from "@/lib/matchCenterForm";
+import MatchCenterForm from "@/app/components/MatchCenterForm";
+import MatchCenterTabs, { MATCH_CENTER_COPY, type MatchCenterSection } from "@/app/components/MatchCenterTabs";
 import BroadcastCountrySelect from "@/app/components/BroadcastCountrySelect";
 import BroadcasterLogo from "@/app/components/BroadcasterLogo";
 import { useBroadcastCountry, broadcastCountryLabel } from "@/lib/useBroadcastCountry";
-import { getMatchTelevision } from "@/lib/matchBroadcasts";
+import { getMatchCenterBroadcasts } from "@/lib/internationalBroadcasts";
 import { trackProductEvent } from "@/lib/analytics";
 import SuggestedWatchButton from "@/app/components/SuggestedWatchButton";
 import { getLeagueLogo } from "@/lib/assets";
@@ -46,7 +49,6 @@ type StandingRow = {
   difference?:number;
   group?:string;
   pts: number;
-  form?: Array<"W" | "D" | "L">;
 };
 
 type MatchPayload = {
@@ -68,6 +70,7 @@ type MatchPayload = {
     minute: number | null;
     updated_at?: string | null;
     source_url?: string | null;
+    calendarSourceUrl?: string | null;
     home_score: number | null;
     away_score: number | null;
     round: number | null;
@@ -76,11 +79,11 @@ type MatchPayload = {
     away_team: TeamRef | null;
   };
   headToHead?: HeadToHeadData | null;
+  form?: MatchCenterFormData | null;
   standings: StandingRow[];
   standingsSource?: "cache" | "computed" | "curated" | "official" | "unavailable";
   homeStanding: StandingRow | null;
   awayStanding: StandingRow | null;
-  source?: string;
 };
 
 function TeamLogo({ slug, alt, size = 44 }: { slug?: string | null; alt: string; size?: number }) {
@@ -89,7 +92,7 @@ function TeamLogo({ slug, alt, size = 44 }: { slug?: string | null; alt: string;
 
 function LeagueLogo({ slug, alt, size = 24 }: { slug?: string | null; alt: string; size?: number }) {
   return (
-    <img
+    <Image unoptimized
       src={getLeagueLogo(slug)}
       alt={alt}
       width={size}
@@ -101,17 +104,6 @@ function LeagueLogo({ slug, alt, size = 24 }: { slug?: string | null; alt: strin
       }}
     />
   );
-}
-
-function FormPill({ value }: { value: "W" | "D" | "L" }) {
-  const cls =
-    value === "W"
-      ? "bg-green-500/90 text-white"
-      : value === "D"
-        ? "bg-amber-400/90 text-black"
-        : "bg-red-500/90 text-white";
-
-  return <span className={`inline-flex h-6 w-6 items-center justify-center rounded-md text-[11px] font-black ${cls}`}>{value}</span>;
 }
 
 function StatCard({ label, value }: { label: string; value: string | number | null | undefined }) {
@@ -151,217 +143,204 @@ function TeamContextCard({
               </div>
             ) : null}
           </div>
-          {!compact && standing.form?.length ? (
-            <div className="mt-3 flex gap-1.5">
-              {standing.form.map((value, index) => (
-                <FormPill key={`${standing.teamId}-${index}-${value}`} value={value} />
-              ))}
-            </div>
-          ) : null}
         </>
       )}
     </div>
   );
 }
 
+const tvCopy = {
+  es: { pending: "Transmisión por confirmar para este país.", note: "Acceso al canal o plataforma. Puede requerir suscripción.",
+    window: "Día y hora a confirmar", checked: "Verificado", published: "Publicado" },
+  en: { pending: "Broadcast unconfirmed for this country.", note: "Channel or platform link. A subscription may be required.",
+    window: "Day and time TBC", checked: "Checked", published: "Published" },
+  fr: { pending: "Diffusion à confirmer dans ce pays.", note: "Lien vers la chaîne ou plateforme. Abonnement possible.",
+    window: "Jour et horaire à confirmer", checked: "Vérifié", published: "Publié" },
+  it: { pending: "Trasmissione da confermare in questo paese.", note: "Link al canale o piattaforma. Potrebbe richiedere un abbonamento.",
+    window: "Giorno e ora da confermare", checked: "Verificato", published: "Pubblicato" },
+};
+
+type PendingPayload = { pendingFixture: PendingProD2Fixture; form?: MatchCenterFormData | null };
+type MatchResponse = MatchPayload | PendingPayload;
+
+function teamHref(slug: string | null | undefined, competition: string) {
+  if (!slug) return null;
+  const discipline = rugbyDiscipline(competition);
+  return `/teams/${slug}${discipline === "rugby-union" ? "" : `?discipline=${discipline}`}`;
+}
+
+function pendingToMatch(payload: PendingPayload): MatchPayload {
+  const pending = payload.pendingFixture;
+  return {
+    competition: { id: 0, name: pending.competitionSlug === "fr-top14" ? "Top 14" : "Pro D2", slug: pending.competitionSlug, region: "France" },
+    season: { id: 0, name: pending.season },
+    match: {
+      id: pending.id, match_date: pending.windowFrom, kickoff_time: null, status: "NS", minute: null,
+      home_score: null, away_score: null, round: pending.round,
+      home_team: { id: 0, name: pending.home, slug: pending.homeSlug },
+      away_team: { id: 0, name: pending.away, slug: pending.awaySlug },
+    },
+    standings: [], homeStanding: null, awayStanding: null, form: payload.form,
+  };
+}
+
 export default function MatchClient() {
   const params = useParams<{ competition: string; id: string }>();
   const competitionSlug = params?.competition ?? "";
   const matchId = params?.id ?? "";
+  return <MatchScreen key={`${competitionSlug}/${matchId}`} competitionSlug={competitionSlug} matchId={matchId}/>;
+}
+
+function MatchScreen({ competitionSlug, matchId }: { competitionSlug: string; matchId: string }) {
   const { lang, timeZone } = usePrefs();
   const tr = (key: string) => t(lang, key);
-  const {country:tvCountry,setCountry:setTvCountry}=useBroadcastCountry(competitionSlug==="fr-pro-d2"?"FR":"AR");
-  const [pending,setPending]=useState<PendingProD2Fixture|null>(null);
-  const [data, setData] = useState<MatchPayload | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const copy = MATCH_CENTER_COPY[lang];
+  const tv = tvCopy[lang];
+  const { country: tvCountry, setCountry: setTvCountry } = useBroadcastCountry(
+    competitionSlug === "fr-pro-d2" || competitionSlug === "fr-top14" ? "FR" : "AR",
+  );
+  const [payload, setPayload] = useState<MatchResponse | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const controller=new AbortController();let timer:ReturnType<typeof setTimeout>;
-    const load=async(initial=false)=>{
-      if(initial){setPending(null);setData(null);setLoading(true);setError("");}
-      let delay=60000;
-      try{
-        const response=await fetch(`/api/matches/${matchId}?competition=${encodeURIComponent(competitionSlug)}`,{cache:"no-store",signal:controller.signal});
-        const payload=await response.json();
-        if(!response.ok)throw new Error(payload.error || t(lang,"unknownMatchError"));
-        if(controller.signal.aborted)return;
-        if(payload.pendingFixture){setPending(payload.pendingFixture);setData(null);setError("");return;}
-        if(!payload.match)throw new Error(t(lang,"unknownMatchError"));
-        setData(previous=>({...payload,match:preferNewerReading(previous&&previous.match.id===payload.match.id?previous.match:undefined,payload.match as MatchPayload["match"],row=>row.updated_at)} as MatchPayload));setError("");
-        if(payload.match?.status==="LIVE"||payload.match?.status==="HT")delay=15000;
-      }catch(error){
-        if(controller.signal.aborted)return;
-        setError(error instanceof Error?error.message:t(lang,"unknownMatchError"));
-      }finally{
-        if(!controller.signal.aborted){setLoading(false);timer=setTimeout(()=>load(),delay);}
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout>;
+    const load = async () => {
+      let delay = 60000;
+      try {
+        const response = await fetch(`/api/matches/${matchId}?competition=${encodeURIComponent(competitionSlug)}`, {
+          cache: "no-store", signal: controller.signal,
+        });
+        const reading = await response.json();
+        if (!response.ok || (!reading.match && !reading.pendingFixture)) {
+          throw new Error(typeof reading.error === "string" ? reading.error : "");
+        }
+        if (controller.signal.aborted) return;
+        setPayload(previous => ({
+          ...reading,
+          ...(reading.match ? { match: preferNewerReading(
+            previous && "match" in previous && previous.match.id === reading.match.id ? previous.match : undefined,
+            reading.match as MatchPayload["match"], match => match.updated_at,
+          ) } : {}),
+        }));
+        setError(null);
+        if (reading.match?.status === "LIVE" || reading.match?.status === "HT") delay = 15000;
+      } catch (cause) {
+        if (controller.signal.aborted) return;
+        setError(cause instanceof Error ? cause.message : "");
+      } finally {
+        if (!controller.signal.aborted) timer = setTimeout(load, delay);
       }
     };
-    load(true);
-    return()=>{controller.abort();clearTimeout(timer);};
-  },[competitionSlug,matchId,lang]);
+    void load();
+    return () => { controller.abort(); clearTimeout(timer); };
+  }, [competitionSlug, matchId]);
 
-  const kickoffLabel = useMemo(() => {
-    if (!data) return null;
-    return formatKickoffTZ(data.match.match_date, data.match.kickoff_time, timeZone, lang, data.competition.slug) ?? t(lang, "tbd");
-  }, [data, lang, timeZone]);
-
-  const clockLabel = useMemo(() => {
-    if (!data) return "";
-    const sourceLabel=sourceStatusLabel(data.match.source_url,lang);if(sourceLabel)return sourceLabel;
-    return getMatchClockLabel({
-      competitionSlug: data.competition.slug,
-      status: data.match.status,
-      minute: data.match.minute,
-      updatedAt: data.match.updated_at,
-      matchDate: data.match.match_date,
-      kickoffTime: data.match.kickoff_time,
-      homeScore: data.match.home_score,
-      awayScore: data.match.away_score,
-      timeZone,
-      lang,
-    });
-  }, [data, lang, timeZone]);
-
-  const contextLabel = useMemo(() => {
-    if (!data) return "";
-    return getMatchContextLabel({
-      competitionSlug: data.competition.slug,
-      status: data.match.status,
-      minute: data.match.minute,
-      updatedAt: data.match.updated_at,
-      matchDate: data.match.match_date,
-      kickoffTime: data.match.kickoff_time,
-      homeScore: data.match.home_score,
-      awayScore: data.match.away_score,
-      timeZone,
-      lang,
-    });
-  }, [data, lang, timeZone]);
-
-  const startsAt=data?.match.kickoff_time?`${data.match.match_date}T${data.match.kickoff_time.length===5?`${data.match.kickoff_time}:00`:data.match.kickoff_time}Z`:null;
-  const television=data?getMatchTelevision({competitionSlug:data.competition.slug,home:data.match.home_team?.name,away:data.match.away_team?.name,startsAt,country:tvCountry}):null;
-  const tvCopy={es:{pending:"Transmisión por confirmar para este país.",source:"Fuente",note:"Acceso al canal o plataforma. Puede requerir suscripción."},en:{pending:"Broadcast unconfirmed for this country.",source:"Source",note:"Channel or platform link. A subscription may be required."},fr:{pending:"Diffusion à confirmer dans ce pays.",source:"Source",note:"Lien vers la chaîne ou plateforme. Abonnement possible."},it:{pending:"Trasmissione da confermare in questo paese.",source:"Fonte",note:"Link al canale o piattaforma. Potrebbe richiedere un abbonamento."}}[lang];
-  const isCuratedStandings = data?.standingsSource === "curated";
-  const hasListedStandings = data?.standingsSource === "cache" || data?.standingsSource === "official" || isCuratedStandings;
-
-  if(pending)return <PortalShell title={`${pending.home} vs ${pending.away}`} subtitle={`${pending.competitionSlug==="fr-top14"?"Top 14":"Pro D2"} · ${pending.season}`}><PendingCalendar fixtures={[pending]} compact/><p className="rn-notice"><Link href={`/leagues/${pending.competitionSlug}`}>{pending.competitionSlug==="fr-top14"?"Top 14":"Pro D2"} →</Link></p></PortalShell>;
-  return (
-    <PortalShell title={tr("matchDetails")} subtitle={data?`${data.competition.name} · ${data.season.name}`:undefined}>
+  if (!payload) {
+    return <PortalShell title={tr("matchDetails")}>
       <div className="rn-match-detail">
-        {loading ? (
-          <div className="rn-notice" role="status"><RugbyBall spinning/>{tr("loading")}</div>
-        ) : !data ? (
-          <div className="rounded-2xl border border-red-200/30 bg-black/20 p-6 text-white">
-            <div className="font-bold">{tr("matchNotFound")}</div>
-            <div className="mt-2 text-sm text-white/80">{error || tr("unknownMatchError")}</div>
-          </div>
-        ) : (
-          <div className="space-y-4">
-            {error&&<p className="rn-notice" role="status">{error}</p>}
-            <LiveFreshness status={data.match.status} updatedAt={data.match.updated_at}/>
-            <section className="rounded-md border border-white/15 bg-black/20 p-4">
-              <div className="flex flex-wrap items-center gap-3 text-sm text-white/70">
-                <Link href={`/leagues/${data.competition.slug}`} className="flex items-center gap-2 hover:text-emerald-200">
-                  <LeagueLogo slug={data.competition.slug} alt={data.competition.name} />
-                  <span className="font-semibold text-white">{data.competition.name}</span>
-                </Link>
-                <span>•</span>
-                <span>{tr("seasonLabel")}: {data.season.name}</span>
-                {data.match.round != null ? (
-                  <>
-                    <span>•</span>
-                    <span>{tr("round")} {data.match.round}</span>
-                  </>
-                ) : null}
-              </div>
+        {error === null
+          ? <div className="rn-notice" role="status"><RugbyBall spinning/>{tr("loading")}</div>
+          : <div className="rn-notice" role="status"><strong>{tr("matchNotFound")}</strong><p>{error || tr("unknownMatchError")}</p></div>}
+      </div>
+    </PortalShell>;
+  }
 
-              <div className="mt-4 grid gap-3 grid-cols-[1fr_auto_1fr] items-center">
-                <div className="flex items-center gap-2">
-                  <TeamLogo slug={data.match.home_team?.slug} alt={data.match.home_team?.name || tr("teamHomeFallback")} size={32} />
-                  <div className="min-w-0">
-                    <Link href={data.match.home_team?.slug ? `/teams/${data.match.home_team.slug}` : "#"} className="text-sm font-bold text-white hover:text-emerald-200">
-                      {data.match.home_team?.name || tr("teamHomeFallback")}
-                    </Link>
-                    <div className="mt-1 text-sm text-white/65">{hasListedStandings && data.homeStanding ? `#${data.homeStanding.position}  |  PTS ${data.homeStanding.pts}` : data.competition.region || "RugbyNow"}</div>
-                  </div>
-                </div>
+  const pending = "pendingFixture" in payload ? payload.pendingFixture : null;
+  const data = "pendingFixture" in payload ? pendingToMatch(payload) : payload;
+  const match = data.match;
+  const home = match.home_team?.name || tr("teamHomeFallback");
+  const away = match.away_team?.name || tr("teamAwayFallback");
+  const startsAt = match.kickoff_time
+    ? `${match.match_date}T${match.kickoff_time.length === 5 ? `${match.kickoff_time}:00` : match.kickoff_time}Z`
+    : null;
+  const kickoffLabel = formatKickoffTZ(match.match_date, match.kickoff_time, timeZone, lang, data.competition.slug) ?? tr("tbd");
+  const statusInput = { competitionSlug: data.competition.slug, status: match.status, minute: match.minute,
+    updatedAt: match.updated_at, matchDate: match.match_date, kickoffTime: match.kickoff_time,
+    homeScore: match.home_score, awayScore: match.away_score, timeZone, lang };
+  const clockLabel = sourceStatusLabel(match.source_url, lang) || getMatchClockLabel(statusInput);
+  const live = readSourceStatusDetail(match.source_url) || match.status;
+  const contextLabel = getMatchContextLabel(statusInput);
+  const isCuratedStandings = data.standingsSource === "curated";
+  const hasStandings = data.standings.length > 0 && (isCuratedStandings
+    || data.standingsSource === "cache" || data.standingsSource === "official");
+  const hasForm = !!(data.form?.home.length || data.form?.away.length);
+  const hasHistory = !!data.headToHead?.matches.length;
 
-                <div className="rounded-md border border-white/15 bg-white/5 px-3 py-3 text-center">
-                  <div className="text-2xl font-black tracking-tight text-white">
-                    {isScheduledMatchStatus(data.match.status) ? "-" : (data.match.home_score ?? "-")}{" "}
-                    <span className="text-white/50">-</span>{" "}
-                    {isScheduledMatchStatus(data.match.status) ? "-" : (data.match.away_score ?? "-")}
-                  </div>
-                  <div className="mt-2 text-sm font-semibold text-white/80">{["LIVE","HT","extra-time","shootout"].includes(readSourceStatusDetail(data.match.source_url)||data.match.status)?<LiveStatusBadge state={readSourceStatusDetail(data.match.source_url)||data.match.status} label={clockLabel}/>:clockLabel}</div>
-                  <div className="mt-1 text-xs uppercase tracking-[0.16em] text-white/55">{contextLabel}</div>
-                </div>
+  const broadcasts = getMatchCenterBroadcasts({ competitionSlug: data.competition.slug, season: data.season.name,
+    home: match.home_team?.name, away: match.away_team?.name, startsAt, calendarSourceUrl: match.calendarSourceUrl });
+  const eligibleBroadcasts = broadcasts.flatMap(signal =>
+    signal.evidence.filter(evidence => evidence.country === tvCountry).map(evidence => ({ signal, evidence })));
+  const dateFmt = (zone: string) => new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", year: "numeric", timeZone: zone });
+  const dateAt = (day: string) => dateFmt("UTC").format(new Date(`${day}T12:00:00Z`));
+  const watchOptions = <SuggestedWatchButton match={pending ? undefined : { id: match.id, date: match.match_date }}
+    competitionSlug={data.competition.slug} lang={lang}/>;
+  const television = (
+    <section className="rounded-md border border-white/15 bg-black/20 p-4">
+      <h2 className="font-bold text-white">{tr("watchOn")}</h2>
+      <div className="rn-detail-tv">
+        <BroadcastCountrySelect value={tvCountry} onChange={setTvCountry}/>
+        <div className="rn-detail-tv-providers">
+          {eligibleBroadcasts.map(({ signal, evidence }) => (
+            <div key={JSON.stringify([signal.id, evidence])} className="min-w-0 space-y-1 break-words">
+              {evidence.href ? (
+                <a className="flex items-center gap-2 font-bold" href={evidence.href} target="_blank" rel="noopener noreferrer"
+                  onClick={() => trackProductEvent("watch_provider_click", {
+                    match_id: match.id, provider_id: signal.id, link_type: evidence.linkType || "channel",
+                  })}><BroadcasterLogo id={signal.id} name={signal.name}/>{signal.name} ↗</a>
+              ) : <span className="flex items-center gap-2 font-bold"><BroadcasterLogo id={signal.id} name={signal.name}/>{signal.name}</span>}
+              <p>{copy.source} {evidence.sourceUrl
+                ? <a href={evidence.sourceUrl} target="_blank" rel="noopener noreferrer">{evidence.sourceName} ↗</a>
+                : evidence.sourceName} · {evidence.dateKind === "published" ? tv.published : tv.checked} {dateAt(evidence.checkedAt.slice(0, 10))}</p>
+            </div>
+          ))}
+        </div>
+        <p role="status">{eligibleBroadcasts.length ? tv.note : `${tv.pending} ${broadcastCountryLabel(tvCountry, lang)}`}</p>
+      </div>
+      <div className="mt-3">{watchOptions}</div>
+    </section>
+  );
 
-                <div className="flex items-center justify-end gap-2">
-                  <div className="min-w-0 text-right">
-                    <Link href={data.match.away_team?.slug ? `/teams/${data.match.away_team.slug}` : "#"} className="text-sm font-bold text-white hover:text-emerald-200">
-                      {data.match.away_team?.name || tr("teamAwayFallback")}
-                    </Link>
-                    <div className="mt-1 text-sm text-white/65">{hasListedStandings && data.awayStanding ? `#${data.awayStanding.position}  |  PTS ${data.awayStanding.pts}` : data.competition.region || "RugbyNow"}</div>
-                  </div>
-                  <TeamLogo slug={data.match.away_team?.slug} alt={data.match.away_team?.name || tr("teamAwayFallback")} size={32} />
-                </div>
-              </div>
-            </section>
-
-            <section className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-              <StatCard label={tr("date")} value={new Intl.DateTimeFormat(lang,{day:"numeric",month:"short",year:"numeric",timeZone:startsAt?timeZone:"UTC"}).format(new Date(startsAt || `${data.match.match_date}T12:00:00Z`))} />
-              <StatCard label={tr("kickoffLocal")} value={kickoffLabel} />
-              <StatCard label={tr("venue")} value={data.match.venue || tr("tbd")} />
-              <StatCard label={tr("seasonLabel")} value={data.season.name} />
-            </section>
-
-            <section className="rounded-2xl border border-white/15 bg-black/20 p-5 backdrop-blur">
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <h2 className="text-xl font-black text-white">{tr("watchOn")}</h2>
-                  <p className="mt-2 text-sm text-white/75">
-                    {data.match.home_team?.name || tr("teamHomeFallback")} vs {data.match.away_team?.name || tr("teamAwayFallback")}
-                  </p>
-                </div>
-                <SuggestedWatchButton
-                  match={{id:data.match.id,date:data.match.match_date}}
-                  competitionSlug={data.competition.slug}
-                  competitionName={data.competition.name}
-                  home={data.match.home_team?.name}
-                  away={data.match.away_team?.name}
-                  lang={lang}
-                />
-              </div>
-
-              <div className="rn-detail-tv">
-                <BroadcastCountrySelect value={tvCountry} onChange={setTvCountry}/>
-                <span>{broadcastCountryLabel(tvCountry,lang)}</span>
-                {television?.pending&&<strong className="rn-tv-pending">{tvCopy.pending}</strong>}
-                <div className="rn-detail-tv-providers">{television?television.providers.map(provider=>provider.href&&!television.pending?<a key={provider.id} href={provider.href} target="_blank" rel="noopener noreferrer" onClick={()=>trackProductEvent("watch_provider_click",{match_id:data.match.id,provider_id:provider.id,link_type:provider.linkType||"channel"})}><BroadcasterLogo id={provider.id} name={provider.name}/>{provider.name} ↗</a>:<span key={provider.id}><BroadcasterLogo id={provider.id} name={provider.name}/>{provider.name}</span>):<p>{tvCopy.pending}</p>}</div>
-                {television&&<p>{tvCopy.source}: {television.sourceUrl?<a href={television.sourceUrl} target="_blank" rel="noopener noreferrer">{television.sourceName} ↗</a>:television.sourceName}. {tvCopy.note}</p>}
-              </div>
-            </section>
-
-            <HeadToHead data={data.headToHead} lang={lang} timeZone={timeZone}/>
-            <section className="grid gap-4 xl:grid-cols-[0.95fr_1.05fr]">
+  const summary = (
+    <div className="space-y-3">
+      <section className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+        <StatCard label={tr("date")} value={pending ? `${dateAt(pending.windowFrom)} – ${dateAt(pending.windowTo)}`
+          : startsAt ? dateFmt(timeZone).format(new Date(startsAt)) : dateAt(match.match_date)} />
+        <StatCard label={tr("kickoffLocal")} value={pending ? tv.window : kickoffLabel}/>
+        {match.venue ? <StatCard label={tr("venue")} value={match.venue}/> : null}
+      </section>
+      {pending ? <p className="rn-table-source"><a href={pending.sourceUrl} target="_blank" rel="noopener noreferrer">LNR ↗</a></p> : null}
+      {!hasForm || !hasHistory || !hasStandings ? <ul className="rn-notice space-y-1">
+        {!hasForm ? <li>{copy.formEmpty}</li> : null}
+        {!hasHistory ? <li>{copy.historyEmpty}</li> : null}
+        {!hasStandings ? <li>{copy.standingsEmpty}</li> : null}
+      </ul> : null}
+      {!broadcasts.length ? television : null}
+    </div>
+  );
+  const sections: MatchCenterSection[] = [{ id: "summary", label: copy.summary, content: summary }];
+  if (hasForm && data.form) sections.push({ id: "form", label: copy.form, content: <MatchCenterForm
+    data={data.form} home={home} away={away} lang={lang} timeZone={timeZone}/> });
+  if (hasHistory) sections.push({ id: "history", label: copy.history, content: <HeadToHead
+    data={data.headToHead} lang={lang} timeZone={timeZone}/> });
+  if (hasStandings) sections.push({ id: "standings", label: copy.standings, content:             <section className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
               <div className="space-y-4">
                 <div className="rounded-2xl border border-white/15 bg-black/20 p-5 backdrop-blur">
                   <h2 className="text-xl font-black text-white">{tr("matchContext")}</h2>
                   <p className="mt-2 text-sm leading-7 text-white/75">
-                    {hasListedStandings && data.homeStanding && data.awayStanding
+                    {data.homeStanding && data.awayStanding
                       ? `${data.match.home_team?.name} · #${data.homeStanding.position} / ${data.match.away_team?.name} · #${data.awayStanding.position}`
                       : `${data.competition.name} ${data.match.round != null ? `${tr("round")} ${data.match.round}` : ""}`}
                   </p>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     <TeamContextCard
                       label={data.match.home_team?.name || tr("teamHomeFallback")}
-                      standing={hasListedStandings ? data.homeStanding : null}
+                      standing={data.homeStanding}
                       compact={isCuratedStandings}
                     />
                     <TeamContextCard
                       label={data.match.away_team?.name || tr("teamAwayFallback")}
-                      standing={hasListedStandings ? data.awayStanding : null}
+                      standing={data.awayStanding}
                       compact={isCuratedStandings}
                     />
                   </div>
@@ -407,7 +386,7 @@ export default function MatchClient() {
                             <td className="px-4 py-3 text-white/80">{row.position}</td>
                             <td className="px-4 py-3">
                               <Link
-                                href={row.teamSlug ? `/teams/${row.teamSlug}` : "#"}
+                                href={teamHref(row.teamSlug, data.competition.slug) || "#"}
                                 className="inline-flex items-center gap-2 font-semibold text-white hover:text-emerald-200"
                               >
                                 <TeamCrest slug={row.teamSlug} name={row.team}/>{row.team}
@@ -422,9 +401,57 @@ export default function MatchClient() {
                   </table>
                 </div>
               </div>
-            </section>
+            </section> });
+  if (broadcasts.length) sections.push({ id: "tv", label: copy.tv, content: television });
+
+  function team(side: "home" | "away") {
+    const row = side === "home" ? match.home_team : match.away_team;
+    const name = side === "home" ? home : away;
+    const standing = side === "home" ? data.homeStanding : data.awayStanding;
+    const href = teamHref(row?.slug, data.competition.slug);
+    const slug = row?.slug === "argentina" && rugbyDiscipline(data.competition.slug) === "rugby-sevens" ? "argentina-7s" : row?.slug;
+    const crest = <TeamLogo slug={slug} alt={name} size={42}/>;
+    return <div className={`flex min-w-0 items-center gap-2 ${side === "away" ? "justify-end" : ""}`}>
+      {side === "home" ? crest : null}
+      <div className={`min-w-0 break-words ${side === "away" ? "text-right" : ""}`}>
+        {href ? <Link href={href} className="text-sm font-bold text-white">{name}</Link> : <strong className="text-sm">{name}</strong>}
+        {hasStandings && standing ? <div className="mt-1 text-xs text-white/65">#{standing.position} · PTS {standing.pts}</div> : null}
+      </div>
+      {side === "away" ? crest : null}
+    </div>;
+  }
+
+  return (
+    <PortalShell title={tr("matchDetails")}>
+      <div className="rn-match-detail space-y-3">
+        {error !== null ? <p className="rn-notice" role="status">{error || tr("unknownMatchError")}</p> : null}
+        <section data-match-center-fixture className="rounded-md border border-white/15 bg-black/20 p-4">
+          <div className="flex flex-wrap items-center gap-2 text-sm text-white/70">
+            <Link href={`/leagues/${data.competition.slug}`} className="flex items-center gap-2 font-semibold text-white">
+              <LeagueLogo slug={data.competition.slug} alt={data.competition.name}/>
+              {data.competition.name}
+            </Link>
+            <span>· {data.season.name}</span>
+            {match.round != null ? <span>· {tr("round")} {match.round}</span> : null}
           </div>
-        )}
+          <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+            {team("home")}
+            <div className="rounded-md border border-white/15 bg-white/5 px-3 py-3 text-center">
+              <div className="text-2xl font-black tracking-tight text-white" data-match-center-score>
+                {isScheduledMatchStatus(match.status) ? "–" : `${match.home_score ?? "–"} – ${match.away_score ?? "–"}`}
+              </div>
+              <div className="mt-1 text-sm font-semibold text-white/80">
+                {pending ? tv.window : ["LIVE", "HT", "extra-time", "shootout"].includes(live)
+                  ? <LiveStatusBadge state={live} label={clockLabel}/> : clockLabel}
+              </div>
+              {!pending && contextLabel ? <div className="mt-1 text-xs uppercase tracking-[0.16em] text-white/55">{contextLabel}</div> : null}
+            </div>
+            {team("away")}
+          </div>
+          {match.status === "LIVE" || match.status === "HT" ? <div className="mt-2"><LiveFreshness
+            status={match.status} updatedAt={match.updated_at}/></div> : null}
+        </section>
+        <MatchCenterTabs lang={lang} sections={sections}/>
       </div>
     </PortalShell>
   );

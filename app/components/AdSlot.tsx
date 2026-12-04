@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { getAdDeliveryStatus } from "@/lib/advertising";
 
 declare global {
   interface Window {
@@ -59,13 +60,14 @@ export default function AdSlot({
   fallbackTitle,
   fallbackSubtitle,
 }: AdSlotProps) {
+  const siteStatus = getAdDeliveryStatus();
   const pushedRef = useRef(false);
   const isLocalhost =
     typeof window !== "undefined" &&
     (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
 
   useEffect(() => {
-    if (!slot || pushedRef.current) return;
+    if (siteStatus !== "ready" || !slot || pushedRef.current) return;
 
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
@@ -73,7 +75,9 @@ export default function AdSlot({
     } catch {
       // Leave the slot mounted; AdSense can retry after hydration.
     }
-  }, [slot]);
+  }, [slot, siteStatus]);
+
+  if (siteStatus !== "ready") return null;
 
   if (!slot) {
     return (

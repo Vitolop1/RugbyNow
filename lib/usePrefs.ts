@@ -70,12 +70,10 @@ export function usePrefs() {
   }, [lang]);
 
   useEffect(() => {
-    const mountId = window.requestAnimationFrame(() => setMounted(true));
-
     const syncPrefs = () => {
       const savedTZ = readPreference("tz");
       const nextTZ = resolveTZ(savedTZ);
-      if (savedTZ !== undefined && !isValidTimeZone(savedTZ)) {
+      if (savedTZ != null && !isValidTimeZone(savedTZ)) {
         writePreference("tz", nextTZ);
       }
       const nextLang = readLang();
@@ -84,6 +82,7 @@ export function usePrefs() {
       setLang(nextLang);
       setTheme(nextTheme);
       applyTheme(nextTheme);
+      setMounted(true);
     };
 
     const syncId = window.setTimeout(syncPrefs, 0);
@@ -121,7 +120,6 @@ export function usePrefs() {
     window.addEventListener("theme-change", onTheme);
 
     return () => {
-      window.cancelAnimationFrame(mountId);
       window.clearTimeout(syncId);
       window.removeEventListener("storage", onStorage);
       window.removeEventListener("tz-change", onTZ);

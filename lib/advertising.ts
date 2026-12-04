@@ -5,3 +5,9 @@ export const AD_UNITS={
   rail:process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_RAIL||"1910183004",
   leaderboard:process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_BANNER||"6970937995",
 };
+
+// Ownership verification does not grant permission to deliver advertising.
+type AdDeliveryStatus = "not-approved" | "ready";
+export function getAdDeliveryStatus(): AdDeliveryStatus {
+  return "not-approved";
+}

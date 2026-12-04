@@ -7,7 +7,8 @@ import DailyAgendaClient from "./DailyAgendaClient";
 export default async function AgendaPageView({searchParams,fullCalendar=false}:{fullCalendar?:boolean;searchParams:Promise<{date?:string;event?:string}>}) {
   const params = await searchParams;
   const explicitDate = isAgendaDate(params.date);
-  const date = explicitDate ? params.date! : getISODateInTimeZone(new Date(),DEFAULT_TZ);
+  const serverToday = getISODateInTimeZone(new Date(), DEFAULT_TZ);
+  const date = explicitDate ? params.date! : serverToday;
   const initialData = await loadDailyAgenda(date);
-  return <DailyAgendaClient fullCalendar={fullCalendar} key={`${date}:${params.event || ""}`} initialData={initialData} initialDate={date} explicitDate={explicitDate} initialEventId={params.event}/>;
+  return <DailyAgendaClient fullCalendar={fullCalendar} key={`${date}:${params.event || ""}`} initialData={initialData} initialDate={date} serverToday={serverToday} explicitDate={explicitDate} initialEventId={params.event}/>;
 }

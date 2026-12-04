@@ -8,7 +8,7 @@ import ts from "typescript";
 
 // Run the real React placement effect with controlled browser boundaries. The
 // browser smoke check additionally covers DOM layout; no Google request is made.
-function placementHarness() {
+function placementHarness(approval: "ready" | "not-approved" = "ready") {
   const nativeRequire = createRequire(import.meta.url);
   const source = fs.readFileSync(path.resolve("app/components/AdvertisingPlacement.tsx"), "utf8");
   const js = ts.transpileModule(source, {compilerOptions: {module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true}}).outputText;
@@ -37,7 +37,7 @@ function placementHarness() {
       if (id === "react/jsx-runtime") return {jsx: (type: unknown, props: unknown) => ({type, props}), jsxs: (type: unknown, props: unknown) => ({type, props})};
       if (id === "next/link") return () => null;
       if (id === "@/lib/usePrefs") return {usePrefs: () => ({lang: "es"})};
-      if (id === "@/lib/advertising") return {AD_PUBLISHER: "ca-pub-test", AD_UNITS: {rail: "123", leaderboard: "456"}};
+      if (id === "@/lib/advertising") return {getAdDeliveryStatus: () => approval, AD_PUBLISHER: "ca-pub-test", AD_UNITS: {rail: "123", leaderboard: "456"}};
       if (id === "@/lib/analytics") return {trackProductEvent() {}};
       if (id.startsWith("@/")) return nativeRequire(path.resolve(id.slice(2)));
       return nativeRequire(id);
@@ -125,4 +125,16 @@ test("AC4: empty and failed requests collapse; unknown statuses preserve a fille
   failed.show(); assert.equal(failed.pushes(), 1, "a thrown request must not be repeatedly queued"); failed.cleanup();
   const filled = placementHarness(); filled.show(); filled.status("filled"); filled.status("unrecognized"); filled.wait();
   assert.equal(filled.render().props.hidden, false); filled.cleanup();
+});
+
+test("unapproved site never renders inventory or requests a slot even when visible", () => {
+  const placement = placementHarness("not-approved");
+  placement.show();
+  placement.wait();
+  assert.equal(placement.pushes(), 0);
+  assert.equal(placement.pendingTimers(), 0);
+  assert.equal(placement.render().props.hidden, true);
+  assert.equal(placement.render().props["data-delivery"], "not-approved");
+  assert.equal(placement.render().props.children, undefined);
+  placement.cleanup();
 });

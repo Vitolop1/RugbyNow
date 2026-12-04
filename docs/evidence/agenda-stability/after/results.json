@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "report": [
+    {
+      "timezoneId": "America/Argentina/Buenos_Aires",
+      "manualZone": "Pacific/Auckland",
+      "midnight": "2026-12-03T03:00:00Z"
+    },
+    {
+      "timezoneId": "America/New_York",
+      "manualZone": "Pacific/Auckland",
+      "midnight": "2026-12-03T05:00:00Z"
+    },
+    {
+      "timezoneId": "Europe/Paris",
+      "manualZone": "Pacific/Auckland",
+      "midnight": "2026-12-02T23:00:00Z"
+    },
+    {
+      "timezoneId": "Pacific/Auckland",
+      "manualZone": "America/New_York",
+      "midnight": "2026-12-02T11:00:00Z"
+    }
+  ],
+  "groupedDay": "2026-11-27",
+  "legalViewing": true
+}

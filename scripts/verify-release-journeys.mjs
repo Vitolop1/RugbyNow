@@ -14,14 +14,16 @@ for(const width of [1440,390,320]){
  await page.goto(base+'/?date=2026-10-17',{waitUntil:'networkidle'});const rootIds=await ids();assert.ok(rootIds.length>0);
  const rootCanonical=await page.locator('link[rel="canonical"]').getAttribute('href');assert.equal(rootCanonical,'https://rugby-now.com');
  await page.locator('[data-fixture-filters] > summary').click();
- await page.locator('[data-date-navigation] > summary').click();
  const search=page.getByRole('searchbox');await search.fill('Toulouse');
  const next=page.getByRole('button',{name:'Día siguiente',exact:true});await next.click();
  assert.equal(await search.inputValue(),'Toulouse');assert.equal(new URL(page.url()).searchParams.get('date'),'2026-10-18');
  await page.goto(base+'/agenda?date=2026-10-17',{waitUntil:'networkidle'});assert.deepEqual(await ids(),rootIds,'home and calendar retain the exact selected-day fixtures; complete future IDs are checked by verify-simplicity');
  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://rugby-now.com/agenda');
- const tv=page.locator('article details summary:visible').first();await tv.click();
- assert.ok(await page.locator('article details[open] a').count()>0,'TV panel preserves actionable links and evidence');
+ const sic=page.locator('article#match-15889');
+ await sic.locator('details summary').click();
+ await sic.getByText('Disney+',{exact:true}).waitFor();
+ assert.equal(await sic.locator('a[href="https://www.disneyplus.com/"]').count(),1,'the exact SIC match retains its actionable official platform');
+ assert.ok(await sic.getByText(/Norte Rugby/).count(),'the official platform retains its editorial evidence');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  await page.screenshot({path:`${folder}/tv-${width}.png`,animations:'disabled'});
  for(const theme of ['light','dark'])for(const lang of ['es','en','fr','it']){

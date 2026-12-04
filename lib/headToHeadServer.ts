@@ -6,7 +6,7 @@ import { readAllRows } from "./readAllRows";
 type DatabaseHistory = {
   id: number; match_date: string; kickoff_time: string | null; status: string; home_score: number | null; away_score: number | null;
   home_team: HeadToHeadTeam | HeadToHeadTeam[] | null; away_team: HeadToHeadTeam | HeadToHeadTeam[] | null;
-  season: { competition: { name: string; slug: string } | null } | { competition: { name: string; slug: string } | null }[] | null;
+  season: { name: string; competition: { name: string; slug: string } | null } | { name: string; competition: { name: string; slug: string } | null }[] | null;
 };
 
 const unwrap = <T,>(value: T | T[] | null): T | null => Array.isArray(value) ? value[0] ?? null : value;
@@ -26,7 +26,7 @@ export function getSnapshotHeadToHead(reference: HeadToHeadReference) {
     const competition = season ? competitions.get(season.competition_id) : null;
     return { id: row.id, matchDate: row.match_date, kickoffTime: row.kickoff_time, status: row.status,
       homeScore: row.home_score, awayScore: row.away_score, homeTeam: teams.get(row.home_team_id ?? 0) ?? null,
-      awayTeam: teams.get(row.away_team_id ?? 0) ?? null, competition: competition ? { name: competition.name, slug: competition.slug } : null };
+      awayTeam: teams.get(row.away_team_id ?? 0) ?? null, competition: competition ? { name: competition.name, slug: competition.slug, season: season?.name } : null };
   });
   return buildHeadToHead(reference, candidates, "snapshot");
 }
@@ -38,14 +38,17 @@ export async function getDatabaseHeadToHead(client: SupabaseClient, reference: H
     const rows = await readAllRows<DatabaseHistory>((offset, size) => client.from("matches")
       .select(`id,match_date,kickoff_time,status,home_score,away_score,
         home_team:home_team_id(id,name,slug),away_team:away_team_id(id,name,slug),
-        season:season_id(competition:competition_id(name,slug))`)
+        season:season_id(name,competition:competition_id(name,slug))`)
       .or(`and(home_team_id.eq.${home},away_team_id.eq.${away}),and(home_team_id.eq.${away},away_team_id.eq.${home})`)
       .eq("status", "FT").not("home_score", "is", null).not("away_score", "is", null)
       .neq("id", reference.id).lte("match_date", reference.matchDate)
       .order("id", { ascending: true }).range(offset, offset + size - 1) as unknown as PromiseLike<{ data: DatabaseHistory[] | null; error: { message: string } | null }>);
-    const candidates: HeadToHeadCandidate[] = rows.map(row => ({ id: row.id, matchDate: row.match_date,
-      kickoffTime: row.kickoff_time, status: row.status, homeScore: row.home_score, awayScore: row.away_score,
-      homeTeam: unwrap(row.home_team), awayTeam: unwrap(row.away_team), competition: unwrap(row.season)?.competition ?? null }));
+    const candidates: HeadToHeadCandidate[] = rows.map(row => {
+      const season = unwrap(row.season);
+      return { id: row.id, matchDate: row.match_date, kickoffTime: row.kickoff_time, status: row.status,
+        homeScore: row.home_score, awayScore: row.away_score, homeTeam: unwrap(row.home_team), awayTeam: unwrap(row.away_team),
+        competition: season?.competition ? { ...season.competition, season: season.name } : null };
+    });
     return buildHeadToHead(reference, candidates, "supabase");
   } catch {
     return getSnapshotHeadToHead(reference);

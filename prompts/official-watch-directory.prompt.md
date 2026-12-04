@@ -14,7 +14,7 @@ Offer useful links to publishers' own platforms and organizers' own viewing guid
 - R4: Every entry has its original source URL and an explicit UTC `checkedAt` for the editorial review of that source. This timestamp is not a live HTTP check, an event verification time or a guarantee that a destination still responds.
 - R5: Trim and uppercase the optional country input. Return entries for that known country plus international entries, preserving catalogue order. Missing, blank, `other` and unknown countries return only international entries.
 - R6: Return fresh entry objects and country arrays so a consumer cannot mutate the canonical catalogue. Do not perform HTTP requests, geolocation, local storage, analytics or any other side effect.
-- R7: Keep the owner's existing external alternatives unchanged and separate, retaining their "Unverified" labels. Do not promote any directory entry to a confirmed match broadcast.
+- R7: The viewing surface offers only official publishers and match confirmations. Retire the superseded third-party streaming alternatives and their sections. Directory entries remain unverified for any particular match.
 
 ## Public contract
 
@@ -50,7 +50,7 @@ Source pages were reviewed on 1 December 2026 UTC. They establish publisher iden
 
 ## Legacy UI integration
 
-`app/components/OfficialWatchDirectory.tsx` is a small adapter displayed above the pre-existing external alternatives on `/watch`. It uses the existing five-country/other preference without expanding the hook. The selected country displays its regional rows followed by international source rows. "Other countries" displays international sources only.
+`app/components/OfficialWatchDirectory.tsx` is the official directory rendered below the verified match-guide link on `/watch`. It uses the existing five-country/other preference without expanding the hook. The selected country displays its regional rows followed by international source rows. "Other countries" displays international sources only.
 
 Use compact existing `rn-panel`, `rn-directory-row` and source-note styling. Show a clear ES/EN/FR/IT notice that this directory does not confirm a match in the selected country, category labels for platforms versus official guides, and source-review dates beside source links. Source dates describe editorial review only. Links open in a new tab with `noopener noreferrer`. No click tracking is added.
 
@@ -64,4 +64,4 @@ The unverified status text remains legible on its warning background in every th
 
 - Native tests check each country's exact regional ID, international-only fallbacks, stable ordering, no duplicate IDs, safe official URL hosts, dated sources and literal unverified availability.
 - Mutation tests check that returned records/arrays cannot alter subsequent calls.
-- `/watch` is exercised locally in desktop and mobile layouts when browser control is available, including a country change and the separation of the existing unverified external alternatives.
+- `/watch` is exercised locally in desktop and mobile layouts when browser control is available, including a country change and the absence of previously listed unofficial external alternatives.

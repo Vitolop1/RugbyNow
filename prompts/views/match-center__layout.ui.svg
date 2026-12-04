@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240">
+  <title>Match Center</title>
+  <desc>A persistent fixture card, accessible section tabs and the selected panel</desc>
+  <g id="fixture">
+    <rect x="12" y="12" width="576" height="93" rx="6" fill="#123e2d"/>
+    <circle cx="132" cy="70" r="19" fill="#bbdba1"/>
+    <circle cx="468" cy="70" r="19" fill="#bbdba1"/>
+    <text x="300" y="55" text-anchor="middle" fill="#fff">24 – 23</text>
+  </g>
+  <g id="tabs" fill="#173629" font-size="13">
+    <text x="24" y="135">Resumen</text>
+    <text x="123" y="135">Forma</text>
+    <text x="209" y="135">Enfrentamientos</text>
+    <text x="373" y="135">Tabla</text>
+    <text x="466" y="135">TV</text>
+  </g>
+  <rect id="panel" x="12" y="151" width="576" height="76" rx="6" fill="#e3ece6"/>
+</svg>

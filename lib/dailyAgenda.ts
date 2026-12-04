@@ -1,3 +1,4 @@
+import type {RugbyDiscipline} from "./headToHead";
 import type {HighlightFact} from "./matchHighlights";
 import {readSourceStatusDetail} from "./sourceStatusDetail";
 import type { AgendaEvent, AgendaProvider } from "./agenda";
@@ -14,7 +15,7 @@ export type AgendaMatchRow = {
 export type DailyEntry = {
   id: string; matchId?: number; kind: "match" | "show"; date: string; startsAt: string | null;
   home: string; away?: string; homeSlug?: string; awaySlug?: string;
-  competition: string; competitionSlug?: string; season?: string; region: "argentina" | "international";
+  competition: string; competitionSlug?: string; season?: string; discipline?: RugbyDiscipline; region: "argentina" | "international";
   status: string; minute: number | null; homeScore: number | null; awayScore: number | null;
   providers: AgendaProvider[]; transmissionPending: boolean; editorial?: AgendaEvent;
   updatedAt?: string | null; sourceUrl?: string | null;

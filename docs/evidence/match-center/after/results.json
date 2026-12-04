@@ -1,0 +1,127 @@
+{
+  "passed": true,
+  "report": [
+    {
+      "width": 1440,
+      "lang": "es",
+      "theme": "light"
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "theme": "dark"
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "theme": "rugby"
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "theme": "light"
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "theme": "dark"
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "theme": "rugby"
+    },
+    {
+      "width": 1440,
+      "lang": "fr",
+      "theme": "light"
+    },
+    {
+      "width": 1440,
+      "lang": "fr",
+      "theme": "dark"
+    },
+    {
+      "width": 1440,
+      "lang": "fr",
+      "theme": "rugby"
+    },
+    {
+      "width": 1440,
+      "lang": "it",
+      "theme": "light"
+    },
+    {
+      "width": 1440,
+      "lang": "it",
+      "theme": "dark"
+    },
+    {
+      "width": 1440,
+      "lang": "it",
+      "theme": "rugby"
+    },
+    {
+      "width": 390,
+      "lang": "es",
+      "theme": "light"
+    },
+    {
+      "width": 390,
+      "lang": "es",
+      "theme": "dark"
+    },
+    {
+      "width": 390,
+      "lang": "es",
+      "theme": "rugby"
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "light"
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "dark"
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "rugby"
+    },
+    {
+      "width": 390,
+      "lang": "fr",
+      "theme": "light"
+    },
+    {
+      "width": 390,
+      "lang": "fr",
+      "theme": "dark"
+    },
+    {
+      "width": 390,
+      "lang": "fr",
+      "theme": "rugby"
+    },
+    {
+      "width": 390,
+      "lang": "it",
+      "theme": "light"
+    },
+    {
+      "width": 390,
+      "lang": "it",
+      "theme": "dark"
+    },
+    {
+      "width": 390,
+      "lang": "it",
+      "theme": "rugby"
+    }
+  ],
+  "finalAndPending": "local application API",
+  "live": "browser-only observed score and minute"
+}

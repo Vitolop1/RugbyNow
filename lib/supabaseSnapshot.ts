@@ -1,3 +1,5 @@
+import { buildFormFromSeasonRows } from "./matchCenterForm";
+import { rugbyDiscipline } from "./headToHead";
 import {getUrbaCalendarData,isUrbaRegularDate} from "./urbaCalendarData";
 import {getLnrCalendarData} from "./proD2CalendarData";
 import {worldCup2027Matches,WORLD_CUP_2027_META} from "./worldCup2027";
@@ -93,6 +95,7 @@ type HomeMatchRow = {
 };
 
 type LeagueMatchRow = {
+  calendarSourceUrl?: string;
   id: number;
   match_date: string;
   kickoff_time: string | null;
@@ -137,15 +140,6 @@ function dedupeLeagueMatches(rows: SnapshotMatch[]) {
   }));
 }
 
-type RoundMeta = {
-  round: number;
-  first_date: string;
-  last_date: string;
-  matches: number;
-  ft: number;
-  phaseKey?: string | null;
-  stageLabel?: string | null;
-};
 
 let cachedSnapshot: SnapshotPayload | null | undefined;
 
@@ -456,7 +450,36 @@ export function getSnapshotLeagueData(slug: string, refISO: string, roundOverrid
   };
 }
 
-export function getSnapshotMatchDetail(compSlug: string, matchId: number, refISO: string) {
+type FormFixture = Pick<LeagueMatchRow, "id" | "match_date" | "kickoff_time" | "home_team" | "away_team">;
+
+function snapshotMatchForm(snapshot: SnapshotPayload, competitionSlug: string, season: SnapshotSeason, fixture: FormFixture, now: number) {
+  const teams = getTeamMap(snapshot);
+  const rows = snapshot.matches.filter(row => row.season_id === season.id &&
+    !(competitionSlug === "ar-urba-top14" && season.name === "2026" && isUrbaRegularDate(row.match_date)));
+  const seasonRows = rows.map(row => ({
+    ...row, home_team: teams.get(row.home_team_id ?? 0) ?? null, away_team: teams.get(row.away_team_id ?? 0) ?? null,
+  }));
+  if (competitionSlug === "ar-urba-top14" && season.name === "2026") seasonRows.push(...getUrbaCalendarData().matches);
+
+  return buildFormFromSeasonRows({
+    competitionSlug, seasonId: season.id, seasonName: season.name, discipline: rugbyDiscipline(competitionSlug), namespace: "snapshot",
+  }, fixture, seasonRows, now);
+}
+
+export function getSnapshotCalendarMatchForm(competitionSlug: string, seasonName: string,
+  fixture: Omit<FormFixture, "home_team" | "away_team"> & { homeSlug: string; awaySlug: string }, now: number) {
+  const snapshot = loadSnapshot();
+  const competition = snapshot?.competitions.find(item => item.slug === competitionSlug);
+  const season = snapshot?.seasons.find(item => item.name === seasonName && item.competition_id === competition?.id);
+  if (!snapshot || !season) return null;
+  return snapshotMatchForm(snapshot, competitionSlug, season, {
+    ...fixture,
+    home_team: snapshot.teams.find(team => team.slug === fixture.homeSlug) ?? null,
+    away_team: snapshot.teams.find(team => team.slug === fixture.awaySlug) ?? null,
+  }, now);
+}
+
+export function getSnapshotMatchDetail(compSlug: string, matchId: number, now = Date.now()) {
   const snapshot = loadSnapshot();
   if (!snapshot) return null;
 
@@ -488,6 +511,7 @@ export function getSnapshotMatchDetail(compSlug: string, matchId: number, refISO
     match: hydratedMatch,
     standings,
     standingsSource: cachedStandings ? ("cache" as const) : ("unavailable" as const),
+    form: snapshotMatchForm(snapshot, compSlug, season, hydratedMatch, now),
     homeStanding,
     awayStanding,
     generatedAt: snapshot.generatedAt,

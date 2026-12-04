@@ -11,17 +11,35 @@ test('known competitions distinguish national rugby, cups, Americas, leagues and
  for(const country_code of ['AR','FR','US','NZ'])assert.notEqual(classifyCompetition({name:'Known country only',country_code}).group,'other');
  assert.ok(AGENDA_CREST_SIZE>=38);
 });
-test('bounded exhaustive competition/edition runs preserve every ordered identity without mutation',()=>{
+test('729 whole-day worlds preserve all identities, first kickoff ordering and immutability',()=>{
  for(let n=0;n<729;n++){
-  let value=n;const entries=Array.from({length:6},(_,i)=>{const v=value%3;value=Math.floor(value/3);return {id:String(i),competition:'Source '+v,competitionSlug:v===2?undefined:'competition-'+v,season:i%2?'2027':'2026'};});
-  const before=JSON.stringify(entries);const groups=competitionRuns(entries);
-  assert.deepEqual(groups.flat(),entries);assert.equal(JSON.stringify(entries),before);
-  for(const group of groups)assert.ok(group.every(e=>e.season===group[0].season&&(e.competitionSlug||e.competition)===(group[0].competitionSlug||group[0].competition)));
+  let value=n;
+  const entries=Array.from({length:6},(_,i)=>{
+   const v=value%3;value=Math.floor(value/3);
+   return {id:String(i),competition:'Source '+v,competitionSlug:v===2?undefined:'competition-'+v,
+     season:i%2?'2027':'2026',startsAt:i===0?null:`2026-10-22T1${i}:00:00Z`};
+  }).reverse();
+  const before=JSON.stringify(entries);
+  const key=(e:typeof entries[number])=>JSON.stringify([e.competitionSlug,e.competition,e.season]);
+  const order=(e:typeof entries[number])=>e.startsAt?Date.parse(e.startsAt):Infinity;
+  const baseline=[...entries].sort((a,b)=>order(a)-order(b));
+  const orderedKeys=[...new Set(baseline.map(key))];
+  const groups=competitionRuns(entries);
+  assert.deepEqual(groups,orderedKeys.map(identity=>baseline.filter(entry=>key(entry)===identity)));
+  assert.deepEqual(groups.flat().map(e=>e.id).sort(),entries.map(e=>e.id).sort());
+  assert.equal(JSON.stringify(entries),before);
  }
  assert.deepEqual(competitionRuns([]),[]);
- const a={id:'first',competition:'A',season:'2026'}, b={id:'second',competition:'B',season:'2026'};
- assert.deepEqual(competitionRuns([a,b,{...a,id:'third'}]).map(g=>g.map(x=>x.id)),[['first'],['second'],['third']]);
- assert.deepEqual(competitionRuns([a,{...a,id:'another'}]).map(g=>g.length),[2]);
+});
+test('interleaved Pro D2 is one group per edition and modality; slugs trump conflicting source labels',()=>{
+ const a={id:'first',competition:'Pro D2',competitionSlug:'fr-pro-d2',season:'2026/2027',startsAt:'2026-10-22T11:00:00Z'};
+ const b={...a,id:'second',competition:'Top 14',competitionSlug:'fr-top14',startsAt:'2026-10-22T12:00:00Z'};
+ const c={...a,id:'third',competition:'Pro D2 · France',startsAt:'2026-10-22T13:00:00Z'};
+ const d={...a,id:'other-edition',season:'2025/2026',startsAt:'2026-10-22T14:00:00Z'};
+ const e={...a,id:'other-discipline',discipline:'rugby-sevens' as const,startsAt:'2026-10-22T15:00:00Z'};
+ const f={...a,id:'no-catalogue',competition:'fr-pro-d2',competitionSlug:undefined,startsAt:null};
+ assert.deepEqual(competitionRuns([f,d,a,b,c,e]).map(g=>g.map(x=>x.id)),[['first','third'],['second'],['other-edition'],['other-discipline'],['no-catalogue']]);
+ assert.deepEqual(competitionRuns([f,d,a,b,c,e],['fr-top14']).map(g=>g.map(x=>x.id)),[['second'],['first','third'],['other-edition'],['other-discipline'],['no-catalogue']]);
 });
 test('four language dictionaries cover every category and context control',()=>{
  for(const lang of ['es','en','fr','it'] as const){const c=AGENDA_CONTEXT_COPY[lang];for(const key of [...COMPETITION_GROUPS,'national','cup','league','competition','all','explore','following','hub'] as const)assert.ok(c[key].trim());}
@@ -30,7 +48,7 @@ test('four language dictionaries cover every category and context control',()=>{
 test('identity boundaries and unknown regional slugs stay honest',()=>{
  assert.deepEqual(classifyCompetition({slug:'ar-unverified',name:'Unknown'}),{group:'other',type:'competition'});
  const a={id:'one',competitionSlug:'known',competition:'Source A',season:'2026'};
- assert.deepEqual(competitionRuns([a,{...a,id:'two',competition:'Source B'}]).map(g=>g.map(e=>e.id)),[['one'],['two']]);
+ assert.deepEqual(competitionRuns([{...a,competitionSlug:undefined},{...a,id:'two',competitionSlug:undefined,competition:'Source B'}]).map(g=>g.map(e=>e.id)),[['one'],['two']]);
 });
 
 test('exact selection excludes all other competitions and reset retains every identity',()=>{

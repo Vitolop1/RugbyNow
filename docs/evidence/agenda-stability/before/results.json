@@ -1,0 +1,38 @@
+[
+  {
+    "width": 1440,
+    "path": "/",
+    "heading": "Rugby hoy.",
+    "blocked": [
+      "pagead2.googlesyndication.com",
+      "static.cloudflareinsights.com"
+    ]
+  },
+  {
+    "width": 1440,
+    "path": "/watch",
+    "heading": "TV, radio y streams.",
+    "blocked": [
+      "pagead2.googlesyndication.com",
+      "static.cloudflareinsights.com"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/",
+    "heading": "Rugby hoy.",
+    "blocked": [
+      "pagead2.googlesyndication.com",
+      "static.cloudflareinsights.com"
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/watch",
+    "heading": "TV, radio y streams.",
+    "blocked": [
+      "pagead2.googlesyndication.com",
+      "static.cloudflareinsights.com"
+    ]
+  }
+]

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import GoogleAnalyticsPageview from "@/app/components/GoogleAnalyticsPageview";
 import AppearanceSync from "@/app/components/AppearanceSync";
-import {AD_PUBLISHER} from "@/lib/advertising";
+import {AD_PUBLISHER,getAdDeliveryStatus} from "@/lib/advertising";
 import { getSiteUrl } from "@/lib/site";
 import { readRuntimeEnv } from "@/lib/runtimeEnv";
 import "./globals.css";
@@ -102,14 +101,8 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className="theme-rugby">
       <head>
         <script id="theme-init" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <Script
-          id="adsense-loader"
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_PUBLISHER}`}
-          strategy="afterInteractive"
-          crossOrigin="anonymous"
-        />
       </head>
-      <body
+      <body data-adsense-status={getAdDeliveryStatus()}
         className={`${geistSans.variable} ${geistMono.variable} rn-app-bg rn-compact min-h-screen antialiased`}
       >
         <AppearanceSync />

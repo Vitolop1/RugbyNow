@@ -57,7 +57,7 @@ try {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${name} watch horizontal overflow`);
     await page.screenshot({ path: `.local-qa/screenshots/watch-${phase}-${name}.png`, fullPage: true });
     await page.goto(`${base}/?date=2026-11-29`, { waitUntil: 'networkidle' });
-    await page.getByRole('heading', { name: /^Rugby hoy/ }).waitFor();
+    await page.getByRole('heading', { name: /^Partidos del día$/ }).waitFor();
     const reject = page.getByRole('button', { name: 'Rechazar', exact: true });
     if (await reject.isVisible()) await reject.click();
     const save = page.getByRole('button', { name: /^Guardar:/ }).first();

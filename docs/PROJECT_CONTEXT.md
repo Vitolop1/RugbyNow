@@ -8,7 +8,7 @@ RugbyNOW quiere ser una referencia de rugby como Promiedos lo es de fútbol: age
 
 Preferencias confirmadas:
 
-- La raíz `/` es la agenda diaria completa: fechas, Hoy, filtros y todos los partidos válidos del día antes de recomendaciones y publicidad horizontal. Reutilizar `AgendaPageView` también en `/agenda`, que sigue siendo un alias útil con canonical en `/`; no crear una portada previa ni un botón obligatorio para acceder al listado. Respetar zona horaria y fecha explícita de URL.
+- La raíz `/` es la agenda diaria completa: fechas, Hoy, filtros y todos los partidos válidos del día antes de recomendaciones. Reutilizar `AgendaPageView` también en `/agenda`, con su propio canonical; no crear una portada previa ni un botón obligatorio para acceder al listado. Respetar zona horaria y fecha explícita de URL.
 - Destacados es completamente opcional: acceso discreto «★ Ver destacados» junto a los controles, panel oculto inicialmente, sin perder fecha ni filtros al abrir/cerrar o refrescar datos. No mostrar un acceso vacío. Presentarlo como recomendación editorial, no como importancia objetiva; la agenda sigue siendo principal. Los próximos encuentros se muestran directamente por día, sin limitarse a un enlace o a los destacados.
 - Destacados inteligentes: selección inclusiva sin cupo de dos,con motivos verificables y separación entre general,personal y guardados. La agenda completa conserva su orden; el panel opcional respeta todos los filtros y alcances. No inferir situaciones deportivas sin evidencia. La función editorial heredada conserva compatibilidad,pero no limita la selección nueva.
 
@@ -25,7 +25,7 @@ Preferencias confirmadas:
 - Tablas de puntos y últimos resultados desplegables. Mostrar hasta cinco resultados según los disponibles en la edición.
 - Escudos auténticos en tablas compactas: marco uniforme de 26 px, imagen contenida y contraste conservado en verde/claro/oscuro; reutilizar recursos antes de descargar. Usar `TeamCrest` también en agenda, clubes y fichas. La identidad visual actual no debe reemplazar un escudo histórico por una coincidencia de nombres.
 - Product Evolution 3.0 reemplaza el aviso diminuto: HOY con fecha completa y mensaje grande y claro «No hay partidos registrados para hoy», con Próximos partidos inmediatamente debajo, agrupados por fecha completa. Evitar espacio decorativo innecesario. Iconos de configuración y pelota con formas simétricas y limpias. En TV, radio y streams, mostrar accesos al canal original en la propia fila y el logo de YouTube cuando corresponda; no esconderlos solo dentro del desplegable de TV ni usar búsquedas como si fueran canales.
-- TV, radio y streams es el nombre de la sección. Las alternativas externas actuales fueron indicadas expresamente por el dueño; su lista canónica está en `lib/watchPlaceholderOptions.ts`. Cambiarla allí conserva todos los accesos coherentes y la medición de clics. No volver a dominios históricos de documentación antigua.
+- TV, radio y streams ofrece señales confirmadas por encuentro y guías de plataformas u organizadores oficiales. El pedido del 3/12/2026 retira las alternativas externas sin verificación y conserva las fuentes y el país de cada confirmación.
 - Respuestas en español claro con voseo, actualizaciones breves y decisiones concretas. Trabajar con autonomía dentro del pedido, conservar lo útil, comprobar el resultado y explicar pendientes reales. No detener cada decisión menor para pedir permiso.
 
 Plantillas de temporada, fichas deportivas de jugadores, lesiones públicas verificadas y fichajes/renovaciones/préstamos/salidas están expresamente incluidos en el pedido del 20/10/2026. Diferenciar convocatorias, plantel de temporada y formación de partido; separar confirmaciones de rumores y fechar cada fuente. Los canales de YouTube verificados forman parte de los accesos de streams. IA y nuevos micro-SaaS no quedan autorizados por estas ampliaciones.
@@ -54,7 +54,7 @@ Mapa de entrada:
 | Historial entre equipos | `lib/headToHead.ts`, `lib/headToHeadServer.ts`, `app/components/HeadToHead.tsx`, `pages/api/matches/[id].ts` |
 | Desafíos diarios y práctica | `app/games/`, `lib/rugbyQuiz.ts`, `data/rugby-quiz.ts` |
 | Publicidad | `app/components/AdvertisingPlacement.tsx`, `lib/advertising.ts`, `app/advertise/` |
-| Alternativas para ver y medición | `lib/watchPlaceholderOptions.ts`, `app/components/ExternalWatchOptions.tsx`, `lib/analytics.ts` |
+| Guías oficiales y medición consentida | `lib/officialWatchDirectory.ts`, `app/components/OfficialWatchDirectory.tsx`, `lib/analytics.ts` |
 | Escudos y recursos | `lib/assets.ts`, `public/team-logos/`, `data/visual-assets.json`, `docs/VISUAL-ASSETS.md` |
 | Importación, ejecución y respaldo | `scripts/sync-flashscore.ts`, `scripts/sync-matches.ts`, `scripts/sync-live-runner.ts`, `.github/workflows/`, `scripts/export-supabase-snapshot.ts` |
 | Descubrimiento limitado y salud de fuentes | `lib/matchDiscovery.ts`, `lib/sourceRecovery.ts`, `lib/providerPolicy.ts`, `scripts/report-import-health.ts`; flujo y límites en `docs/LIVE-RELIABILITY.md` |
@@ -145,9 +145,9 @@ Jornadas: no filtrar por el campo crudo `round` cuando el servidor resolvió un 
 
 ## Agenda con contexto de competición — pedido vigente del 2/12/2026
 
-El dueño prioriza escudos más grandes y una jerarquía fecha→competición/edición→encuentros, junto a navegación por categorías verificadas accesible también en móvil. El marco26px anterior sigue siendo apropiado en tablas; esta iteración usa38px en filas de agenda y32px en móvil. Mantener orden de horarios: si se intercalan torneos, repetir el encabezado sin reagrupar partidos que alterarían la cronología. Super Rugby Américas pertenece a América, no a Argentina. No deducir género, edad, fase o modalidad desde equipos o nombres ambiguos; categorías futuras requieren metadatos verificados.
+El dueño prioriza escudos más grandes y una jerarquía fecha→competición/edición→encuentros, junto a navegación por categorías verificadas accesible también en móvil. El marco26px anterior sigue siendo apropiado en tablas; esta iteración usa38px en filas de agenda y32px en móvil. La dirección del 3/12/2026 agrupa todos los encuentros intercalados de una competición, edición y modalidad en un único bloque por día local. Los bloques siguen el primer encuentro y las filas se ordenan por hora dentro del bloque. El día seleccionado respeta el orden manual de ligas. Super Rugby Américas pertenece a América, no a Argentina. No deducir género, edad, fase o modalidad desde equipos o nombres ambiguos; categorías futuras requieren metadatos verificados.
 
-Verificaci?n de contexto: un slug regional desconocido no acredita su pa?s; usar identidades exactas del cat?logo o metadatos expl?citos. Los bloques contiguos tambi?n se separan cuando cambia el nombre de fuente aunque conserven slug y edici?n (agendaCompetition.formal.test.ts).
+Verificaci?n de contexto: un slug regional desconocido no acredita su pa?s; usar identidades exactas del cat?logo o metadatos expl?citos. Las identidades del catálogo conservan su bloque aunque cambie el nombre de fuente (agendaCompetition.formal.test.ts).
 
 ## Simplicidad e identidad — dirección del dueño del 2/12/2026
 
@@ -176,3 +176,10 @@ Calendarios: los joins por fixture y lectura repetían cientos de miles de visit
 Worker local: el enlace raíz node_modules de un worktree impedía aplicar el override Next de OpenNext y producía 500 Dynamic require middleware-manifest. Con las mismas dependencias instaladas y directorios locales (hardlinks de ficheros, sin instalar ni editar paquetes), el baseline empaquetado respondió 200. No corregirlo cambiando el producto ni los límites Cloudflare. El inspector requiere esperar al Worker HTTP y un cliente WebSocket compatible; un puerto de inspección abierto no acredita SSR verificado. Lint debe recorrer las fuentes, excluyendo únicamente los artefactos generados .open-next, .wrangler y .local-qa cuando ya exista un build.
 
 Enlaces directos: un partido futuro puede moverse al día elegido durante la hidratación del padre, después del montaje del grupo. El efecto basado solo en identidad perdía ese objetivo y lo dejaba plegado. Suscribirse a preferencias/hash y observar únicamente el grupo hasta que llegue el objetivo exacto; desconectar al revelar o desmontar. La apertura temporal no escribe preferencias y el lector puede volver a cerrarlo. El recorrido verify-simplicity reprodujo el artículo match-16954 oculto antes de la corrección.
+
+
+## Estabilidad, TV y AdSense — dirección del 3/12/2026
+
+Hoy sigue el día de la zona del navegador hasta que el lector elige una zona. Las flechas y el selector fijan un día civil en la URL; Hoy borra esa fecha para que una recarga siga siendo automática. La cabecera indica la fecha completa. La comparación de días para vincular TV de LNR usa instantes UTC, además del URL exacto de la ficha y las identidades. Regresiones en agendaNavigation y matchBroadcasts.
+
+El dueño informó rechazo de AdSense por contenido de bajo valor. Mantener meta de propiedad y ads.txt, con la entrega bloqueada y estado `not-approved`. Analítica opcional y las consultas directas de patrocinio conservan sus propios usos. Antes de reactivar entrega, verificar estado Ready de Google y consentimiento mediante CMP certificado donde aplique. La solicitud de otra revisión requiere autorización del dueño. Dar prioridad a contenido original de utilidad sobre duplicación de titulares o textos genéricos. [Estado de sitios AdSense](https://support.google.com/adsense/answer/12170222) · [Políticas de editores](https://support.google.com/adsense/answer/10502938) · [Consentimiento de Google](https://support.google.com/adsense/answer/13554116).

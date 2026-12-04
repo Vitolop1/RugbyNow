@@ -125,10 +125,11 @@ export function getMatchCenterBroadcasts(query: InternationalBroadcastQuery & {c
   const exact = getInternationalMatchBroadcasts(query);
   if (exact.length || !query.calendarSourceUrl || !query.startsAt || !key(query)
     || !["fr-pro-d2", "fr-top14"].includes(query.competitionSlug ?? "")) return exact;
+  const kickoffDay = new Date(query.startsAt).toISOString().slice(0, 10);
   const listing = (stored.listings as ConfirmedMatchBroadcast[]).find(row =>
     row.sourceUrl === query.calendarSourceUrl && row.competitionSlug === query.competitionSlug
     && edition(row.season) === edition(query.season)
-    && row.startsAt.slice(0, 10) === query.startsAt?.slice(0, 10)
+    && Number.isFinite(Date.parse(row.startsAt)) && new Date(row.startsAt).toISOString().slice(0, 10) === kickoffDay
     && key(row) === key({ ...query, startsAt: row.startsAt }));
   if (!listing) return exact;
   return createInternationalBroadcastIndex(

@@ -165,6 +165,8 @@ test("Match Center's edition-bound broadcast index keeps exact LNR and Norte Rug
   const montauban = { calendarSourceUrl: first.sourceUrl, competitionSlug: "fr-pro-d2", season: "2026/2027", home: "Montauban", away: "Oyonnax", startsAt: "2026-10-22T19:00:00Z" };
   const signals = getMatchCenterBroadcasts(montauban);
   assert.ok(signals.length);
+  assert.deepEqual(getMatchCenterBroadcasts({ ...montauban, startsAt: "2026-10-23T00:00:00+05:00" }), signals);
+  assert.deepEqual(getMatchCenterBroadcasts({ ...montauban, startsAt: "2026-10-22T00:00:00+02:00" }), []);
   assert.ok(signals.every(signal => signal.evidence.every(evidence =>
     evidence.country === "FR" && evidence.sourceUrl?.includes("12068-montauban-oyonnax"))));
   assert.deepEqual(getMatchCenterBroadcasts({ ...montauban, season: "2025/2026" }), []);

@@ -1,0 +1,61 @@
+{
+  "entry_path": "prompts/agenda-stability.prompt.md",
+  "initial_world": {},
+  "steps": [
+    {
+      "id": "stability-on-production-helpers",
+      "op": "main",
+      "input": {
+        "argv": [
+          "tests/agendaNavigation.test.ts",
+          "tests/agendaCompetition.formal.test.ts",
+          "tests/matchBroadcasts.test.ts",
+          "tests/advertisingLifecycle.test.ts",
+          "tests/officialWatchDirectory.test.ts"
+        ]
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "2": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "3": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "4": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "5": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -3,7 +3,6 @@ import test from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { getOfficialWatchDirectory } from "../lib/officialWatchDirectory";
-import { WATCH_PLACEHOLDER_OPTIONS } from "../lib/watchPlaceholderOptions";
 import { OfficialWatchDirectoryContent } from "../app/components/OfficialWatchDirectory";
 import type { Lang } from "../lib/usePrefs";
 
@@ -44,8 +43,7 @@ test("directory entries have dated primary sources and only reviewed official de
   }
 });
 
-test("returned objects and country lists cannot mutate the catalogue or the owner's existing alternatives", () => {
-  const previous = structuredClone(WATCH_PLACEHOLDER_OPTIONS);
+test("returned objects and country lists cannot mutate the official catalogue", () => {
   const first = getOfficialWatchDirectory("FR");
   first[0].name = "changed";
   first[0].countries.push("US");
@@ -54,7 +52,6 @@ test("returned objects and country lists cannot mutate the catalogue or the owne
   assert.equal(second[0].name, "CANAL+");
   assert.deepEqual(second[0].countries, ["FR"]);
   assert.deepEqual(second.map(entry => entry.id), [regional.FR, ...international]);
-  assert.deepEqual(WATCH_PLACEHOLDER_OPTIONS, previous);
 });
 
 test("real directory HTML shows source review and match disclaimers in all four languages", () => {

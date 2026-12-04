@@ -137,11 +137,12 @@ try {
         assert.ok(await panel().locator("time[datetime]").count());
         await noOverflow();
       }
-      if (await tab(table).count()) {
-        await tab(table).click();
-        assert.equal(await panel().locator("table").count(), 1);
-        await noOverflow();
-      }
+      await tab(table).click();
+      assert.equal(await panel().locator("table").count(), 1);
+      assert.equal(await panel().locator("tbody tr").count(), 16);
+      assert.deepEqual(await panel().locator("tbody tr td:first-child").allTextContents(),
+        Array.from({ length: 16 }, (_, i) => String(i + 1)));
+      await noOverflow();
       await active().focus();
       await page.keyboard.press("End");
       assert.equal(await active().textContent(), "TV");
@@ -188,6 +189,23 @@ try {
       if (lang === "es") await screenshot(page, "pending", width, theme);
       assert.deepEqual(errors, []);
       report.push({ width, lang, theme });
+      await c.close();
+    }
+
+    for (const width of [1440, 390]) {
+      const c = await context(width, "es", "light");
+      const page = await c.newPage();
+      const head = await open(page, { id: 16243, competition: "fr-top14" }, "es", "light");
+      assert.ok(head.headToHead.matches.some(row => row.id === 15100));
+      assert.ok(head.headToHead.matches.some(row => row.id === 15183));
+      await page.getByRole("tab", { name: "Enfrentamientos" }).click();
+      const panel = page.getByRole("tabpanel");
+      for (const id of [15100,15183]) {
+        const meeting = panel.locator(`a[href="/matches/fr-top14/${id}"]`);
+        await meeting.waitFor();
+        assert.match(await meeting.textContent(), /2025\/2026/);
+      }
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
       await c.close();
     }
 

@@ -40,3 +40,5 @@ The browser suite preserves all former native/browser commands and now also runs
 The integrated browser gate also runs verify-simplicity.mjs against the owned server, after all previous suites. SIMPLICITY_QA_URL is that same owned loopback origin. Preserve prior assertions; the calendar canonical and distinct initial previews follow the approved simplicity Story, with complete future fixture identity parity verified by the new journey.
 
 The existing browser gate also runs verify-match-center.mjs in sequence after verify-simplicity.mjs. MATCH_CENTER_QA_URL is the same owned loopback origin. Previous journeys and assertions remain mandatory.
+
+Run verify-agenda-stability.mjs and verify-ad-browser.mjs serially before verify-local-browser.mjs against the same owned origin using STABILITY_QA_URL and AD_QA_URL. The public default AdSense path checks zero attempted requests in the browser; dormant lifecycle remains covered by native adapter tests. No existing journeys are removed. Verify a populated Match Center history and 16 standings as well as absence for unsupported data.

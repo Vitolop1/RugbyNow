@@ -24,6 +24,8 @@ const env = {
   EVOLUTION_QA_URL: base,
   SIMPLICITY_QA_URL: base,
   MATCH_CENTER_QA_URL: base,
+  STABILITY_QA_URL: base,
+  AD_QA_URL: base,
 };
 const processes = superviseProcesses();
 
@@ -108,6 +110,8 @@ try {
     'tests/operationalHealth.test.ts',
   ], { env });
   for (const name of [
+    'verify-agenda-stability.mjs',
+    'verify-ad-browser.mjs',
     'verify-local-browser.mjs',
     'verify-release-journeys.mjs',
     'verify-evolution3-browser.mjs',

@@ -8,7 +8,7 @@ Existing agenda-context supplies exact competition identity/header; fixture-over
 
 ## Runtime contract
 
-Rugby Hoy lives at / with today's full board and a two-day initial upcoming preview with all remaining days reachable by existing load-more and a direct /agenda calendar link. /agenda has its own canonical and localized calendar title, initially expanded date exploration and five initial days. Explicit date/event/highlight URLs and existing polling, future fixtures, bookmarks, stars, TV, filters, chronology and all rows remain intact. Navigation has exactly useful live destinations: Today, Agenda, Competitions, News, TV; no empty Statistics or Transfers placeholders. Four existing languages localize navigation and page identity.
+Rugby Hoy lives at / with today's full board and a two-day initial upcoming preview with all remaining days reachable by existing load-more and a direct /agenda calendar link. /agenda has its own canonical and localized calendar title, initially expanded date exploration with visible day arrows and Today on both routes and five initial days. Explicit date/event/highlight URLs and existing polling, future fixtures, bookmarks, stars, TV, filters, kickoff order within a competition and all rows remain intact. Navigation has exactly useful live destinations: Today, Agenda, Competitions, News, TV; no empty Statistics or Transfers placeholders. Four existing languages localize navigation and page identity.
 
 CompetitionGroup renders a section with a native details disclosure. Its summary contains the exact header identity/count as static content, with no nested link/button; the existing competition hub link moves into the disclosed content. Every group begins open, preserving no-JS access. The stored collapsed set uses JSON-encoded [slug-or-name,season-or-empty] identity; not an arbitrary match ID and not an inferred edition. Same exact competition/edition across dates follows the same personal setting, other editions/names remain independent. Key rn:collapsed-competitions:v1; parse arrays defensively, cap500 identities/500 characters each; non-arrays/corrupt/denied storage use open defaults or current tab memory. On toggle update only current identity; notify same-tab peers and listen to real cross-tab storage for this key/clear. Ignore unrelated keys and sessionStorage. No server/global preference writes. Changing filters never deletes fixtures. Disclosure remains keyboard operable, count visible when closed, summary's expanded state exposed natively, visible focus. Scrolling an exact event link opens its containing disclosure without silently changing the saved preference.
 
@@ -25,7 +25,7 @@ scripts/verify-simplicity.mjs on an owned server verifies / versus /agenda headi
 {
   "kind": "partial",
   "status": "draft",
-  "prose_sha256": "85ad576955f2a9260b61336927e8ea1bfa90fd3836788ba15871f52cb3e38877",
+  "prose_sha256": "deaded70a9a2253fb97d19f5f402ec82a239ba6f016713c1321f43dab51db97f",
   "limits": { "max_steps": 1, "max_model_calls": 1 },
   "entries": [
     {
@@ -69,3 +69,5 @@ Expose data-disclosure-ready=true when the current identity client preference sn
 Deep-link discovery must survive the parent moving a future fixture into the selected day after hydration. Subscribe to browser preference/hash snapshots with server-open defaults; mark readiness only with the current client preference snapshot. Observe the containing group for a late arriving exact hash target and stop observing once revealed or on cleanup. Reveal is temporary, never a storage write; a deliberate later close remains respected. No timer polling or global DOM observer.
 
 Deep-link browser assertions first wait until the referenced future fixture has moved out of the upcoming preview into the selected day, then require its visibility and unchanged collapsed storage. A briefly visible preview copy cannot stand in for the final selected-day fixture.
+
+Agenda disclosures optionally include an explicit discipline in the stored identity when it differs from the catalogue discipline. Existing two-field keys remain valid for the default catalogue modality.

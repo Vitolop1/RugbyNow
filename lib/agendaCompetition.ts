@@ -1,5 +1,7 @@
 // Prompt: prompts/agenda-context.prompt.md
 
+import {rugbyDiscipline, type RugbyDiscipline} from "./headToHead";
+
 export const AGENDA_CREST_SIZE = 38;
 export type CompetitionGroup = 'selections'|'cups'|'argentina'|'europe'|'americas'|'oceania'|'seven'|'other';
 export type CompetitionIdentity = {slug?:string;name:string;country_code?:string|null;region?:string|null};
@@ -23,13 +25,38 @@ export function classifyCompetition(c:CompetitionIdentity):{group:CompetitionGro
 export function matchesCompetition(entry:{competitionSlug?:string},selected:string){
  return !selected||entry.competitionSlug===selected;
 }
-export function competitionRuns<T extends {id:string;competition:string;competitionSlug?:string;season?:string}>(entries:readonly T[]):T[][]{
- const runs:T[][]=[];
- for(const entry of entries){const last=runs.at(-1);const previous=last?.[0];
-  if(previous&&(previous.competitionSlug||previous.competition)===(entry.competitionSlug||entry.competition)&&previous.competition===entry.competition&&previous.season===entry.season)last!.push(entry);
-  else runs.push([entry]);
- }
- return runs;
+type ScheduledCompetition = {
+  competition: string;
+  competitionSlug?: string;
+  season?: string;
+  discipline?: RugbyDiscipline;
+  startsAt?: string | null;
+};
+
+export function competitionGroupKey(entry: ScheduledCompetition) {
+  const identity = entry.competitionSlug ? ["catalogue", entry.competitionSlug] : ["source", entry.competition];
+  const discipline = entry.discipline ?? (entry.competitionSlug ? rugbyDiscipline(entry.competitionSlug) : null);
+  return JSON.stringify([...identity, entry.season ?? null, discipline]);
+}
+
+export function competitionRuns<T extends ScheduledCompetition>(entries: readonly T[], preferredSlugs: readonly string[] = []): T[][] {
+  const ordered = entries.map(entry => {
+    const kickoff = Date.parse(entry.startsAt ?? "");
+    return { entry, kickoff: Number.isFinite(kickoff) ? kickoff : Infinity };
+  }).sort((a, b) => a.kickoff - b.kickoff);
+  const groups = new Map<string, T[]>();
+  for (const { entry } of ordered) {
+    const key = competitionGroupKey(entry);
+    const group = groups.get(key);
+    if (group) group.push(entry);
+    else groups.set(key, [entry]);
+  }
+  const buckets = [...groups.values()];
+  const priority = (group: T[]) => {
+    const rank = preferredSlugs.indexOf(group[0].competitionSlug ?? "");
+    return rank < 0 ? Infinity : rank;
+  };
+  return preferredSlugs.length ? buckets.sort((a,b) => priority(a) - priority(b)) : buckets;
 }
 export const AGENDA_CONTEXT_COPY={
  es:{selections:'Selecciones',cups:'Copas internacionales',argentina:'Argentina',europe:'Europa',americas:'América',oceania:'Oceanía',seven:'Seven',other:'Otras competiciones',national:'Selecciones · Rugby XV',cup:'Copa de clubes',league:'Liga de clubes',competition:'Competición',explore:'Explorar rugby',title:'Competiciones',all:'Todos los partidos',featured:'Destacadas',following:'Mis equipos y ligas',emptyFollowing:'Seguí equipos y ligas desde Configuración o con la estrella.',settings:'Personalizar mi agenda',follow:'Seguir liga',unfollow:'Dejar de seguir liga',fixture:'partido',fixtures:'partidos',hub:'Calendario y tabla',context:'Competición',home:'Local',away:'Visitante'},

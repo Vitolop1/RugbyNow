@@ -4,7 +4,7 @@ As a rugby reader opening the agenda in a narrow window, I want the sidebar to r
 
 ## Acceptance criteria
 
-1. Waiting more than 12 seconds before the sidebar becomes visible does not mark it as failed or prevent its first request when the window widens.
+1. When ad delivery is approved, waiting more than 12 seconds before the sidebar becomes visible does not mark it as failed or prevent its first request when the window widens.
 2. Repeated visibility and size changes make at most one advertising request for that mounted placement.
 3. After an actual request, a 12-second delivery timeout collapses the empty space; a later confirmed filled response restores it without another request.
 4. A confirmed empty response or a request error collapses the space; an unknown delivery response does not turn an already filled space into an empty one.

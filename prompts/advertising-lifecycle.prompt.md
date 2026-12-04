@@ -38,3 +38,8 @@ Google documents the three recognized attribute values and warns that initially 
 ## Verification
 
 Native tests exercise the real placement effect with controlled DOM/timer boundaries and an exhaustive finite transition grid against this module. A separate local browser check verifies narrow-screen waiting followed by expansion; this does not prove real Google delivery.
+
+
+## Unapproved site configuration
+
+Ownership verification is independent of authorization to serve ads. Keep the AdSense meta tag and ads.txt authorized seller entry. The current published state is not-approved, exposed through data-adsense-status and hidden placement diagnostics. Unapproved routes do not render an ad SDK loader or ad inventory, install an ad observer or push an adsbygoogle request. This applies to current and legacy placements regardless of site analytics consent or slot configuration. Coverage for the dormant lifecycle keeps exercising real observer logic in a controlled harness. Browser tests count attempted provider HTTP requests and queue pushes, wait through the prior timeout and resize. A future authorized delivery change requires Google Ready status and applicable consent through a certified CMP; analytics consent is separate. No integration or service activation in this change.

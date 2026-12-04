@@ -2,19 +2,20 @@
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {usePrefs} from "@/lib/usePrefs";
-import {AD_PUBLISHER,AD_UNITS} from "@/lib/advertising";
+import {AD_PUBLISHER,AD_UNITS,getAdDeliveryStatus} from "@/lib/advertising";
 import {trackProductEvent} from "@/lib/analytics";
 import {initialAdLifecycle,isAdPlacementHidden,transitionAdLifecycle,type AdLifecycleEvent} from "@/lib/advertisingLifecycle";
 
 const words={es:{ad:"Publicidad",contact:"Publicidad y patrocinios"},en:{ad:"Advertisement",contact:"Advertising & sponsorships"},fr:{ad:"Publicité",contact:"Publicité et partenariats"},it:{ad:"Pubblicità",contact:"Pubblicità e sponsorizzazioni"}};
 
 export default function AdvertisingPlacement({placement}:{placement:"rail"|"leaderboard"}){
+  const siteStatus = getAdDeliveryStatus();
   const {lang}=usePrefs();const c=words[lang];const node=useRef<HTMLModElement>(null);
-  const lifecycle=useRef(initialAdLifecycle());const [status,setStatus]=useState(lifecycle.current.delivery);
+  const lifecycle=useRef(initialAdLifecycle());const [status,setStatus]=useState(()=>initialAdLifecycle().delivery);
   const requestedAt=useRef<number|null>(null);
   const slot=AD_UNITS[placement];
   useEffect(()=>{
-    const ad=node.current;if(!ad)return;
+    const ad=node.current;if(siteStatus!=="ready"||!ad)return;
     const apply=(event:AdLifecycleEvent)=>{lifecycle.current=transitionAdLifecycle(lifecycle.current,event);setStatus(lifecycle.current.delivery);};
     if(!/^\d+$/.test(slot)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){apply({type:"unavailable"});return;}
     let timeout:number|undefined;
@@ -33,7 +34,9 @@ export default function AdvertisingPlacement({placement}:{placement:"rail"|"lead
     const resize=new ResizeObserver(()=>{const box=ad.getBoundingClientRect();if(box.bottom>0&&box.top<innerHeight+100)request();});resize.observe(ad);
     if(lifecycle.current.requested){report();watchDeadline();}
     return()=>{window.clearTimeout(timeout);mutation.disconnect();visibility.disconnect();resize.disconnect();};
-  },[slot]);
+  },[slot,siteStatus]);
+  if (siteStatus !== "ready") return <span className="rn-ad-placement" hidden data-ad-placement={placement} data-delivery={siteStatus}/>;
+
   return <section className={`rn-ad-placement rn-ad-${placement}`} data-ad-placement={placement} hidden={isAdPlacementHidden(status)} aria-label={c.ad}>
     <div className="rn-ad-label">{c.ad}</div>
     <div className="rn-ad-inventory" data-delivery={status}>

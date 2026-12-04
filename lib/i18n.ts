@@ -162,9 +162,8 @@ export const UI_TEXT: Record<Lang, Record<string, string>> = {
     privacyBody1:
       "RugbyNow is a scoreboard website. We do not require accounts and we do not collect personal information like name, address, or payment details.",
     privacyBody2:
-      "We may use standard analytics and advertising tools, such as cookies, to measure traffic and show ads. These services may collect basic usage data such as pages visited and device or browser information.",
-    privacyBody3:
-      "If you want to opt out of personalized ads, you can do it through your Google Ads settings in your browser.",
+      "With your permission, Google Analytics measures visits and clicks. It can collect usage information such as pages visited and browser or device details. You can change your choice from Analytics.",
+    privacyBody3: "Google AdSense is inactive on RugbyNow.",
     termsTitle: "Terms of Use",
     termsBody1:
       'RugbyNow is provided "as is" without warranties. We try to keep results and standings accurate, but data may occasionally be delayed or incorrect.',
@@ -383,9 +382,8 @@ export const UI_TEXT: Record<Lang, Record<string, string>> = {
     privacyBody1:
       "RugbyNow es un sitio de marcadores. No pedimos cuentas y no recolectamos informacion personal como nombre, direccion o datos de pago.",
     privacyBody2:
-      "Podemos usar herramientas estandar de analitica y publicidad, como cookies, para medir trafico y mostrar anuncios. Esos servicios pueden recolectar datos basicos de uso como paginas visitadas y datos del dispositivo o navegador.",
-    privacyBody3:
-      "Si queres desactivar anuncios personalizados, podes hacerlo desde la configuracion de Google Ads en tu navegador.",
+      "Con tu permiso, Google Analytics mide visitas y clics. Puede recopilar datos de uso como las páginas visitadas y la información del navegador o dispositivo. Podés cambiar tu elección desde Estadísticas.",
+    privacyBody3: "Google AdSense está inactivo en RugbyNow.",
     termsTitle: "Terminos de uso",
     termsBody1:
       'RugbyNow se ofrece "tal cual", sin garantias. Intentamos mantener resultados y tablas correctos, pero los datos pueden tener demoras o errores ocasionales.',
@@ -604,9 +602,8 @@ export const UI_TEXT: Record<Lang, Record<string, string>> = {
     privacyBody1:
       "RugbyNow est un site de scores. Nous ne demandons pas de compte et nous ne collectons pas d'informations personnelles comme le nom, l'adresse ou les donnees de paiement.",
     privacyBody2:
-      "Nous pouvons utiliser des outils standards d'analyse et de publicite, comme les cookies, pour mesurer le trafic et afficher des annonces. Ces services peuvent collecter des donnees basiques d'usage comme les pages visitees et les informations d'appareil ou de navigateur.",
-    privacyBody3:
-      "Si vous souhaitez desactiver les annonces personnalisees, vous pouvez le faire dans les parametres Google Ads de votre navigateur.",
+      "Avec votre accord, Google Analytics mesure les visites et les clics. Il peut collecter des données d’utilisation telles que les pages visitées et des informations sur le navigateur ou l’appareil. Vous pouvez modifier votre choix dans Statistiques.",
+    privacyBody3: "Google AdSense est inactif sur RugbyNow.",
     termsTitle: "Conditions d'utilisation",
     termsBody1:
       'RugbyNow est fourni "tel quel", sans garantie. Nous essayons de garder les resultats et classements exacts, mais les donnees peuvent parfois etre en retard ou incorrectes.',
@@ -825,9 +822,8 @@ export const UI_TEXT: Record<Lang, Record<string, string>> = {
     privacyBody1:
       "RugbyNow e un sito di punteggi. Non richiediamo account e non raccogliamo informazioni personali come nome, indirizzo o dati di pagamento.",
     privacyBody2:
-      "Possiamo usare strumenti standard di analisi e pubblicita, come i cookie, per misurare il traffico e mostrare annunci. Questi servizi possono raccogliere dati base di utilizzo come pagine visitate e informazioni sul dispositivo o browser.",
-    privacyBody3:
-      "Se vuoi disattivare gli annunci personalizzati, puoi farlo dalle impostazioni Google Ads nel tuo browser.",
+      "Con il tuo consenso, Google Analytics misura visite e clic. Può raccogliere dati d’uso come le pagine visitate e informazioni sul browser o sul dispositivo. Puoi modificare la tua scelta da Statistiche.",
+    privacyBody3: "Google AdSense è inattivo su RugbyNow.",
     termsTitle: "Termini di utilizzo",
     termsBody1:
       'RugbyNow e fornito "cosi com\'e", senza garanzie. Cerchiamo di mantenere risultati e classifiche corretti, ma i dati possono essere occasionalmente in ritardo o errati.',

@@ -23,7 +23,7 @@ Cutoff is the earlier of injected UTC epoch milliseconds and reference kickoff. 
 
 ## Appearance
 
-Illustrative relational drawing. The `fixture` region contains the competition, edition, both crests and the score or pending state, outside the `tabs` region. Resumen, Forma, Enfrentamientos, Tabla and TV select the `panel` region. Match details and any missing-content messages belong in the selected panel; the country selector remains in TV while any exact confirmation exists. External alternatives remain accessible separately from confirmed signals. Tabs wrap on narrow screens. At 390px teams stack the crest above the name without horizontal scrolling; at 1440px both align beside the score.
+Illustrative relational drawing. The `fixture` region contains the competition, edition, both crests and the score or pending state, outside the `tabs` region. Resumen, Forma, Enfrentamientos, Tabla and TV select the `panel` region. Match details and any missing-content messages belong in the selected panel; the country selector remains in TV while any exact confirmation exists. Official viewing guides remain accessible separately from confirmed signals. Tabs wrap on narrow screens. At 390px teams stack the crest above the name without horizontal scrolling; at 1440px both align beside the score.
 
 ![Match Center showing fixture identity above the section tabs](views/match-center__layout.ui.svg)
 
@@ -38,7 +38,7 @@ The Story scenario runs the repo's native node tests with explicit formal and br
 {
   "kind": "partial",
   "status": "draft",
-  "prose_sha256": "e25f892c2d6792c555d52162b99ff589ba17d1cbd9c30042e03026fe9d72d068",
+  "prose_sha256": "51df1e1b0c74efe54ec03ab2f20c53c71b4d7f8af291f11ad20f89e249ca2894",
   "limits": { "max_steps": 2, "max_model_calls": 1 },
   "entries": [
     {
@@ -75,7 +75,7 @@ The Story scenario runs the repo's native node tests with explicit formal and br
 ```
 </details>
 
-Broadcast selection uses the international match index with competition, teams, known kickoff and compatible edition. For LNR fixtures whose stored rights listing uses the observed first-period start, the exact official fixture URL from the published calendar can bind both records, provided competition, edition, teams and UTC day also match. Never use a time tolerance, an unknown kickoff or a generic directory as confirmation.
+Broadcast selection uses the international match index with competition, teams, known kickoff and compatible edition. For LNR fixtures whose stored rights listing uses the observed first-period start, the exact official fixture URL from the published calendar can bind both records, provided competition, edition, teams and UTC day (parsed from the instant, independent of the ISO offset) also match. Never use a time tolerance, an unknown kickoff or a generic directory as confirmation.
 
 buildFormFromSeasonRows(scope, fixture, rows, now) adapts existing match rows to that pure operation. Scope is FormEdition plus namespace. Fixture has id, match_date, kickoff_time, home_team and away_team. Each row also carries season_id, status, home_score, away_score and optional source_url; mismatched season IDs are excluded. No database reads, persistence or clock defaults in this adapter.
 

@@ -6,6 +6,7 @@ import Link from'next/link';
 import AgendaCompetitionHeader from'./AgendaCompetitionHeader';
 import{AGENDA_CONTEXT_COPY}from'@/lib/agendaCompetition';
 import{COLLAPSED_KEY,competitionDisclosureKey,parseCollapsed,setCompetitionCollapsed}from'@/lib/competitionDisclosure';
+import{rugbyDiscipline,type RugbyDiscipline}from'@/lib/headToHead';
 import type{Lang}from'@/lib/usePrefs';
 const EVENT='rn-competition-disclosure';let memory:string[]=[];let memoryOnly=false;
 function read(){if(memoryOnly)return memory;let raw:string|null;try{raw=localStorage.getItem(COLLAPSED_KEY);}catch{memoryOnly=true;return memory;}try{memory=parseCollapsed(JSON.parse(raw||'null'));}catch{memory=[];}return memory;}
@@ -17,8 +18,8 @@ function subscribe(notify:()=>void){
 const subscribeHash=(notify:()=>void)=>{window.addEventListener('hashchange',notify);return()=>window.removeEventListener('hashchange',notify);};
 const readHash=()=>{try{return decodeURIComponent(location.hash.slice(1));}catch{return'';}};
 const noSubscribe=()=>()=>{};
-export default function CompetitionGroup({name,slug,season,count,lang,children,className}:{name:string;slug?:string;season?:string;count:number;lang:Lang;children:ReactNode;className?:string}){
- const key=competitionDisclosureKey(slug,name,season),root=useRef<HTMLElement>(null),ready=useRef(false);
+export default function CompetitionGroup({name,slug,season,discipline,count,lang,children,className}:{name:string;slug?:string;season?:string;discipline?:RugbyDiscipline;count:number;lang:Lang;children:ReactNode;className?:string}){
+ const key=competitionDisclosureKey(slug,name,season,discipline&&(!slug||discipline!==rugbyDiscipline(slug))?discipline:undefined),root=useRef<HTMLElement>(null),ready=useRef(false);
  const collapsed=useSyncExternalStore(subscribe,()=>read().includes(key),()=>false);
  const hydrated=useSyncExternalStore(noSubscribe,()=>true,()=>false);
  const hash=useSyncExternalStore(subscribeHash,readHash,()=>'');

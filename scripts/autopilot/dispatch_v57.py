@@ -186,7 +186,7 @@ def dispatch(args, home, repo, state, env, lock):
             continue
         working = 'pdd:working' in labels_of(issue)
         checkpoint = read_json(state / f'checkpoint-{number}.json') or legacy
-        if not working and not checkpoint.get('worktree'):
+        if checkpoint.get('issue') != number and not working:
             continue
         if checkpoint.get('issue') == number and checkpoint.get('resuming'):
             holds[number] = {'reason': 'review:resumed-worker-interrupted'}
@@ -194,6 +194,16 @@ def dispatch(args, home, repo, state, env, lock):
         worktree = matching_worktree(repo, pdd_state, number, checkpoint, now, working=working)
         if worktree:
             recoverable[number] = worktree
+        else:
+            receipt_path = state / f"tick-{number}-{int(checkpoint.get('startedAt', 0))}.json"
+            receipt = parse_receipt(receipt_path.read_text()) if receipt_path.exists() else {}
+            # Only known pre-work outcomes may retry without an original tree.
+            # Unknown, parked, active or ambiguous work must never become fresh.
+            prework = (not working and not checkpoint.get('worktree')
+                       and receipt.get('status') in {'skipped', 'idle'}
+                       and not any((pdd_state / 'worktrees' / hashed(str(repo.resolve()))).glob(f'issue-{number}*')))
+            if not prework:
+                holds[number] = {'reason': 'review:unverified-original-checkpoint'}
     try:
         catalog = json.loads(git(repo, 'show', 'origin/main:scripts/autopilot/competition-catalog.json'))
     except subprocess.CalledProcessError:

@@ -4,6 +4,11 @@ import subprocess
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
+from contextlib import redirect_stdout
+import io, json
+from types import SimpleNamespace
+import dispatch_v57 as module
 
 from dispatch_v57 import git, hashed, matching_worktree, tick_running, write_json
 
@@ -11,6 +16,22 @@ ISSUE = 33
 
 
 class DispatchTests(unittest.TestCase):
+    def test_released_label_never_overwrites_unverified_checkpoint(self):
+        for recorded in [False, True]:
+            with tempfile.TemporaryDirectory() as folder:
+                state = Path(folder)
+                checkpoint = {'issue':41, 'mode':'observe', 'provider':'codex', 'startedAt':1234, 'baseSha':'a'*40}
+                if recorded: checkpoint['worktree'] = '/preserved/issue-41'
+                write_json(state/'checkpoint-41.json', checkpoint)
+                before = (state/'checkpoint-41.json').read_bytes()
+                queue = {'number':41,'labels':[{'name':'pdd:autopilot'}], 'title':'fixture'}
+                with (state/'lock').open('a') as lock, patch.object(module,'ai_busy',return_value=False), patch.object(module,'tick_running',return_value=False), patch.object(module,'gh',side_effect=[[],[queue]]), patch.object(module,'matching_worktree',return_value=None), patch.object(module,'git',return_value='{"events":[]}'), redirect_stdout(io.StringIO()) as output:
+                    module.dispatch(SimpleNamespace(plan=True),state,state,state,{'PDD_STATE_DIR':str(state/'pdd')},lock)
+                report=json.loads(output.getvalue())
+                self.assertIsNone(report['issue'])
+                self.assertEqual(report['excluded']['41'],'review:unverified-original-checkpoint')
+                self.assertEqual((state/'checkpoint-41.json').read_bytes(),before)
+
     def test_true_interruption_recovers_exact_tree_and_preserves_dirty_files(self):
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory).resolve()

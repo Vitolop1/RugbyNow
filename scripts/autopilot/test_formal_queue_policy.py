@@ -13,7 +13,7 @@ def issue(number, *labels, body=""):
 
 class QueuePolicyTests(unittest.TestCase):
     def test_urgency_is_stable_across_input_orders(self):
-        event = {"id": "test-event", "startsOn": "2026-12-05", "source": "https://www.world.rugby/news/123",
+        event = {"competitionSlug": "svns-test", "id": "test-event", "startsOn": "2026-12-05", "source": "https://www.world.rugby/news/123",
                  "name": "Test Sevens", "season": "2026/27"}
         fingerprint = event_fingerprint(event)
         catalogue = {fingerprint: event}
@@ -66,3 +66,10 @@ class QueuePolicyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class StableFingerprintTests(unittest.TestCase):
+    def test_display_id_does_not_change_canonical_edition_fingerprint(self):
+        from queue_policy import event_fingerprint
+        event = {'competitionSlug':'svns-test', 'id': 'old', 'competitionSlug': 'svns-cape-town', 'season': '2026/2027', 'discipline': 'rugby-sevens', 'genders': ['women','men']}
+        self.assertEqual(event_fingerprint(event), event_fingerprint({**event, 'id':'new', 'season':'2026/27', 'genders':['men','women']}))
+        self.assertNotEqual(event_fingerprint(event), event_fingerprint({**event, 'season':'2027/2028'}))

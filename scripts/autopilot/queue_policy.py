@@ -4,6 +4,7 @@
 from datetime import date
 import hashlib
 import re
+from competition_discovery import normalize_edition
 
 HUMAN_LABELS = {'pdd:external', 'pdd:approval', 'pdd:needs-decision'}
 EVENT_MARKER = re.compile(r'^<!-- rugbynow:event-start:(\d{4}-\d{2}-\d{2}) -->$', re.M)
@@ -16,7 +17,9 @@ def labels_of(issue):
 
 
 def event_fingerprint(event):
-    return 'competition-gap-' + hashlib.sha256(event['id'].encode()).hexdigest()[:20]
+    identity = '|'.join([event['competitionSlug'], normalize_edition(event['season']),
+                         event.get('discipline', 'unknown'), ','.join(sorted(event.get('genders', [])))])
+    return 'competition-gap-' + hashlib.sha256(identity.encode()).hexdigest()[:20]
 
 
 def verified_event_start(issue, events):

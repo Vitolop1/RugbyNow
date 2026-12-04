@@ -63,3 +63,16 @@ test("degradation detects stale backups and delayed active schedules without tre
   assert.deepEqual(healthFindings([],"2026-10-22T02:59:00Z",summaries,[],"2026-10-22T03:00:00Z"),[]);
   assert.equal(healthFindings([],"2026-10-22T02:59:00Z",[],[run.name],"2026-10-22T03:00:00Z")[0].code,"schedule_not_observed");
 });
+
+test("recent monitor heartbeat cannot hide unsuccessful sport reads", async () => {
+  const target = {path: "/api/live-monitor", expected: 200, kind: "monitor" as const};
+  const finishedAt = new Date(Date.now() - 1000).toISOString();
+  for (const [status, sources, expected] of [
+    ["failed", [{slug: "fr-top14", status: "failed", matches: 0, active: 0}], "monitor_source_failed"],
+    ["observed", [{slug: "fr-top14", status: "observed", matches: 1, active: 2}], "monitor_source_unavailable"],
+    ["idle", [], undefined],
+  ] as const) {
+    const fetcher: typeof fetch = async () => Response.json({delayed: false, report: {finishedAt, status, sources}});
+    assert.equal((await probeEndpoint("https://rugby-now.com", target, fetcher)).issue, expected);
+  }
+});

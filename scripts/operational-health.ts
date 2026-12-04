@@ -1,7 +1,12 @@
+// Prompt: prompts/live-health.prompt.md
+
 import fs from "node:fs";
 import path from "node:path";
 import type {TeamSquad} from "../lib/squads";
 import {distribution,healthFindings,probeEndpoint,record,seasonMembershipCount,sourceAgeSeconds,summarizeRuns,type HealthMetric,type Probe,type ProbeTarget,type WorkflowRun} from "../lib/operationalHealth";
+
+import { summarizeMonitorRuns } from "../lib/liveHealth";
+import { parseLivePlan, readAuditArtifacts, runLiveAudit } from "../lib/liveAudit";
 
 async function main(){
 const args=process.argv.slice(2),option=(name:string,fallback:string)=>args.find(a=>a.startsWith(`--${name}=`))?.slice(name.length+3)??fallback;
@@ -10,6 +15,20 @@ if(base.username||base.password||base.search||base.hash||base.pathname!=="/"||![
   ||(base.protocol==="http:"&&!["localhost","127.0.0.1"].includes(base.hostname)))throw new Error("Use an HTTPS origin or local HTTP origin, without credentials, path or query.");
 const samples=Number(option("samples","3"));if(!Number.isInteger(samples)||samples<1||samples>3)throw new Error("samples must be 1..3");
 const out=option("out","logs/operational-health"),start=new Date().toISOString(),date=start.slice(0,10);
+const artifactPaths = args.filter(arg => arg.startsWith("--live-artifact=")).map(arg => arg.slice(16));
+const livePlan = option("live-plan", "");
+if (livePlan) {
+  const plan = parseLivePlan(JSON.parse(fs.readFileSync(livePlan, "utf8")), base, Date.now());
+  const live = await runLiveAudit(plan, now => readAuditArtifacts(artifactPaths, now));
+  const status = live.findings.length ? "degraded" : live.realObservation.state === "pending" ? "observation_pending" : "checks_passed";
+  const report = {schemaVersion: 1, base: base.origin, status, ...live};
+  const markdown = formatLiveReport(live);
+  writeReport(out, report, markdown);
+  console.log(JSON.stringify({report: path.join(out, "report.json"), status, requests: live.requests, realObservation: live.realObservation.state}));
+  if (args.includes("--strict") && live.findings.length) process.exitCode = 1;
+  return;
+}
+const artifacts = readAuditArtifacts(artifactPaths, Date.now());
 const metrics:HealthMetric[]=[],probes:Probe[]=[];
 function metric(area:HealthMetric["area"],name:string,value:number|string|null,unit:string,period:string,source:string,note?:string){
   metrics.push({area,name,value,unit,period,source,observedAt:new Date().toISOString(),verification:value===null?"unavailable":"observed",...(note?{note}:{})});
@@ -43,9 +62,12 @@ for(const target of [...new Map(probes.map(p=>[p.path,p])).values()]){
 }
 const snapshots=probes.filter(p=>["/api/agenda", "/api/leagues", "/api/matches"].some(prefix=>p.path.startsWith(prefix))&&p.expected===200&&p.ok);
 metric("Backend","snapshot responses on database-capable endpoints",snapshots.filter(p=>p.source==="snapshot").length,"observations",period,base.origin,"Team profiles intentionally use versioned snapshots and are excluded. Not a historical fallback rate.");
-const monitor=probes.filter(p=>p.path==="/api/live-monitor").at(-1);
+const monitorProbes = probes.filter(p => p.path === "/api/live-monitor");
+const monitor = monitorProbes.at(-1);
+const liveMonitor = summarizeMonitorRuns(monitorProbes.flatMap(p => p.monitorRun ?? []), artifacts.imports, Date.now());
 metric("Datos deportivos","live source-to-screen latency",null,"seconds",period,"source → database → API → screen","No instrumented real match sample. A heartbeat or idle report does not measure a score update.");
 metric("Automatizaciones","monitor state",monitor?.monitorStatus??null,"state",period,`${base.origin}/api/live-monitor`);
+metric("Automatizaciones","Cloudflare scheduled interval p95",liveMonitor.cloudflareIntervalsMs.p95,"ms",period,`${base.origin}/api/live-monitor`,`${liveMonitor.cloudflareIntervalsMs.n} observed intervals`);
 
 // Read-only local versioned data. No Supabase service key is loaded or needed.
 const read=(name:string)=>JSON.parse(fs.readFileSync(path.join("data",`${name}.json`),"utf8"));
@@ -104,18 +126,68 @@ for(const [area,names,source] of [
   ["Monetización",["AdSense approval","ad impressions","ad coverage","estimated revenue","page RPM"],"AdSense"],
 ] as const)for(const name of names)metric(area,name,null,"account metric",period,source,"Private account metrics are not scraped or published by this runner. Read authorized UI reports separately; unavailable never means zero.");
 const findings=healthFindings(probes,snapshot.generatedAt,runsSummary,workflows.map(record).filter(w=>w.state==="active").map(w=>String(w.name)),new Date().toISOString());
+findings.push(...liveMonitor.findings);
+if (artifacts.unreadable) findings.push({code:"live_artifact_unavailable",source:"local artifacts",
+  note:`${artifacts.unreadable} supplied files could not be read as bounded JSON.`});
 for(const feed of news.feeds.filter(f=>!f.ok))findings.push({code:"news_feed_failed",source:feed.sourceId,note:"Last feed attempt was unsuccessful; snapshot data may have been retained."});
 const report={schemaVersion:1,startedAt:start,finishedAt:new Date().toISOString(),base:base.origin,status:findings.length||githubIssue?"degraded":"checks_passed",findings,
   limitations:["Controlled probes, not 30-day uptime.","No production writes or provider scraping.","Snapshot totals exclude official overlays and are not full global coverage.","No private Google data in artifacts."],
-  metrics,probes,sourceEvidence,workflows,runsSummary,prs,githubIssue};
-fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,"report.json"),JSON.stringify(report,null,2)+"\n");
-const escape=(v:unknown)=>String(v??"No disponible").replace(/[|\r\n]/g," ");
+  metrics,probes,sourceEvidence,workflows,runsSummary,prs,githubIssue,liveMonitor};
 const markdown=`# RugbyNOW operational baseline\n\n${report.startedAt} — ${report.finishedAt}\n\n${report.limitations.join(" ")}\n\n| Area | Metric | Value | Unit | Period | Source | Verification |\n|---|---|---|---|---|---|---|\n`+
   metrics.map(m=>`| ${[m.area,m.name,m.value,m.unit,m.period,m.source,m.verification].map(escape).join(" | ")} |`).join("\n")+`\n\nStatus: ${report.status}.\n${findings.map(f=>`- ${f.code}: ${f.source}. ${f.note}`).join("\n")}\n\nSee report.json for sample counts, notes, source timestamps, failures and workflow intervals. Checks passed does not validate unavailable private metrics or a real live match.\n`;
-fs.writeFileSync(path.join(out,"report.md"),markdown);
-if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,markdown);
+writeReport(out, report, markdown + formatMonitorReport(liveMonitor));
 console.log(JSON.stringify({report:path.join(out,"report.json"),probes:probes.length,unexpected:probes.filter(p=>!p.ok).map(p=>({path:p.path,issue:p.issue})),githubIssue}));
 
 if(args.includes("--strict")&&report.status!=="checks_passed")process.exitCode=1;
 }
+const escape = (v: unknown) => String(v ?? "No disponible").replace(/[|\r\n]/g, " ");
+
+function writeReport(out: string, report: unknown, markdown: string) {
+  fs.mkdirSync(out, {recursive: true});
+  fs.writeFileSync(path.join(out, "report.json"), JSON.stringify(report, null, 2) + "\n");
+  fs.writeFileSync(path.join(out, "report.md"), markdown);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, markdown);
+}
+
+function formatMonitorReport(monitor: ReturnType<typeof summarizeMonitorRuns>) {
+  const interval = monitor.cloudflareIntervalsMs;
+  const lines = monitor.providers.map(p =>
+    `- ${escape(p.provider)}/${escape(p.competition)} · ${p.executions} runs · ${p.valid} valid · ${p.failed} failed · ${p.consecutiveFailures} consecutive failures`);
+  return `\n## Scheduler and providers\n\nCloudflare · ${monitor.cloudflareRuns} runs · ${interval.n} intervals · p95 ${escape(interval.p95)} ms.\n\n${lines.join("\n")}\n`;
+}
+
+function formatLiveReport(report: Awaited<ReturnType<typeof runLiveAudit>>) {
+  const lines = [
+    "# RugbyNOW live observation",
+    "",
+    `${report.startedAt} — ${report.finishedAt}`,
+    "",
+    `Real observation: ${report.realObservation.state}. ${report.realObservation.reasons.join("; ")}`,
+    `Requests: ${report.requests.used}/${report.requests.budget}. Stop: ${report.stopReason}.`,
+    "",
+    `Requested active intervals · source ${report.configuredIntervalsMs.source / 1000}s · API ${report.configuredIntervalsMs.api / 1000}s · DOM ${report.configuredIntervalsMs.dom / 1000}s · idle ${report.configuredIntervalsMs.idle / 1000}s.`,
+    "",
+    ...report.findings.map(f => `- ${escape(f.code)} · ${escape(f.source)} · ${f.note}`),
+    "",
+    ...report.matches.flatMap(m => [
+      `## ${escape(m.identity.competition)} · ${m.identity.matchId}`,
+      "",
+      `Window: ${m.window.from} — ${m.window.to}. Changes: ${m.changes.filter(change => !change.initial).length}.`,
+      `Missing evidence: ${m.missing.join(", ") || "none"}.`,
+      `Browser match requests during activity · ${m.browserApiIntervalsMs.n} intervals · p50 ${escape(m.browserApiIntervalsMs.p50)} ms.`,
+      ...Object.entries(m.counts).map(([stage, count]) =>
+        `- ${stage} · ${count.polls} polls · ${count.failedPolls} failed · ${count.acceptedObservations} accepted observations · ${count.rejectedObservations} rejected observations`),
+      ...Object.entries(m.intervalsMs).map(([stage, values]) =>
+        `- ${stage} · ${values.active.n} active intervals · p50 ${escape(values.active.p50)} ms · p95 ${escape(values.active.p95)} ms · ${values.idle.n} idle intervals`),
+      ...Object.entries(m.latenciesMs).map(([segment, values]) =>
+        `- ${segment} · ${values.n} samples · p50 ${escape(values.p50)} ms · p95 ${escape(values.p95)} ms · max ${escape(values.max)} ms`),
+      "",
+    ]),
+  ];
+  const latency = report.sourceToScreenMs;
+  const actions = report.actions.map(run => `- ${escape(run.name)} · ${run.runs} runs · ${run.observedGapsMinutes.n} intervals · p50 ${escape(run.observedGapsMinutes.p50)} min · p95 ${escape(run.observedGapsMinutes.p95)} min · max ${escape(run.observedGapsMinutes.max)} min`);
+  return lines.join("\n") + `\nSource-to-screen · ${latency.n} samples · p95 ${escape(latency.p95)} ms.\n`
+    + formatMonitorReport(report.monitor) + "\n## Actions\n\n" + (actions.join("\n") || "No workflow run artifact supplied.") + "\n";
+}
+
 void main().catch(()=>{console.error("Operational audit failed before completing; inspect inputs and read access. A partial report is not a successful baseline.");process.exitCode=1;});

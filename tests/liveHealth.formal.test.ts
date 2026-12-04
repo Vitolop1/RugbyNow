@@ -3,7 +3,7 @@ import test from "node:test";
 import { createRequire } from "node:module";
 const formalRequire = createRequire(`${process.cwd()}/tests/formal-runtime.cjs`);
 formalRequire("tsx/cjs");
-const { assessLiveMonitor } = formalRequire("../lib/liveHealth.ts") as typeof import("../lib/liveHealth");
+const { assessLiveMonitor, assessSportAge, readScoreVersion } = formalRequire("../lib/liveHealth.ts") as typeof import("../lib/liveHealth");
 
 test("finite grid: clock validity, source truth and production non-verification remain independent", () => {
   const stamp = "2026-11-30T10:00:00.000Z";
@@ -42,4 +42,36 @@ test("finite grid: clock validity, source truth and production non-verification 
     worlds++;
   }
   assert.equal(worlds, 252);
+});
+
+test("active sporting freshness is independent of the heartbeat across the threshold grid", () => {
+  const now = Date.parse("2026-12-04T15:00:00.000Z");
+  for (const status of ["LIVE", "HT", "NS", "FT", "postponed", "suspended", "CANC"]) {
+    for (const offset of [-1, 0, 119999, 120000, 120001, 179999, 180000, 180001]) {
+      const timestamp = new Date(now - offset).toISOString();
+      const assessment = assessSportAge(status, timestamp, now);
+      assert.equal(assessment.ageMs, offset < 0 ? null : offset);
+      assert.equal(assessment.state, ["LIVE", "HT"].includes(status)
+        ? offset < 0 ? "unavailable" : offset > 120000 ? "delayed" : "recent"
+        : "inactive");
+    }
+  }
+  for (const value of [undefined, null, "2026-02-30T00:00:00.000Z", 0, "2026-12-04"]) {
+    assert.deepEqual(assessSportAge("HT", value, now), {ageMs: null, state: "unavailable"});
+  }
+});
+
+test("the score version grid accepts exact UTC instants without normalizing malformed inputs", () => {
+  const now = Date.parse("2026-12-04T15:00:01.000Z");
+  const seconds = "2026-12-04T15:00:00";
+  for (const zone of ["Z", "+00:00", "-00:00", "+01:00", ""]) {
+    for (const [fraction, canonical] of [["", ".000"], [".1", ".100"], [".123", ".123"],
+      [".123000", ".123"], [".123456", null], [".1230000", null]] as const) {
+      assert.equal(readScoreVersion(seconds + fraction + zone, now),
+        canonical && (zone === "Z" || zone === "+00:00") ? seconds + canonical + "Z" : null);
+    }
+  }
+  for (const value of ["2026", "2026-02-30T00:00:00Z", "2026-12-04T15:00:02Z", null]) {
+    assert.equal(readScoreVersion(value, now), null);
+  }
 });

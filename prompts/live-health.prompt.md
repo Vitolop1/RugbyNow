@@ -77,3 +77,56 @@ Story: [live-health](../user_stories/live-health.md).
 Native examples cover all Story criteria. A finite grid imports the real module
 and covers statuses, timing boundaries, invalid JSON values and forged evidence.
 Root verification exercises the real local Worker HTTP route separately.
+
+## Independent operational evidence
+
+Owns `lib/liveAudit.ts` and `scripts/operational-health.ts` as well.
+The operational CLI offers its existing bounded baseline and a live-plan mode.
+Both write JSON and Markdown, with strict mode failing for operational findings.
+The baseline preserves probe, snapshot inventory, source, workflow, traffic and
+monetization reporting. Assess monitor transport, heartbeat and sporting
+evidence separately. Deduplicate Cloudflare scheduled instants for cadence and
+source attempts, and preserve Actions run creation intervals separately. An
+idle report contributes cadence only. Consume existing local per-source Actions
+artifacts when supplied. A green run or aggregate write count never confirms an
+individual update. Use an optional event-level chain of receipt and write
+evidence when available. Read these artifacts at the end of live-plan sampling
+so they can record receipts and writes from the observation window itself.
+
+- Accept at most three exact match identities, an explicit UTC window per match,
+  an absolute UTC deadline, source/API/DOM frequencies, and a finite request
+  budget. Admit opt-in, public GET sources or loopback replay, with no credentials,
+  redirects, scraping bypasses or writes. Count same-origin browser HTTP and
+  background polling against the same budget. Block external resources and
+  service workers. Use normal API reads and a visible match scoreboard. Poll
+  more slowly outside active windows. Poll the results feed only for bounded
+  recovery when a previously active fixture is missing; only an explicit FT
+  finishes it. Keep partial observations and distinguish replay from public evidence.
+- Match evidence requires provider, event ID, match ID, competition, edition,
+  discipline and both ordered teams. Preserve explicit source status and scores
+  including zero. Never infer status, minute, score, source publication time
+  or write acknowledgement. Record first-seen and publication time independently.
+  Compare by explicit version/receipt evidence where known. Allow a newer score
+  correction and reject older or conflicting versions. An unknown version cannot
+  overwrite a known version. Match API and visible DOM evidence to an ordered
+  change; a stale response or repeated score alone cannot prove propagation.
+  When a write is known, require the same stored version from the Supabase API.
+  Tie the visible scoreboard to a matching response received by its own browser.
+  Use the scoreboard's displayed receipt timestamp for LIVE/HT when available.
+  Accept an API or displayed version only as an exact UTC instant with
+  millisecond precision. Equivalent UTC notation retains the same version ID.
+  Preserve the last known active shadow read through a failed read of the same
+  competition. An idle tick does not supply fresh sporting evidence.
+  Treat ambiguous or unavailable segments as null and keep the last valid state.
+- A confirmed LIVE/HT observation with sporting evidence older than 120000 ms
+  produces a finding independently of the heartbeat; age equal to the limit is
+  acceptable. Use a null age for missing, malformed or future timestamps.
+  Alert when an observed active change takes more than 120000 ms from source
+  publication to the visible scoreboard, even if the scoreboard has recovered.
+  Two failed distinct attempts in a row for the same provider and competition
+  produce a finding; a subsequent validated read resets the streak.
+- Reveal attempted requests, valid/failed reads, observed changes and sample
+  counts. Report empirical cadence and latency distributions, with null
+  percentiles, maximum and rate when no usable denominator exists. Require an
+  observed public sporting change in each of three distinct competitions plus
+  all five stage timestamps before reporting complete real observation.

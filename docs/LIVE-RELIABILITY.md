@@ -145,3 +145,39 @@ Segunda lectura real, run **40005877056**: 18:46 UTC, ocho escrituras en tres co
 Build Next y empaquetado completo OpenNext pasaron. Vista de escritorio revisada con badge rojo/texto blanco, cinco filas y filtro de vivo; captura fuera de Git en `research/live-incident-2026-10-23/red-live-desktop.png`. El override móvil de Chrome no se aplicó (se comprobó viewport real de 1536); un marco auxiliar de 390 no expuso el contenido de la agenda. No se presenta eso como revisión móvil aprobada. ES/EN/FR/IT y movimiento reducido tienen cobertura de componente/CSS; la inspección móvil interactiva completa sigue pendiente. No se desplegó la aplicación ni se fusionó el PR #29; la publicación requiere aprobación del dueño.
 
 Tercera pasada acotada **40006291548**, terminada con éxito a las 18:49:49 UTC: diez encuentros confirmados LIVE en las tres competiciones; Cardiff–Sharks y Gloucester–Bath ya recibieron su primera observación 0–0/3′. Narbonne–Brive pasa a 32–26/74′, Aurillac–Nevers a 27–16/60′ y Soyaux–Dax a 35–7/55′. API pública y navegador muestran el tercer tanteador Narbonne sin recarga manual. Esto verifica recuperación y cambios sucesivos reales, incluidos ceros; sigue sin medir el instante original de cada cambio, una distribución de latencia, HT/FT completos o la autonomía continua del scheduler. Los runs fueron iniciados manualmente dentro de esta intervención, no activados como un servicio nuevo.
+
+## LIVE 3.0 · Medición independiente de solo lectura
+
+### Línea de base del 4/12/2026
+
+| Observación | Muestra | Resultado |
+| --- | --- | --- |
+| Auditoría pública a las 15:09 UTC | 27 GET, cero respuestas inesperadas | Estado degradado por demoras de dos workflows y el último intento fallido del feed de noticias ESPN. [Informe de Actions](https://github.com/Vitolop1/RugbyNow/actions/runs/47361459106) |
+| Actions `sync-matches` y `sync-live` | 35 y 15 intervalos entre inicios de ejecuciones programadas | Medianas de 221,85 y 528,33 min, p95 de 739,02 y 1.566,22 min. Ambos se configuraron cada cinco minutos. Los intervalos describen al scheduler. [Informe de Actions](https://github.com/Vitolop1/RugbyNow/actions/runs/47361459106) |
+| Último `sync-live` revisado | Una ejecución a las 09:09 UTC | Terminó verde en modo descubrimiento, con cero candidatos. La ejecución fallida anterior registró `empty_source` de Flashscore para SRA y conservó los datos previos. [Ejecución verde](https://github.com/Vitolop1/RugbyNow/actions/runs/47303762790), [ejecución fallida](https://github.com/Vitolop1/RugbyNow/actions/runs/47158856298) |
+| Monitor Cloudflare | Tres ticks distintos a las 17:38:23, 17:39:23 y 17:40:23 UTC | Dos intervalos de 60 s. Los tres ticks informaron `idle`, con cero fuentes deportivas leídas. [Monitor público](https://rugby-now.com/api/live-monitor) |
+| Agenda pública | Consulta a las 17:37:14 UTC | 511 entradas en la ventana devuelta, 485 NS y 26 FT. Cero LIVE/HT visibles en esa muestra. [API de agenda](https://rugby-now.com/api/agenda?date=2026-12-04) |
+
+El recorrido activo sigue siendo fuente → importador de Actions → Supabase → API y posibles respaldos/caché → navegador. El monitor LNR de Cloudflare es independiente y escribe observaciones en R2. El timestamp `updated_at` indica la versión observada por el importador. El instante en que la fuente publicó el cambio y el ACK de la escritura se registran por separado cuando hay evidencia específica. Las frecuencias medidas del scheduler y del navegador se informan aparte de la latencia deportiva.
+
+### Protocolo reproducible
+
+Ejecutá el auditor desde un entorno con Chromium de Playwright instalado. Usá un plan local fuera de Git y una carpeta distinta para cada informe.
+
+```bash
+npm run audit:health -- --strict \
+  --base=https://rugby-now.com --out=/tmp/rugbynow-live/reporte \
+  --live-plan=/tmp/rugbynow-live/plan.json \
+  --live-artifact=/tmp/rugbynow-live/acciones.json \
+  --live-artifact=/tmp/rugbynow-live/eventos.json
+```
+
+1. Elegí tres partidos reales de competiciones distintas. Para cada uno cotejá el ID externo del evento, el ID de RugbyNOW, la competición, la edición, la modalidad y ambos equipos en orden. Comprobá el `source_url` que entrega la API para esa fila y usalo como `apiEventUrl`. Confirmá el permiso y el límite de consulta de la fuente elegida antes de fijar la frecuencia.
+2. El plan lleva `mode: "public"`, `deadline` UTC con milisegundos dentro de ocho horas, `requestBudget` de 1 a 10.000 e `intervalSeconds` con `source` de 30–60, `api` y `dom` de 10–15 e `idle` de 60–600. En `matches`, cada entrada usa `identity` con `provider`, `eventId`, `matchId`, `competition`, `edition`, `discipline`, `home` y `away`, una `window` con `from` y `to` UTC, `sourceFormat`, `liveUrl`, `apiEventUrl` y, si corresponde, `resultsUrl`. Ajustá el presupuesto a toda la ventana, incluyendo solicitudes de la ficha, sus assets y su propio sondeo.
+3. El formato `lnr` reutiliza el lector oficial de Top 14 y Pro D2. Ese payload da el tanteador y el estado, sin timestamp de publicación de cada cambio. El formato `json` admite un feed autorizado que entregue un objeto `events` con identidades exactas y los campos `status`, `homeScore`, `awayScore` y, si la fuente los expone, `publishedAt` y `versionAt` UTC. Para completar tres competiciones con latencia de publicación hace falta un feed autorizado que publique esos instantes. Para repetir con datos controlados usá `mode: "replay"` y URLs de loopback.
+4. Los artefactos opcionales pueden ser la respuesta de lectura de Actions con `workflow_runs`, JSON individuales de `source-health` o eventos específicos de `receipt` y `write`. Para esos eventos incluí la identidad completa, el estado, ambos puntajes, `stage`, `at` (instante de recepción o de ACK) y `versionAt` (la versión enviada como `updated_at`). Escribí esos archivos completos antes de terminar la ventana. El auditor los lee al final. Los artefactos actuales del importador aportan intentos y conteos por proveedor. La recepción y ACK de cada actualización individual quedan pendientes de acceso a esa evidencia.
+5. Revisá `report.json` y `report.md`. Los hallazgos incluyen la falta de evidencia durante LIVE/HT, la demora mayor a 120 s y dos lecturas fallidas consecutivas por proveedor y competición. `--strict` devuelve error ante hallazgos. `observation_pending` distingue una corrida sin evidencia suficiente. Revisá `realObservation` para saber si hubo un cambio correlacionado desde publicación de origen hasta pantalla en cada una de las tres competiciones. Un replay sigue pendiente de observación real, incluso con toda la traza local.
+
+El navegador de observación bloquea publicidad, analítica y solicitudes fuera del recorrido. El auditor registra estados explícitos y admite correcciones de tanteador. Las escrituras, los cambios de cron, la contratación de fuentes y la activación de un recolector quedan fuera de esta entrega. El aviso de 120 s se emite en el informe y en la salida estricta del auditor. El período de ejecución de la auditoría existente y la entrega de avisos externos siguen sujetos a revisión operativa.
+
+Se ensayó el comando completo en loopback con la ficha real de Next y Chromium. El replay correlacionó una actualización en las cinco etapas, con 30 solicitudes usadas de un presupuesto de 100 y dos intervalos de sondeo de la ficha de 15,007 y 15,043 s. El informe conservó `observation_pending`. La simulación prueba el recorrido técnico y el presupuesto del auditor. La muestra deportiva real sigue pendiente.

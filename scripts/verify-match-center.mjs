@@ -88,7 +88,8 @@ try {
         }
         if (name === "live") await labelLive(page);
         await screenshot(page, name, width, theme);
-        await c.close();
+        await c.unrouteAll({ behavior: "wait" });
+      await c.close();
       }
     }
     writeFileSync(`${out}/results.json`, JSON.stringify({ base, shots: 12, live: "browser-only test fixture" }, null, 2));
@@ -189,6 +190,7 @@ try {
       if (lang === "es") await screenshot(page, "pending", width, theme);
       assert.deepEqual(errors, []);
       report.push({ width, lang, theme });
+      await c.unrouteAll({ behavior: "wait" });
       await c.close();
     }
 
@@ -206,6 +208,7 @@ try {
         assert.match(await meeting.textContent(), /2025\/2026/);
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      await c.unrouteAll({ behavior: "wait" });
       await c.close();
     }
 
@@ -223,6 +226,7 @@ try {
       assert.match(await live.textContent(), /23/);
       await labelLive(page);
       await screenshot(page, "live", width, theme);
+      await c.unrouteAll({ behavior: "wait" });
       await c.close();
     }
     writeFileSync(`${out}/results.json`, JSON.stringify({ passed: true, report,

@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "reports": [
+    {
+      "width": 1440,
+      "languages": 4,
+      "themes": 3,
+      "venues": 9,
+      "initialHtml": true,
+      "keyboard": true,
+      "search": true,
+      "preservedDirectory": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "languages": 4,
+      "themes": 3,
+      "venues": 9,
+      "initialHtml": true,
+      "keyboard": true,
+      "search": true,
+      "preservedDirectory": true,
+      "errors": []
+    }
+  ]
+}

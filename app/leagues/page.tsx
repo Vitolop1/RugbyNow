@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import catalog from "@/scripts/autopilot/competition-catalog.json";
+import {verifiedSevensStops} from "@/lib/sevensCalendar";
 import LeaguesClient from "@/app/leagues/LeaguesClient";
 import { buildStaticMetadata } from "@/lib/seo";
 
@@ -17,6 +19,8 @@ export const metadata: Metadata = buildStaticMetadata({
   ],
 });
 
+export const dynamic = "force-dynamic";
+
 export default function LeaguesPage() {
-  return <LeaguesClient />;
+  return <LeaguesClient sevensStops={verifiedSevensStops(catalog)} calendarDay={new Date().toISOString().slice(0,10)} />;
 }

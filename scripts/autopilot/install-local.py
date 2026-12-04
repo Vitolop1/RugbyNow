@@ -13,7 +13,12 @@ bin_dir = home/'.local/bin'
 bin_dir.mkdir(parents=True,exist_ok=True)
 unit_dir = home/'.config/systemd/user'
 unit_dir.mkdir(parents=True,exist_ok=True)
-for name in ['opportunities.py','test_opportunities.py','progress.py','test_progress.py','benchmark.mjs','quota_policy.py','dispatch_v57.py','test_quota_policy.py']:
+for name in [
+        'opportunities.py', 'test_opportunities.py', 'progress.py', 'test_progress.py',
+        'benchmark.mjs', 'quota_policy.py', 'dispatch_v57.py', 'test_quota_policy.py',
+        'queue_policy.py', 'resume-v57.mjs', 'competition-catalog.json', 'competition_discovery.py',
+        'test_formal_queue_policy.py', 'test_competition_discovery.py', 'test_dispatch_v57.py',
+]:
     shutil.copyfile(source/name,runtime/name)
 for name in ['rugbynow-autopilot-start','rugbynow-autopilot-stop','rugbynow-autopilot-status','rugbynow-wsl-keepalive','rugbynow-codex']:
     shutil.copyfile(source/name,bin_dir/name)

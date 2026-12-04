@@ -10,6 +10,7 @@ Environment=NEXT_TELEMETRY_DISABLED=1
 ExecStart=/usr/bin/python3 /home/pc/.local/lib/rugbynow-autopilot/dispatch_v57.py
 TimeoutStartSec=4h
 KillMode=control-group
+OOMPolicy=kill
 Nice=10
 CPUQuota=800%
 MemoryMax=4G

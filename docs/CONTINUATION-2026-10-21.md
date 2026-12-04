@@ -136,3 +136,5 @@ PR114 adoptado en main0251474; rama release/consolidated-20261202 reúne PR116(b
 ## Autopilot 2.0 — checkpoint 4/12/2026
 
 Rama `feat/autopilot-continuous-discovery`, árbol `/home/pc/rugbynow-autonomy-v2`. Implementados: calendario público de nueve sedes SVNS 2026/27, descubrimiento diario y monitoreo estricto en nube, prioridades P0/eventos y recuperación acotada del árbol LIVE3 #33. No afirmar publicación antes del despliegue. Conservar #33 y su trabajo original; no reiniciar investigación general. Próximo paso: concluir gates, revisión independiente, integración/publicación autorizada de esta entrega e instalar runtime revisado; mantener observe y aprobación futura.
+
+PR #127: validación final completa aprobada, incluidos once recorridos de navegador y calendario 4 idiomas/3 temas. Revisiones independientes y evidencia en docs/evidence/autopilot-v2. Pendiente confirmar integración y despliegue real antes de declarar publicado.

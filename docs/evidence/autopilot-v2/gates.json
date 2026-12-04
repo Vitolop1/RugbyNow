@@ -1,0 +1,30 @@
+[
+  {
+    "check": "native",
+    "exit": 0
+  },
+  {
+    "check": "lint",
+    "exit": 0
+  },
+  {
+    "check": "types",
+    "exit": 0
+  },
+  {
+    "check": "pdd-lint",
+    "exit": 0
+  },
+  {
+    "check": "pdd-autonomy",
+    "exit": 0
+  },
+  {
+    "check": "pdd-calendar",
+    "exit": 0
+  },
+  {
+    "check": "browser-suite",
+    "exit": 0
+  }
+]

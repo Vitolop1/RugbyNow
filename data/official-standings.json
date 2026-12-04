@@ -4,7 +4,7 @@
       "competitionSlug": "ar-urba-top14",
       "season": "2026",
       "sourceUrl": "https://urba.org.ar/",
-      "checkedAt": "2026-12-03T05:16:12.683Z",
+      "checkedAt": "2026-12-04T04:49:47.488Z",
       "roundDate": "2026-11-07",
       "rows": [
         {
@@ -210,8 +210,8 @@
       "season": "2026/2027",
       "sourceUrl": "https://prod2.lnr.fr/classement",
       "sourceName": "LNR · PRO D2",
-      "checkedAt": "2026-12-03T05:16:13.609Z",
-      "roundDate": "2026-11-27",
+      "checkedAt": "2026-12-04T04:49:48.477Z",
+      "roundDate": "2026-12-03",
       "phase": "regular",
       "rows": [
         {
@@ -232,13 +232,13 @@
           "team": "Provence Rugby",
           "slug": "provence-rugby",
           "pts": 46,
-          "pj": 12,
+          "pj": 13,
           "w": 10,
           "d": 1,
-          "l": 1,
+          "l": 2,
           "bonus": 4,
-          "pf": 402,
-          "pa": 259
+          "pf": 415,
+          "pa": 295
         },
         {
           "position": 3,
@@ -268,6 +268,19 @@
         },
         {
           "position": 5,
+          "team": "Biarritz Olympique PB",
+          "slug": "biarritz",
+          "pts": 33,
+          "pj": 13,
+          "w": 7,
+          "d": 1,
+          "l": 5,
+          "bonus": 3,
+          "pf": 367,
+          "pa": 404
+        },
+        {
+          "position": 6,
           "team": "Valence Romans",
           "slug": "valence-romans",
           "pts": 32,
@@ -280,7 +293,7 @@
           "pa": 320
         },
         {
-          "position": 6,
+          "position": 7,
           "team": "Stade Aurillacois",
           "slug": "aurillac",
           "pts": 31,
@@ -293,7 +306,7 @@
           "pa": 390
         },
         {
-          "position": 7,
+          "position": 8,
           "team": "Soyaux-Angoulême XV",
           "slug": "soyaux-angouleme",
           "pts": 30,
@@ -306,7 +319,7 @@
           "pa": 288
         },
         {
-          "position": 8,
+          "position": 9,
           "team": "SU Agen",
           "slug": "agen",
           "pts": 30,
@@ -319,7 +332,7 @@
           "pa": 318
         },
         {
-          "position": 9,
+          "position": 10,
           "team": "US Montauban",
           "slug": "montauban",
           "pts": 29,
@@ -330,19 +343,6 @@
           "bonus": 1,
           "pf": 281,
           "pa": 388
-        },
-        {
-          "position": 10,
-          "team": "Biarritz Olympique PB",
-          "slug": "biarritz",
-          "pts": 28,
-          "pj": 12,
-          "w": 6,
-          "d": 1,
-          "l": 5,
-          "bonus": 2,
-          "pf": 331,
-          "pa": 391
         },
         {
           "position": 11,
@@ -430,7 +430,7 @@
       "phase": "pool",
       "sourceName": "EPCR",
       "sourceUrl": "https://www.epcrugby.com/champions-cup/matches/pool-tables",
-      "checkedAt": "2026-12-03T05:16:15.866Z",
+      "checkedAt": "2026-12-04T04:49:50.331Z",
       "roundDate": null,
       "rows": [
         {
@@ -849,7 +849,7 @@
       "phase": "pool",
       "sourceName": "EPCR",
       "sourceUrl": "https://www.epcrugby.com/challenge-cup/matches/pool-tables",
-      "checkedAt": "2026-12-03T05:16:16.669Z",
+      "checkedAt": "2026-12-04T04:49:50.969Z",
       "roundDate": null,
       "rows": [
         {
@@ -1165,7 +1165,7 @@
       "season": "2026/2027",
       "sourceUrl": "https://top14.lnr.fr/classement",
       "sourceName": "LNR · TOP 14",
-      "checkedAt": "2026-12-03T05:16:14.729Z",
+      "checkedAt": "2026-12-04T04:49:49.277Z",
       "roundDate": "2026-11-29",
       "phase": "regular",
       "rows": [

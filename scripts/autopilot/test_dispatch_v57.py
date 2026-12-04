@@ -16,6 +16,13 @@ ISSUE = 33
 
 
 class DispatchTests(unittest.TestCase):
+    def test_prework_outage_retries_but_claim_loss_never_becomes_fresh(self):
+        from dispatch_v57 import is_prework_receipt
+        for stage in ['classify', 'beef', 'solve', 'verify', None]:
+            self.assertEqual(is_prework_receipt({'status':'parked', 'stage':stage}), stage in {'classify','beef'})
+        for reason in ['blocked-by', 'bundled-child', 'local-lock-busy', 'claim-not-acquired', 'claim-lost', None]:
+            self.assertEqual(is_prework_receipt({'status':'skipped', 'reason':reason}), reason in {'blocked-by','bundled-child','local-lock-busy','claim-not-acquired'})
+
     def test_released_label_never_overwrites_unverified_checkpoint(self):
         for recorded in [False, True]:
             with tempfile.TemporaryDirectory() as folder:

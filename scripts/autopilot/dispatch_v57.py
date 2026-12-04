@@ -140,6 +140,17 @@ def parse_receipt(raw):
     return reply if isinstance(reply, dict) else {}
 
 
+def is_prework_receipt(receipt):
+    status = receipt.get('status')
+    if status == 'idle':
+        return True
+    if status == 'parked':
+        return receipt.get('stage') in {'classify', 'beef'}
+    return status == 'skipped' and receipt.get('reason') in {
+        'blocked-by', 'bundled-child', 'local-lock-busy', 'claim-not-acquired',
+    }
+
+
 def get_hold(state, issue):
     hold = read_json(state / f'hold-{issue}.json')
     if not hold:
@@ -200,7 +211,7 @@ def dispatch(args, home, repo, state, env, lock):
             # Only known pre-work outcomes may retry without an original tree.
             # Unknown, parked, active or ambiguous work must never become fresh.
             prework = (not working and not checkpoint.get('worktree')
-                       and receipt.get('status') in {'skipped', 'idle'}
+                       and is_prework_receipt(receipt)
                        and not any((pdd_state / 'worktrees' / hashed(str(repo.resolve()))).glob(f'issue-{number}*')))
             if not prework:
                 holds[number] = {'reason': 'review:unverified-original-checkpoint'}

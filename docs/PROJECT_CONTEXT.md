@@ -187,3 +187,7 @@ El dueño informó rechazo de AdSense por contenido de bajo valor. Mantener meta
 ## Descubrimiento y recuperación segura (4/12/2026)
 
 Una reserva pdd:working no prueba actividad: LIVE3 #33 quedó así tras OOM del cgroup de 4 GiB. Recuperar solo con checkpoint, identidad Git, lease nativo y ausencia de procesos; preservar el mismo árbol y cambios inéditos. No aumentar memoria ni reiniciar en bucle. El calendario SVNS revisado distingue 2026/27 de 2026 y ofrece fechas civiles con atribución CC BY-SA; la API remota aporta pistas, nunca confirmación automática de datos deportivos. El publicador diario vive únicamente en GitHub Actions; la investigación local es semanal, report-only y comparte el único slot de IA. Procedimientos en docs/AUTOPILOT.md.
+
+## Valor original y consentimiento publicitario
+
+La prioridad de AdSense del 4/12/2026 exige herramientas/análisis originales con muestra y metodología, no volumen de artículos. Publisher verificado y ads.txt no equivalen a sitio aprobado; mantener not-approved hasta comprobar Ready y CMP aplicable. La elección actual de Analytics no es CMP certificada. No declarar bots por país ni activar exclusiones irreversibles sin evidencia. Continuidad y tareas reutilizadas en docs/MONETIZATION-QUALITY.md.

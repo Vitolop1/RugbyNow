@@ -2,7 +2,7 @@
   "sourceName": "LNR · Pro D2",
   "sourceUrl": "https://prod2.lnr.fr/calendrier-et-resultats",
   "season": "2026/2027",
-  "checkedAt": "2026-12-04T15:22:59.249Z",
+  "checkedAt": "2026-12-04T22:45:57.996Z",
   "fixtures": [
     {
       "sourceId": 12007,
@@ -1357,7 +1357,7 @@
       "home": "Aurillac",
       "away": "Soyaux Angouleme",
       "date": "2026-12-04",
-      "startsAt": "2026-12-04T18:30:00.000Z",
+      "startsAt": null,
       "windowFrom": "2026-12-04",
       "windowTo": "2026-12-04",
       "sourceUrl": "https://prod2.lnr.fr/feuille-de-match/2026-2027/j13/12103-aurillac-angouleme"
@@ -1371,7 +1371,7 @@
       "home": "Beziers",
       "away": "Brive",
       "date": "2026-12-04",
-      "startsAt": "2026-12-04T18:00:00.000Z",
+      "startsAt": null,
       "windowFrom": "2026-12-04",
       "windowTo": "2026-12-04",
       "sourceUrl": "https://prod2.lnr.fr/feuille-de-match/2026-2027/j13/12104-beziers-brive"
@@ -1399,7 +1399,7 @@
       "home": "Montauban",
       "away": "Valence Romans",
       "date": "2026-12-04",
-      "startsAt": "2026-12-04T18:30:00.000Z",
+      "startsAt": null,
       "windowFrom": "2026-12-04",
       "windowTo": "2026-12-04",
       "sourceUrl": "https://prod2.lnr.fr/feuille-de-match/2026-2027/j13/12106-montauban-valence-romans"
@@ -1413,7 +1413,7 @@
       "home": "Narbonne",
       "away": "Agen",
       "date": "2026-12-04",
-      "startsAt": "2026-12-04T20:00:00.000Z",
+      "startsAt": null,
       "windowFrom": "2026-12-04",
       "windowTo": "2026-12-04",
       "sourceUrl": "https://prod2.lnr.fr/feuille-de-match/2026-2027/j13/12107-narbonne-agen"
@@ -1427,7 +1427,7 @@
       "home": "Nevers",
       "away": "Dax",
       "date": "2026-12-04",
-      "startsAt": "2026-12-04T18:30:00.000Z",
+      "startsAt": null,
       "windowFrom": "2026-12-04",
       "windowTo": "2026-12-04",
       "sourceUrl": "https://prod2.lnr.fr/feuille-de-match/2026-2027/j13/12108-nevers-dax"
@@ -1441,7 +1441,7 @@
       "home": "Nice",
       "away": "Colomiers",
       "date": "2026-12-04",
-      "startsAt": "2026-12-04T18:30:00.000Z",
+      "startsAt": null,
       "windowFrom": "2026-12-04",
       "windowTo": "2026-12-04",
       "sourceUrl": "https://prod2.lnr.fr/feuille-de-match/2026-2027/j13/12109-nice-colomiers"
@@ -1455,7 +1455,7 @@
       "home": "Oyonnax",
       "away": "Grenoble",
       "date": "2026-12-04",
-      "startsAt": "2026-12-04T20:00:00.000Z",
+      "startsAt": null,
       "windowFrom": "2026-12-04",
       "windowTo": "2026-12-04",
       "sourceUrl": "https://prod2.lnr.fr/feuille-de-match/2026-2027/j13/12110-oyonnax-grenoble"

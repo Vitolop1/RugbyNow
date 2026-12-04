@@ -71,3 +71,5 @@ Deep-link discovery must survive the parent moving a future fixture into the sel
 Deep-link browser assertions first wait until the referenced future fixture has moved out of the upcoming preview into the selected day, then require its visibility and unchanged collapsed storage. A briefly visible preview copy cannot stand in for the final selected-day fixture.
 
 Agenda disclosures optionally include an explicit discipline in the stored identity when it differs from the catalogue discipline. Existing two-field keys remain valid for the default catalogue modality.
+
+The existing More menu adds a link to the populated RugbyNow Insights comparator. The five primary sports destinations remain unchanged.

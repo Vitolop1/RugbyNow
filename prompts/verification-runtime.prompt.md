@@ -46,3 +46,5 @@ Run verify-agenda-stability.mjs and verify-ad-browser.mjs serially before verify
 The production-build browser suite also runs verify-sevens-calendar.mjs against the same owned server. It requires all nine reviewed venue records in initial HTML, civil dates, four languages/three themes at desktop/mobile, a native keyboard disclosure, localized search, attribution and existing league links. Preserve all previous journeys. Native CLI tests include all Python dispatcher/discovery regressions through tests/autopilotDiscovery.test.ts; no model or sporting writes are permitted.
 
 Browser regressions retain all assertions: await the restored highlight state and focus before checking it; await in-flight mocked routes before closing Match Center contexts. Directory assertions select the directory link, not a hidden mobile sidebar duplicate.
+
+Run verify-adsense-value.mjs after all previous browser journeys on the same owned server using INSIGHTS_QA_URL. It exercises real default Insights server HTML, snapshot selections, linked match details, localized trust pages and absent advertising requests. No existing journeys are removed.

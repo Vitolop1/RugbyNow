@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import EditorialFooter from "./editorial/EditorialFooter";
 import SiteHeader from "./SiteHeader";
 import CompetitionSidebar from "./CompetitionSidebar";
 import AdvertisingPlacement from "./AdvertisingPlacement";
@@ -13,7 +13,7 @@ export default function PortalShell({title,subtitle,children,advertising=true,ad
         {advertising&&advertisingPosition==="before"&&<AdvertisingPlacement placement="leaderboard"/>}
         {children}
         {advertising&&advertisingPosition==="after"&&<AdvertisingPlacement placement="leaderboard"/>}
-        <footer className={s.footer}><b>RUGBYNOW</b><Link href="/">Agenda</Link><Link href="/advertise">Publicidad / Ads</Link><Link href="/sources">Fuentes / Sources</Link><Link href="/privacy">Privacy</Link></footer>
+        <EditorialFooter/>
       </div>
       {advertising&&<aside className="rn-ad-rail"><AdvertisingPlacement placement="rail"/></aside>}
     </div>

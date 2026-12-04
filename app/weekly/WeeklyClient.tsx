@@ -14,6 +14,8 @@ type Props = {
 export default function WeeklyClient({ digest }: Props) {
   const { lang } = usePrefs();
   const tr = (key: string) => t(lang, key);
+  const generatedAt = new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
+  const publicationDate = new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeZone: "UTC" });
   const [selectedLeague, setSelectedLeague] = useState<string>("all");
   const leagues = useMemo(() => digest?.leagues || [], [digest]);
   const filtered = useMemo(
@@ -30,7 +32,7 @@ export default function WeeklyClient({ digest }: Props) {
           <p className="mt-3 text-white/80">{tr("weeklyHubBody")}</p>
           {digest ? (
             <p className="mt-3 text-xs text-white/60">
-              {tr("weeklyUpdated")}: {new Date(digest.generatedAt).toLocaleString()} | {digest.windowStart} {"->"} {digest.windowEnd}
+              {tr("weeklyUpdated")}: <time dateTime={digest.generatedAt}>{generatedAt.format(new Date(digest.generatedAt))} UTC</time> | {digest.windowStart} {"->"} {digest.windowEnd}
             </p>
           ) : null}
         </div>
@@ -139,7 +141,7 @@ export default function WeeklyClient({ digest }: Props) {
                             {article.source}
                           </span>
                           <span className="text-xs text-white/50">
-                            {article.publishedAt ? new Date(article.publishedAt).toLocaleDateString() : ""}
+                            {article.publishedAt && <time dateTime={article.publishedAt}>{publicationDate.format(new Date(article.publishedAt))}</time>}
                           </span>
                         </div>
                         <h3 className="mt-3 text-lg font-extrabold text-white">

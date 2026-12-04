@@ -33,7 +33,7 @@ export default function SiteHeader(){
       <LanguagePicker/>
       <div className="rn-more-menu" ref={menu} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setOpen(false);}}>
         <button ref={trigger} type="button" className="rn-more-button" aria-label={c.more} title={c.more} aria-expanded={open} aria-controls="rn-more-links" onClick={()=>setOpen(value=>!value)}><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
-        {open&&<div className="rn-more-links" id="rn-more-links">{link("/games",c.games)}{link("/sources",c.sources)}</div>}
+        {open&&<div className="rn-more-links" id="rn-more-links">{link("/insights","RugbyNow Insights")}{link("/games",c.games)}{link("/sources",c.sources)}</div>}
       </div>
     </div>
   </div></header>;

@@ -10,6 +10,7 @@ import {isLiveDataDelayed,preferNewerReading} from "@/lib/liveRefresh";
 import {rugbyDiscipline} from "@/lib/headToHead";
 import {sourceStatusLabel} from "@/lib/sourceStatusDetail";
 import Link from "next/link";
+import { EditorialLinks } from "@/app/components/editorial/EditorialFooter";
 import SiteHeader from "@/app/components/SiteHeader";
 import AdvertisingPlacement from "@/app/components/AdvertisingPlacement";
 import CompetitionSidebar from "@/app/components/CompetitionSidebar";
@@ -289,7 +290,7 @@ export default function DailyAgendaClient({initialData,initialDate,serverToday,e
           <AdvertisingPlacement placement="leaderboard"/>
           {prefs.guides&&shows.length>0&&<details className={s.programmes}><summary><Glyph name="tv"/><strong>{c.programmes}</strong><span>{shows.length}</span><small>{c.editorial} · 15–22 OCT</small><span>⌄</span></summary><div className={s.programmeList}>{shows.map(entry=><article key={entry.id} id={entry.id} className={s.showRow}><time dateTime={entry.startsAt!}>{formatTime(entry)}</time><div><strong>{entry.home}</strong><span>{entry.competition}</span></div><ProgrammeChannels providers={entry.providers} eventId={entry.id} lang={lang}/><button title={c.calendar} aria-label={`${c.calendar}: ${entry.home}`} onClick={()=>calendar(entry)}><Glyph name="calendar"/></button></article>)}</div><p className={s.programmeNote}>{c.guideNote}</p></details>}
           <p className={s.coverage}>{c.coverage}</p>
-          <footer className={s.footer}><b>RUGBYNOW</b><Link href="/about">{c.about}</Link><Link href="/privacy">{c.privacy}</Link><a href={`mailto:lopresttivito@gmail.com?subject=RugbyNOW%20${encodeURIComponent(date)}`}>{c.contact}</a></footer>
+          <footer className={s.footer}><b>RUGBYNOW</b><EditorialLinks lang={lang}/><Link href="/about">{c.about}</Link><Link href="/privacy">{c.privacy}</Link><a href={`mailto:lopresttivito@gmail.com?subject=RugbyNOW%20${encodeURIComponent(date)}`}>{c.contact}</a></footer>
         </div>
         <aside className="rn-ad-rail"><AdvertisingPlacement placement="rail"/></aside>
       </div>

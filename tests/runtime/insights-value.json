@@ -1,0 +1,66 @@
+{
+  "entry_path": "prompts/insights-editorial.prompt.md",
+  "initial_world": {},
+  "steps": [
+    {
+      "id": "snapshot-data-and-publication",
+      "op": "main",
+      "input": {
+        "argv": [
+          "tests/insightsResults.formal.test.ts",
+          "tests/insightsValue.test.ts"
+        ]
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "2": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "3": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "4": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "5": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "6": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

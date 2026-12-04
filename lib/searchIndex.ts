@@ -3,6 +3,7 @@
 export const SEARCH_CORE_PATHS = [
   '', '/leagues', '/news', '/watch', '/sources', '/weekly', '/about',
   '/advertise', '/games', '/privacy', '/terms', '/rugby-results', '/rugby-fixtures',
+  '/insights', '/editorial',
 ];
 type IndexSnapshot = {
   competitions: {id:number;slug:string}[];

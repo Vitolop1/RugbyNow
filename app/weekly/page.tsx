@@ -4,9 +4,9 @@ import { readWeeklyDigest } from "@/lib/weeklyDigest";
 import { buildStaticMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildStaticMetadata({
-  title: "Weekly Rugby Recaps and Highlights",
+  title: "Weekly Rugby Archive",
   description:
-    "Read weekly rugby recaps, standout matches, results context and featured stories from RugbyNow.",
+    "Browse a dated RugbyNow digest with match scores and links to the original news publishers.",
   path: "/weekly",
   keywords: [
     "weekly rugby recap",

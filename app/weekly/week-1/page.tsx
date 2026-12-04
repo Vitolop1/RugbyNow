@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
-import Week1Client from "@/app/weekly/week-1/Week1Client";
+import TrustPage from "@/app/components/editorial/TrustPage";
 import { buildStaticMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = buildStaticMetadata({
-  title: "Weekly Rugby Recap Week 1",
-  description:
-    "Read RugbyNow's Week 1 rugby recap with standout results, storylines and weekly context.",
-  path: "/weekly/week-1",
-  keywords: [
-    "weekly rugby recap",
-    "rugby week 1 recap",
-    "rugby results recap",
-  ],
-});
+export const metadata: Metadata = {
+  ...buildStaticMetadata({
+    title: "Week 1 archive",
+    description: "The retired Week 1 editorial template. Find dated results and references in the weekly archive.",
+    path: "/weekly/week-1",
+  }),
+  robots: { index: false, follow: true },
+};
 
-export default function Week1Post() {
-  return <Week1Client />;
+export default function WeeklyTemplateArchivePage() {
+  return <TrustPage page="archive" />;
 }

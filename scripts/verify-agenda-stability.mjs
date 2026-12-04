@@ -86,6 +86,17 @@ try {
 
   let groupedDay;
   for (const width of [1440, 390]) {
+    const staticContext = await browser.newContext({ javaScriptEnabled: false, serviceWorkers: "block",
+      viewport: { width, height: 980 } });
+    await staticContext.route("**/*", route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+    const historyPage = await staticContext.newPage();
+    assert.equal((await historyPage.goto(base + "/?date=2026-11-27", { waitUntil: "domcontentloaded" })).status(), 200);
+    await historyPage.getByRole("heading", { name: "Matches by date", exact: true }).waitFor();
+    await checkDay(historyPage, "2026-11-27");
+    assert.equal(new URL(historyPage.url()).searchParams.get("date"), "2026-11-27");
+    await historyPage.screenshot({ path: `${out}/historical-${width}.png`, animations: "disabled" });
+    await staticContext.close();
+
     const context = await openContext(width, "America/Argentina/Buenos_Aires");
     const page = await context.newPage();
     const errors = [];

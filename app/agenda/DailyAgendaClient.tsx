@@ -92,7 +92,7 @@ function MatchRow({entry,withDate=false,featured=false,context}:{entry:DailyEntr
   }
 
 
-export default function DailyAgendaClient({initialData,initialDate,explicitDate=false,initialEventId,fullCalendar=false}:{initialData:DailyAgendaData;initialDate:string;explicitDate?:boolean;initialEventId?:string;fullCalendar?:boolean}) {
+export default function DailyAgendaClient({initialData,initialDate,serverToday,explicitDate=false,initialEventId,fullCalendar=false}:{initialData:DailyAgendaData;initialDate:string;serverToday:string;explicitDate?:boolean;initialEventId?:string;fullCalendar?:boolean}) {
   const {lang,timeZone,mounted,setTZEverywhere} = usePrefs();
   const c = DAILY_COPY[lang];
   const {prefs}=usePersonalization();
@@ -116,7 +116,7 @@ export default function DailyAgendaClient({initialData,initialDate,explicitDate=
   const [now,setNow] = useState(Date.parse(initialData.checkedAt));
   const request = useRef(0);
   const highlights=useMatchHighlights(data.entries,data.highlightFacts||[],prefs,now);
-  const today = mounted ? agendaToday(now,timeZone) : initialDate;
+  const today = mounted ? agendaToday(now,timeZone) : serverToday;
   const date = selectedAgendaDate(chosenDate,today,followToday);
   useEffect(()=>{
     let timer: number;

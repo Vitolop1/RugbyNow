@@ -15,7 +15,7 @@ Existing preference and civil date formatting modules.
 
 ## Screen and browser contract
 
-Before preferences hydrate, show the server reference date; after hydration default to the valid browser timezone and use the local date based on the browser clock. A valid manual timezone takes precedence. Browser detection does not persist automatically when no preference exists, so later browser zones can take effect. Repair an existing invalid preference using the effective fallback. Following today must never write a fixed date to the URL; an explicit date stays in the URL and remains stable after midnight, reload, or timezone selection. A deep link still pins and reveals its exact match day; changing it explicitly via date controls removes the stale event/hash.
+The server computes today once in the default timezone and serializes it independently from the requested fixture date. Before preferences hydrate use that serverToday reference for label and empty-state comparisons while preserving the chosen date. Historical URLs render the selected-day heading in initial HTML without JavaScript. After hydration default to the valid browser timezone and use the local date based on the browser clock. A valid manual timezone takes precedence. Browser detection does not persist automatically when no preference exists, so later browser zones can take effect. Repair an existing invalid preference using the effective fallback. Following today must never write a fixed date to the URL; an explicit date stays in the URL and remains stable after midnight, reload, or timezone selection. A deep link still pins and reveals its exact match day; changing it explicitly via date controls removes the stale event/hash.
 
 Home H1 is localized Partidos de hoy / Today's matches / Matchs du jour / Partite di oggi when on today and the selected-day heading when browsing otherwise. Display the complete localized date once in the header. The calendar alias keeps its own localized H1 and shows the selected date beside the day controls. The previous, next and Hoy buttons are immediately usable with visible keyboard focus and at least 44 pixels target size. Retain date picker and timezone under Explore dates. Remove redundant Yesterday and Tomorrow buttons. Preserve full agenda and customization, mobile, the four languages and three themes.
 
@@ -30,7 +30,7 @@ Native dates/URL and bounded grouping tests attach to production functions. The 
 {
   "kind": "partial",
   "status": "draft",
-  "prose_sha256": "5b18ff48557cb7b5d266bcd1b29a470d9b027164772b9966f2902f32df7e28ff",
+  "prose_sha256": "cebaaf3a65c4b0b7701c350021bd18e372ffec1dbac86dcd9e67572c83b279ac",
   "limits": { "max_steps": 1, "max_model_calls": 1 },
   "entries": [
     {

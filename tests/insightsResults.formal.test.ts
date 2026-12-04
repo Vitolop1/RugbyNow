@@ -133,3 +133,11 @@ test("finite score grid conserves teams, outcomes, points and per-match denomina
     }
   }
 });
+
+test("signed zero is the same recorded score when deduplicating a match", () => {
+  const records = [match(1, {home_score:0, away_score:0}), match(1, {home_score:-0, away_score:-0})];
+  const result = buildInsights(snapshot(records));
+  assert.equal(result.conflictingIds, 0);
+  assert.equal(result.competitions[0].editions[0].matches, 1);
+  assert.deepEqual(result.competitions[0].editions[0].teams.map(t=>[t.played,t.drawn,t.pointsFor]), [[1,1,0],[1,1,0]]);
+});

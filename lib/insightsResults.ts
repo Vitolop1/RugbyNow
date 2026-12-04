@@ -102,7 +102,7 @@ function normalizedKickoff(time: string | null) {
 function signature(row: MatchRow) {
   return [
     row.season_id, row.match_date, normalizedKickoff(row.kickoff_time), row.status,
-    row.home_team_id, row.away_team_id, row.home_score, row.away_score,
+    row.home_team_id, row.away_team_id, row.home_score === 0 ? 0 : row.home_score, row.away_score === 0 ? 0 : row.away_score,
   ];
 }
 function countResult(team: TeamTotals, game: Omit<RecentMatch, "outcome">, pointsFor: number, pointsAgainst: number) {

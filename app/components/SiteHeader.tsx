@@ -13,9 +13,12 @@ export const NAV_COPY = {
   it: {today:'Rugby oggi',agenda:"Agenda",leagues:"Competizioni",news:"Notizie",settings:"Impostazioni",sources:"Fonti e copertura",more:"Altro",games:"Sfide"},
 };
 export default function SiteHeader(){
-  const {lang}=usePrefs(); const path=usePathname(); const c=NAV_COPY[lang];
+  const path=usePathname();
+  return <SiteHeaderForPath key={path} path={path}/>;
+}
+function SiteHeaderForPath({path}:{path:string|null}){
+  const {lang}=usePrefs(); const c=NAV_COPY[lang];
   const [open,setOpen]=useState(false);const menu=useRef<HTMLDivElement>(null);const trigger=useRef<HTMLButtonElement>(null);
-  useEffect(()=>setOpen(false),[path]);
   useEffect(()=>{
     if(!open)return;
     const outside=(event:PointerEvent)=>{if(!menu.current?.contains(event.target as Node))setOpen(false);};

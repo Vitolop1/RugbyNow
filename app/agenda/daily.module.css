@@ -143,7 +143,14 @@
 .todayHeading h1 { font-size: clamp(24px, 4vw, 36px) !important; text-transform: uppercase; }
 .todayHeading time { display: block; color: var(--rn-text-muted); font-size: calc(14px * var(--rn-font-scale, 1)); }
 .dateBar[data-agenda-day-controls] { justify-content: center; }
-.dateBar[data-agenda-day-controls] button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.dateBar[data-agenda-day-controls] > button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .calendarInput { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
 .calendarInput input { min-width: 0; max-width: 100%; padding: 8px; border: 1px solid var(--rn-border); border-radius: 4px; color: var(--rn-text); background: var(--rn-surface); }
 .quickDates:has(.calendarInput) { flex-wrap: wrap; gap: 6px; }
+
+/* Compact contextual date, exact date remains visible in the page header. */
+.dateBar{height:auto;min-height:56px;gap:3px;position:relative}
+.dateContext{flex:1;min-width:0;text-align:center;line-height:1.3;padding:5px 2px}
+.dateContext strong{display:block;font-size:13px;text-transform:capitalize}
+.dateContext time{display:block;font-size:10px;margin-top:2px;font-weight:400}
+@media(max-width:500px){.dateBar{padding:0 4px;gap:0}.dateContext strong{font-size:12px}.dateContext time{font-size:9px}.dateBar .todayButton{padding:0 7px}}

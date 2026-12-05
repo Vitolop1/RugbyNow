@@ -1,0 +1,23 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Today must switch immediately, before the next minute tick
++ actual - expected
+
++ '2026-12-04'
+- '2026-12-05'
+            ^
+
+    at file:///home/pc/rugbynow-live-calendar/scripts/verify-smart-calendar.mjs:35:9
+    at runNextTicks (node:internal/process/task_queues:64:5)
+    at process.processImmediate (node:internal/timers:472:9) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '2026-12-04',
+  expected: '2026-12-05',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.13.1

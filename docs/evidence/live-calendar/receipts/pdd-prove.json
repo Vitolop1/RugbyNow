@@ -1,0 +1,155 @@
+{
+  "schema_version": "pdd.prove.v1",
+  "mode": "verify",
+  "outcome": "Not proved",
+  "exit_code": 3,
+  "baseRef": "origin/main",
+  "baseSha": "3104d33b91de0789e3e50f2beae4248fda3a61be",
+  "headSha": "17b5b82fa3dfa45b4c6d32f2ad6a22c78e1ce1d8",
+  "dirty": true,
+  "proofScope": "working-tree",
+  "dirtyFiles": [
+    "docs/evidence/release-20261201/journeys/standings-dark-1440.png",
+    "docs/evidence/release-20261201/journeys/standings-dark-320.png",
+    "docs/evidence/release-20261201/journeys/standings-dark-390.png",
+    "docs/evidence/release-20261201/journeys/tv-1440.png",
+    "docs/evidence/release-20261201/journeys/tv-320.png",
+    "docs/evidence/release-20261201/journeys/tv-390.png",
+    "docs/evidence/simplicity-20261202/after/agenda-1440-dark.png",
+    "docs/evidence/simplicity-20261202/after/agenda-1440-light.png",
+    "docs/evidence/simplicity-20261202/after/agenda-1440-rugby.png",
+    "docs/evidence/simplicity-20261202/after/news-1440-dark.png",
+    "docs/evidence/simplicity-20261202/after/news-1440-light.png",
+    "docs/evidence/simplicity-20261202/after/news-1440-rugby.png"
+  ],
+  "configSource": "3104d33b91de0789e3e50f2beae4248fda3a61be:pdd.json",
+  "touchedFiles": [
+    "app/agenda/AgendaCalendar.tsx",
+    "app/agenda/DailyAgendaClient.tsx",
+    "app/agenda/agendaCalendar.module.css",
+    "app/agenda/daily.module.css",
+    "app/components/LiveStatusBadge.tsx",
+    "app/globals.css",
+    "app/leagues/[slug]/CompactLeagueClient.tsx",
+    "app/matches/[competition]/[id]/MatchClient.tsx",
+    "app/teams/[slug]/TeamClient.tsx",
+    "docs/CONTINUATION-LIVE-CALENDAR-20261204.md",
+    "docs/evidence/live-calendar/README.md",
+    "docs/evidence/live-calendar/before/before-1440.png",
+    "docs/evidence/live-calendar/before/before-390.png",
+    "docs/evidence/live-calendar/receipts/formal.log",
+    "docs/evidence/live-calendar/receipts/fresh-final.md",
+    "docs/evidence/live-calendar/receipts/fresh-review.md",
+    "docs/evidence/live-calendar/receipts/native-tests.log",
+    "docs/evidence/live-calendar/receipts/overlay-probe.md",
+    "docs/evidence/live-calendar/receipts/pdd-calendar.log",
+    "docs/evidence/live-calendar/receipts/pdd-lint.log",
+    "docs/evidence/live-calendar/receipts/pdd-live.log",
+    "docs/evidence/live-calendar/receipts/review-regressions-green.log",
+    "docs/evidence/live-calendar/receipts/review-regressions-red.log",
+    "docs/evidence/live-calendar/receipts/today-red.log",
+    "docs/evidence/live-calendar/receipts/typecheck.log",
+    "docs/evidence/release-20261201/journeys/standings-dark-1440.png",
+    "docs/evidence/release-20261201/journeys/standings-dark-320.png",
+    "docs/evidence/release-20261201/journeys/standings-dark-390.png",
+    "docs/evidence/release-20261201/journeys/tv-1440.png",
+    "docs/evidence/release-20261201/journeys/tv-320.png",
+    "docs/evidence/release-20261201/journeys/tv-390.png",
+    "docs/evidence/simplicity-20261202/after/agenda-1440-dark.png",
+    "docs/evidence/simplicity-20261202/after/agenda-1440-light.png",
+    "docs/evidence/simplicity-20261202/after/agenda-1440-rugby.png",
+    "docs/evidence/simplicity-20261202/after/news-1440-dark.png",
+    "docs/evidence/simplicity-20261202/after/news-1440-light.png",
+    "docs/evidence/simplicity-20261202/after/news-1440-rugby.png",
+    "docs/evidence/simplicity-20261202/after/today-1440-dark.png",
+    "docs/evidence/simplicity-20261202/after/today-1440-light.png",
+    "docs/evidence/simplicity-20261202/after/today-1440-rugby.png",
+    "docs/evidence/simplicity-20261202/after/today-390-light.png",
+    "lib/agendaCalendar.ts",
+    "lib/dailyAgenda.ts",
+    "lib/livePresentation.ts",
+    "lib/sourceMatchStatus.ts",
+    "lib/sourceStatusDetail.ts",
+    "pdd.json",
+    "prompts/agenda-stability.prompt.md",
+    "prompts/live-experience.prompt.md",
+    "prompts/smart-calendar.prompt.md",
+    "prompts/verification-runtime.prompt.md",
+    "scripts/verify-browser-suite.mjs",
+    "scripts/verify-live-experience.mjs",
+    "scripts/verify-smart-calendar.mjs",
+    "tests/agendaCalendar.formal.test.ts",
+    "tests/calendarBoundaryRegression.test.ts",
+    "tests/liveExperience.test.ts",
+    "tests/livePresentation.formal.test.ts",
+    "tests/runtime/live-experience.json",
+    "tests/runtime/smart-calendar.json",
+    "user_stories/live-experience.md",
+    "user_stories/smart-calendar.md"
+  ],
+  "changedSurfaces": [
+    "app/agenda/AgendaCalendar.tsx",
+    "app/agenda/DailyAgendaClient.tsx",
+    "app/agenda/agendaCalendar.module.css",
+    "app/agenda/daily.module.css",
+    "app/components/LiveStatusBadge.tsx",
+    "app/globals.css",
+    "app/leagues/[slug]/CompactLeagueClient.tsx",
+    "app/matches/[competition]/[id]/MatchClient.tsx",
+    "app/teams/[slug]/TeamClient.tsx",
+    "lib/agendaCalendar.ts",
+    "lib/dailyAgenda.ts",
+    "lib/livePresentation.ts",
+    "lib/sourceMatchStatus.ts",
+    "lib/sourceStatusDetail.ts",
+    "scripts/verify-browser-suite.mjs",
+    "scripts/verify-live-experience.mjs",
+    "scripts/verify-smart-calendar.mjs"
+  ],
+  "completedPhases": [
+    {
+      "phase": "lint",
+      "status": "ok"
+    },
+    {
+      "phase": "diff",
+      "status": "ok"
+    }
+  ],
+  "lint": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "diff": {
+    "ok": true,
+    "errors": [],
+    "advisories": [
+      "Diff spotlight: test harness / CI config edited (pdd.json)"
+    ]
+  },
+  "test": null,
+  "formal": null,
+  "paths": [],
+  "proofTiers": {
+    "simulated": {
+      "label": "simulated",
+      "status": "Not proved",
+      "runs": []
+    },
+    "realHost": {
+      "label": "real-host run",
+      "status": "Not proved",
+      "runs": []
+    },
+    "adversarial": {
+      "label": "adversarial run",
+      "status": "Not proved",
+      "runs": []
+    }
+  },
+  "notProvedReasons": [
+    "Working-tree/branch edits to verify-referenced script(s) (scripts/verify-browser-suite.mjs) are not yet trusted on merge base; human review required.",
+    "pdd.json:1 [multi-part-integration-not-executed] multi-part product (Community, Content, Editorial, Experience, Match, Operations) changed production surfaces (app/agenda/AgendaCalendar.tsx, app/agenda/DailyAgendaClient.tsx, app/agenda/agendaCalendar.module.css, app/agenda/daily.module.css, app/components/LiveStatusBadge.tsx, app/globals.css, app/leagues/[slug]/CompactLeagueClient.tsx, app/matches/[competition]/[id]/MatchClient.tsx, app/teams/[slug]/TeamClient.tsx, lib/agendaCalendar.ts, lib/dailyAgenda.ts, lib/livePresentation.ts, lib/sourceMatchStatus.ts, lib/sourceStatusDetail.ts, scripts/verify-browser-suite.mjs, scripts/verify-live-experience.mjs, scripts/verify-smart-calendar.mjs) without executing a passing cross-part integration recipe (native-surfaces, local-browser, autopilot-discovery, insights-native). Fix: Expand the cross-part integration recipe `when` globs in pdd.json so it executes for touched product surfaces. Rerun: `pdd prove`."
+  ]
+}

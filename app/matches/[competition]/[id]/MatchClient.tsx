@@ -2,8 +2,8 @@
 
 import TeamCrest from "@/app/components/TeamCrest";
 import type {PendingProD2Fixture} from "@/lib/proD2CalendarData";
+import {observedMatchState,observedSourceLabel,liveMinuteLabel} from "@/lib/livePresentation";
 import LiveStatusBadge from "@/app/components/LiveStatusBadge";
-import {sourceStatusLabel,readSourceStatusDetail} from "@/lib/sourceStatusDetail";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Image from "next/image";
@@ -258,8 +258,9 @@ function MatchScreen({ competitionSlug, matchId }: { competitionSlug: string; ma
   const statusInput = { competitionSlug: data.competition.slug, status: match.status, minute: match.minute,
     updatedAt: match.updated_at, matchDate: match.match_date, kickoffTime: match.kickoff_time,
     homeScore: match.home_score, awayScore: match.away_score, timeZone, lang };
-  const clockLabel = sourceStatusLabel(match.source_url, lang) || getMatchClockLabel(statusInput);
-  const live = readSourceStatusDetail(match.source_url) || match.status;
+  const live = observedMatchState(match.status,match.source_url);
+  const qualifiedLabel=observedSourceLabel(match.status,match.source_url,lang);
+  const clockLabel = qualifiedLabel?liveMinuteLabel(qualifiedLabel,live,match.minute):getMatchClockLabel(statusInput);
   const contextLabel = getMatchContextLabel(statusInput);
   const isCuratedStandings = data.standingsSource === "curated";
   const hasStandings = data.standings.length > 0 && (isCuratedStandings
@@ -442,7 +443,7 @@ function MatchScreen({ competitionSlug, matchId }: { competitionSlug: string; ma
               </div>
               <div className="mt-1 text-sm font-semibold text-white/80">
                 {pending ? tv.window : ["LIVE", "HT", "extra-time", "shootout"].includes(live)
-                  ? <LiveStatusBadge state={live} label={clockLabel}/> : clockLabel}
+                  ? <LiveStatusBadge lang={lang} state={live} label={clockLabel}/> : clockLabel}
               </div>
               {!pending && contextLabel ? <div className="mt-1 text-xs uppercase tracking-[0.16em] text-white/55">{contextLabel}</div> : null}
             </div>

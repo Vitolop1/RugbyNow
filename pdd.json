@@ -19,7 +19,10 @@
       "prompts/sevens-calendar.prompt.md": "node --import tsx --test --test-reporter=dot",
       "prompts/autopilot-discovery.prompt.md": "node --import tsx --test --test-reporter=dot",
       "prompts/insights-results.prompt.md": "node --import tsx --test --test-reporter=dot",
-      "prompts/insights-editorial.prompt.md": "node --import tsx --test --test-reporter=dot"
+      "prompts/insights-editorial.prompt.md": "node --import tsx --test --test-reporter=dot",
+      "prompts/smart-calendar.prompt.md": "node --import tsx --test --test-reporter=dot",
+      "prompts/live-experience.prompt.md": "node --import tsx --test --test-reporter=dot",
+      "prompts/agenda-stability.prompt.md": "node --import tsx --test --test-reporter=dot"
     }
   },
   "verify": {

@@ -1,0 +1,10 @@
+✔ calendar rejects year zero consistently at its existing input guard (0.979556ms)
+✔ a terminal source qualifier overrides a stale base LIVE state without inventing play (0.268371ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 230.064114

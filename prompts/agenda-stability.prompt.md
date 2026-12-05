@@ -15,9 +15,9 @@ Existing preference and civil date formatting modules.
 
 ## Screen and browser contract
 
-The server computes today once in the default timezone and serializes it independently from the requested fixture date. Before preferences hydrate use that serverToday reference for label and empty-state comparisons while preserving the chosen date. Historical URLs render the selected-day heading in initial HTML without JavaScript. After hydration default to the valid browser timezone and use the local date based on the browser clock. A valid manual timezone takes precedence. Browser detection does not persist automatically when no preference exists, so later browser zones can take effect. Repair an existing invalid preference using the effective fallback. Following today must never write a fixed date to the URL; an explicit date stays in the URL and remains stable after midnight, reload, or timezone selection. A deep link still pins and reveals its exact match day; changing it explicitly via date controls removes the stale event/hash.
+The server computes today once in the default timezone and serializes it independently from the requested fixture date. Before preferences hydrate use that serverToday reference for label and empty-state comparisons while preserving the chosen date. Historical URLs render the selected-day heading in initial HTML without JavaScript. After hydration default to the valid browser timezone and use the local date based on the browser clock. A valid manual timezone takes precedence. Browser detection does not persist automatically when no preference exists, so later browser zones can take effect. Repair an existing invalid preference using the effective fallback. Clicking Today recomputes the clock from Date.now at the interaction itself, even when a background timer has not fired since midnight. Following today must never write a fixed date to the URL; an explicit date stays in the URL and remains stable after midnight, reload, or timezone selection. A deep link still pins and reveals its exact match day; changing it explicitly via date controls removes the stale event/hash.
 
-Home H1 is localized Partidos de hoy / Today's matches / Matchs du jour / Partite di oggi when on today and the selected-day heading when browsing otherwise. Display the complete localized date once in the header. The calendar alias keeps its own localized H1 and shows the selected date beside the day controls. The previous, next and Hoy buttons are immediately usable with visible keyboard focus and at least 44 pixels target size. Retain date picker and timezone under Explore dates. Remove redundant Yesterday and Tomorrow buttons. Preserve full agenda and customization, mobile, the four languages and three themes.
+Home H1 is localized Partidos de hoy / Today's matches / Matchs du jour / Partite di oggi when on today and the selected-day heading when browsing otherwise. Display the complete localized date once in the header. The calendar alias keeps its own localized H1 and shows the selected date beside the day controls. The previous, next and Hoy buttons are immediately usable with visible keyboard focus and at least 44 pixels target size. Retain the native date input and timezone under Explore dates. The adjacent compact interactive calendar and relative selected-day label are defined in smart-calendar.prompt.md. Remove redundant Yesterday and Tomorrow buttons. Preserve full agenda and customization, mobile, the four languages and three themes.
 
 ## Verification
 
@@ -30,7 +30,7 @@ Native dates/URL and bounded grouping tests attach to production functions. The 
 {
   "kind": "partial",
   "status": "draft",
-  "prose_sha256": "cebaaf3a65c4b0b7701c350021bd18e372ffec1dbac86dcd9e67572c83b279ac",
+  "prose_sha256": "853f5d5439ae9660886d51b8d1b23c4d4aa85ec2553c2bac9537fe7dc7108fcc",
   "limits": { "max_steps": 1, "max_model_calls": 1 },
   "entries": [
     {

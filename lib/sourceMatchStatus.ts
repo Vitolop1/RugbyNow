@@ -12,6 +12,7 @@ export function detectStatusAndMinute(
   if(detail==="suspended")return {status:"LIVE" as MatchStatus,minute:null};
   if(["abandoned","cancelled","walkover"].includes(detail||""))return {status:"CANC" as MatchStatus,minute:null};
   if(detail==="awarded")return {status:(hs!==null&&as!==null?"FT":"CANC") as MatchStatus,minute:null};
+  if(/(?:\bFT\b|^FINAL\b|FINISHED|FULL TIME|AFTER PENALTIES|AFTER PENALTY SHOOT.?OUT)/.test(s))return {status:"FT" as MatchStatus,minute:null};
   if(detail==="extra-time"||detail==="shootout"){const minute=s.match(/(\d{1,3})\s*['’′]/)?.[1];return {status:"LIVE" as MatchStatus,minute:minute?Number(minute):null};}
   const halfMinuteMatch =
     s.match(

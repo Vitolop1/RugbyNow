@@ -1,6 +1,7 @@
+import {observedMatchState} from "./livePresentation";
 import type {RugbyDiscipline} from "./headToHead";
 import type {HighlightFact} from "./matchHighlights";
-import {readSourceStatusDetail} from "./sourceStatusDetail";
+
 import type { AgendaEvent, AgendaProvider } from "./agenda";
 import { getISODateInTimeZone } from "./timeZoneDate";
 
@@ -26,13 +27,15 @@ export type DailyAgendaData = {
 };
 
 export function isAgendaDate(value?: string): value is string {
-  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  if (typeof value!=="string" || !value || value.startsWith("0000-") || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T12:00:00Z`);
   return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 export function shiftAgendaDate(date: string, days: number) {
   const next = new Date(`${date}T12:00:00Z`);
   next.setUTCDate(next.getUTCDate() + days);
+  if(next.getTime()<new Date('0001-01-01T12:00:00Z').getTime())return '0001-01-01';
+  if(next.getTime()>new Date('9999-12-31T12:00:00Z').getTime())return '9999-12-31';
   return next.toISOString().slice(0, 10);
 }
 export function normalizedTeam(value: string) {
@@ -106,7 +109,8 @@ export function matchesForAgendaDate(entries:DailyEntry[],date:string,timeZone:s
   return entries.filter(entry=>entry.kind==='match'&&dailyEntryDate(entry,timeZone)===date);
 }
 export function dailyEntryState(entry: DailyEntry, now: number) {
-  const detail=readSourceStatusDetail(entry.sourceUrl);if(detail&&["postponed","delayed","suspended","abandoned","cancelled","walkover"].includes(detail))return detail;
+  const observed=observedMatchState(entry.status,entry.sourceUrl);
+  if(observed!==entry.status)return observed;
   if (entry.status === "FT" || entry.status === "CANC" || entry.status === "LIVE" || entry.status === "HT") return entry.status;
   if (entry.startsAt && Date.parse(entry.startsAt) < now) return "pending";
   return "NS";

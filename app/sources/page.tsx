@@ -1,16 +1,24 @@
-import CoverageInventory from "./CoverageInventory";
-import {getCoverageInventory} from "@/lib/coverage";
-import Link from "next/link";
-import PortalShell from "@/app/components/PortalShell";
-import snapshot from "@/data/supabase-snapshot.json";
-export const metadata={title:"Fuentes y cobertura de RugbyNOW",description:"Cobertura real de la agenda, respaldo y fuentes de rugby.",alternates:{canonical:"/sources"}};
-export default function SourcesPage(){
- const rows=snapshot.competitions.map(c=>{const seasons=snapshot.seasons.filter(s=>s.competition_id===c.id);const ids=new Set(seasons.map(s=>s.id));const matches=snapshot.matches.filter(m=>ids.has(m.season_id));const dates=matches.map(m=>m.match_date).sort();return {...c,count:matches.length,first:dates[0],last:dates.at(-1),seasons:seasons.map(s=>s.name).join(", ")};}).sort((a,b)=>a.name.localeCompare(b.name));
- return <PortalShell title="Fuentes y cobertura" subtitle="Qué datos tenemos y qué falta conectar. / Available data and source status.">
- <section className="rn-panel"><h2>Agenda y resultados / Scores & fixtures</h2><p>Los resultados se importan actualmente de Flashscore. El respaldo completo conserva {snapshot.matches.length.toLocaleString("es")} partidos de {snapshot.competitions.length} competiciones; no representa cobertura completa de cada temporada ni seguimiento en vivo garantizado.</p><p>Respaldo / Backup: <time dateTime={snapshot.generatedAt}>{snapshot.generatedAt.replace("T"," ").replace(/\.\d+Z/," UTC")}</time>. Consultar la base de datos no prueba que la fuente externa se haya actualizado.</p><p>La guía de Norte Rugby es una selección editorial fechada del 15 al 22 de octubre de 2026. Sus canales no se trasladan a otras fechas o países.</p><p><a href="https://github.com/Vitolop1/RugbyNow/actions/workflows/sync-scores.yml" target="_blank" rel="noopener noreferrer">Ver ejecuciones reales de la importación ↗</a></p></section>
- <section className="rn-panel"><h2>Ampliación internacional / International expansion</h2><p>API-Sports publica un catálogo de 144 ligas y copas. La conexión de lectura está preparada para validar el catálogo y las fechas; necesita una clave del proveedor y comprobar cobertura, temporadas y condiciones de uso antes de importar. No está activa en esta agenda.</p><p><a href="https://api-sports.io/sports/rugby" target="_blank" rel="noopener noreferrer">Catálogo del proveedor ↗</a> · <a href="https://developer.sportradar.com/rugby/reference/rugby-competitions" target="_blank" rel="noopener noreferrer">Otra opción: Sportradar ↗</a></p></section>
- <section className="rn-panel"><h2>Comprobación independiente del vivo</h2><p>El monitor de la LNR está en modo observación para Pro D2 y Top 14. Comprueba las ejecuciones en Cloudflare y consulta la fuente durante ventanas de partidos; todavía no modifica los marcadores. Un informe sin partidos activos no valida el vivo.</p><p><a href="/api/live-monitor" target="_blank" rel="noopener noreferrer">Ver último informe de ejecución ↗</a></p></section>
- <CoverageInventory rows={getCoverageInventory()}/>
- <section className="rn-panel"><h2>Noticias / News</h2><p>RSS de UAR y ESPN Scrum. Solo publicamos el titular, la fecha y el enlace original. Cada fuente se consulta de forma independiente; ante fallos se conserva el respaldo identificado. No reescribimos ni traducimos las notas automáticamente.</p><p>Salida de 22: fuente identificada, pendiente de conexión; no pudimos comprobar acceso a su feed.</p></section>
- </PortalShell>;
+import type { Metadata } from "next";
+import scoreSnapshot from "@/data/supabase-snapshot.json";
+import newsSnapshot from "@/data/news-snapshot.json";
+import SourceNotes from "@/app/components/editorial/SourceNotes";
+import { getCoverageInventory } from "@/lib/coverage";
+import { NEWS_SOURCES } from "@/lib/newsSources";
+import { buildStaticMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildStaticMetadata({
+  title: "Rugby data sources and coverage",
+  description: "See the editions covered by RugbyNow, its dated results snapshot and the sources linked from its news reader.",
+  path: "/sources",
+});
+
+export default function SourcesPage() {
+  return <SourceNotes
+    rows={getCoverageInventory()}
+    scoresGenerated={scoreSnapshot.generatedAt}
+    newsGenerated={newsSnapshot.generatedAt}
+    matches={scoreSnapshot.matches.length}
+    competitions={scoreSnapshot.competitions.length}
+    newsSources={NEWS_SOURCES.map(({ id, name, url, language }) => ({ id, name, url, language }))}
+  />;
 }

@@ -17,7 +17,9 @@
       "prompts/simplicity.prompt.md": "node --import tsx --test --test-reporter=dot",
       "prompts/match-center.prompt.md": "node --import tsx --test --test-reporter=dot",
       "prompts/sevens-calendar.prompt.md": "node --import tsx --test --test-reporter=dot",
-      "prompts/autopilot-discovery.prompt.md": "node --import tsx --test --test-reporter=dot"
+      "prompts/autopilot-discovery.prompt.md": "node --import tsx --test --test-reporter=dot",
+      "prompts/insights-results.prompt.md": "node --import tsx --test --test-reporter=dot",
+      "prompts/insights-editorial.prompt.md": "node --import tsx --test --test-reporter=dot"
     }
   },
   "verify": {
@@ -98,7 +100,11 @@
           "scripts/verify-sevens-calendar.mjs",
           "scripts/autopilot/**",
           ".github/workflows/competition-discovery.yml",
-          ".github/workflows/operational-health.yml"
+          ".github/workflows/operational-health.yml",
+          "prompts/insights-*.prompt.md",
+          "user_stories/insights-value.md",
+          "lib/insightsResults.ts",
+          "lib/searchIndex.ts"
         ],
         "run": "node scripts/verify-browser-suite.mjs",
         "needs": []
@@ -135,6 +141,29 @@
           ".github/workflows/competition-discovery.yml"
         ],
         "run": "node --import tsx --test tests/autopilotDiscovery.test.ts",
+        "needs": []
+      },
+      {
+        "id": "insights-native",
+        "name": "Snapshot admission, comparison invariants and public Insights content",
+        "when": [
+          "app/insights/**",
+          "app/editorial/**",
+          "app/components/editorial/**",
+          "app/about/**",
+          "app/privacy/**",
+          "app/sources/**",
+          "app/terms/**",
+          "app/weekly/**",
+          "lib/insightsResults.ts",
+          "lib/searchIndex.ts",
+          "data/supabase-snapshot.json",
+          "data/news-snapshot.json",
+          "tests/insights*",
+          "prompts/insights-*.prompt.md",
+          "user_stories/insights-value.md"
+        ],
+        "run": "node --import tsx --test tests/insightsResults.formal.test.ts tests/insightsValue.test.ts",
         "needs": []
       }
     ]

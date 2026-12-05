@@ -28,3 +28,5 @@ Search engines must receive modification dates backed by a significant content c
 ## Verification
 
 Native tests call both actual sitemap routes without a database, check that static/core pages omit unsupported dates, and check player observation timestamps are not emitted as modifications. A finite calendar grid calls the production helper, including leap years and invalid dates.
+
+Both sitemap adapters include the populated /insights and /editorial canonical routes. Their snapshot generation times and other observations never produce lastmod. The legacy /weekly/week-1 template remains outside discovery.

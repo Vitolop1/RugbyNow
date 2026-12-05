@@ -1,0 +1,88 @@
+// Prompt: prompts/insights-editorial.prompt.md
+
+import type { Lang } from "@/lib/usePrefs";
+
+const en = {
+  introduction: "Compare how teams scored and defended in the same competition edition, using recorded final results.",
+  competition: "Competition", edition: "Edition", team: "Team", comparison: "Compare with", noComparison: "One team only",
+  comparisonTitle: "Team performance", metric: "Metric", recent: "Recent results", scope: "Snapshot coverage",
+  help: "Reading the numbers", none: "The snapshot has no eligible final results for a comparison.",
+  partial: "Coverage is partial. The sample can omit fixtures, rounds and teams.",
+  unequal: "The teams have played different numbers of matches in this sample. Compare the per-match figures and check the opposition in each result list.",
+  source: "RugbyNow's bundled scores snapshot", generated: "Snapshot generated (UTC)", sources: "Sources and coverage", editorial: "Editorial policy",
+  labels: ["Played", "Won", "Drawn", "Lost", "Points for", "Points against", "Point difference", "Points for per match", "Points against per match", "Difference per match"],
+  outcomes: { win: "Win", draw: "Draw", loss: "Loss" },
+  disciplines: { "rugby-union": "Rugby union (XV)", "rugby-sevens": "Rugby sevens", "rugby-league": "Rugby league" },
+  admitted: "Recorded finals", conflicts: "Match IDs excluded because records disagree (whole snapshot)",
+  method: "The tool counts explicit finals with two known teams and two valid scores, up to the snapshot cutoff. A result without a kickoff time must come from an earlier UTC day. Each match counts once, and conflicting records for one ID are excluded.",
+  limits: "A win or draw here describes the recorded score. For table positions, bonus points or tie-breaks, open the competition table.",
+  guides: [
+    { title: "Start with the last five, then widen the view", text: "Read the recent results from newest to oldest. Three consecutive wins tell you what happened in that stretch. Check whether those games were against the same opponents or clustered at home, then compare that run with the full edition sample. When a team has only three finals on file, the strip ends at three." },
+    { title: "Check the denominator before comparing totals", text: "If one team has 90 points in three matches and another has 100 in five, their scoring rates are 30 and 20 per match. Read points conceded per match alongside scoring: two teams can share a +10 average difference while playing quite differently, such as 30–20 versus 20–10. A single large win has more influence in a short sample." },
+    { title: "Take a question into the next match", text: "Pick a pattern to watch, such as whether a team regularly concedes fewer points than it scores. Open a recent scoreline to see the opponent and the match context. Use the calendar to find the next fixture and see whether the pattern holds. These figures describe past results and do not estimate future outcomes." },
+  ],
+};
+
+export const insightsCopy: Record<Lang, typeof en> = {
+  en,
+  es: {
+    introduction: "Compará cómo anotan y defienden los equipos de una misma edición, con los marcadores finales registrados.",
+    competition: "Competición", edition: "Edición", team: "Equipo", comparison: "Comparar con", noComparison: "Un solo equipo",
+    comparisonTitle: "Rendimiento por equipo", metric: "Estadística", recent: "Últimos resultados", scope: "Cobertura del respaldo",
+    help: "Cómo leer los números", none: "El respaldo no contiene resultados finales aptos para la comparación.",
+    partial: "La cobertura es parcial. Pueden faltar partidos, fechas y equipos.",
+    unequal: "Los equipos tienen distinta cantidad de partidos en la muestra. Compará las medias por partido y revisá los rivales en cada lista de resultados.",
+    source: "Respaldo de resultados incluido en RugbyNow", generated: "Generación del respaldo (UTC)", sources: "Fuentes y cobertura", editorial: "Política editorial",
+    labels: ["Jugados", "Ganados", "Empatados", "Perdidos", "Puntos a favor", "Puntos en contra", "Diferencia de puntos", "A favor por partido", "En contra por partido", "Diferencia por partido"],
+    outcomes: { win: "Victoria", draw: "Empate", loss: "Derrota" },
+    disciplines: { "rugby-union": "Rugby XV", "rugby-sevens": "Rugby seven", "rugby-league": "Rugby XIII" },
+    admitted: "Finales registrados", conflicts: "IDs de partido descartados por registros contradictorios (todo el respaldo)",
+    method: "La herramienta cuenta los partidos marcados como finalizados, con dos equipos identificados y dos puntajes válidos, hasta el corte del respaldo. Un partido sin hora debe ser de un día UTC anterior. Cada partido cuenta una vez. Si los registros de un mismo ID se contradicen, se descartan.",
+    limits: "Los ganados y empatados describen el marcador registrado. Consultá la tabla de la competición para ver posiciones, puntos bonus y criterios de desempate.",
+    guides: [
+      { title: "Empezá por los últimos cinco y ampliá la mirada", text: "Leé los resultados del más nuevo al más antiguo. Tres triunfos seguidos describen ese tramo. Mirá quiénes fueron los rivales y si se concentraron de local, y compará la racha con la muestra de toda la edición. Si solo hay tres finales registrados, la lista termina en tres." },
+      { title: "Mirá cuántos partidos hay detrás de cada total", text: "Si un equipo suma 90 puntos en tres partidos y otro 100 en cinco, promedian 30 y 20 a favor por partido. Leé también cuánto reciben: dos equipos pueden promediar +10 de diferencia con perfiles distintos, como 30–20 y 20–10. Una goleada pesa más en una muestra corta." },
+      { title: "Llevá una pregunta al próximo partido", text: "Elegí un patrón para observar, como si un equipo suele recibir menos de lo que anota. Abrí un marcador para ver quién fue el rival y revisar el contexto del partido. Buscá la próxima fecha en el calendario y fijate si la tendencia se sostiene. Las cifras describen resultados pasados y no estiman resultados futuros." },
+    ],
+  },
+  fr: {
+    introduction: "Comparez les points marqués et encaissés par les équipes d’une même édition, à partir des scores définitifs enregistrés.",
+    competition: "Compétition", edition: "Édition", team: "Équipe", comparison: "Comparer avec", noComparison: "Une seule équipe",
+    comparisonTitle: "Résultats des équipes", metric: "Indicateur", recent: "Derniers résultats", scope: "Couverture de l’instantané",
+    help: "Comprendre les chiffres", none: "L’instantané ne contient aucun score définitif utilisable pour cette comparaison.",
+    partial: "La couverture est partielle. Des matchs, journées et équipes peuvent manquer.",
+    unequal: "Les équipes ont un nombre de matchs différent dans cet échantillon. Comparez les moyennes par match et vérifiez les adversaires dans chaque liste de résultats.",
+    source: "Instantané des résultats intégré à RugbyNow", generated: "Instantané généré (UTC)", sources: "Sources et couverture", editorial: "Politique éditoriale",
+    labels: ["Joués", "Gagnés", "Nuls", "Perdus", "Points marqués", "Points encaissés", "Différence de points", "Marqués par match", "Encaissés par match", "Différence par match"],
+    outcomes: { win: "Victoire", draw: "Nul", loss: "Défaite" },
+    disciplines: { "rugby-union": "Rugby à XV", "rugby-sevens": "Rugby à sept", "rugby-league": "Rugby à XIII" },
+    admitted: "Scores définitifs enregistrés", conflicts: "Identifiants de matchs écartés en raison de données contradictoires (instantané entier)",
+    method: "Seuls les matchs déclarés terminés, avec deux équipes identifiées et deux scores valides, entrent dans le calcul jusqu’à la date de l’instantané. Sans heure de coup d’envoi, le jour UTC doit être antérieur. Chaque match compte une fois. Les données contradictoires pour un même identifiant sont écartées.",
+    limits: "Les victoires et les nuls décrivent le score enregistré. Consultez le classement de la compétition pour les places, les points de bonus et les règles de départage.",
+    guides: [
+      { title: "Des cinq derniers matchs à l’édition complète", text: "Lisez les résultats du plus récent au plus ancien. Trois victoires de suite décrivent cette période. Vérifiez les adversaires et la part des matchs à domicile, puis comparez cette série à l’ensemble de l’édition. Quand trois résultats définitifs sont disponibles, la liste s’arrête à trois." },
+      { title: "Vérifiez le nombre de matchs derrière chaque total", text: "Une équipe qui inscrit 90 points en trois matchs marque 30 points par match. Avec 100 points en cinq matchs, l’autre en marque 20. Consultez aussi les points encaissés : 30–20 et 20–10 donnent le même écart moyen de +10. Un gros écart pèse davantage dans un petit échantillon." },
+      { title: "Préparez une question pour le prochain match", text: "Choisissez une tendance à suivre : une équipe encaisse-t-elle généralement moins de points qu’elle n’en marque ? Ouvrez un score pour retrouver l’adversaire et le contexte. Cherchez le prochain match dans le calendrier et observez si la tendance se confirme. Ces chiffres décrivent les résultats passés et ne prédisent pas les prochains." },
+    ],
+  },
+  it: {
+    introduction: "Confronta i punti fatti e subiti dalle squadre della stessa edizione, usando i risultati finali registrati.",
+    competition: "Competizione", edition: "Edizione", team: "Squadra", comparison: "Confronta con", noComparison: "Una sola squadra",
+    comparisonTitle: "Rendimento delle squadre", metric: "Dato", recent: "Ultimi risultati", scope: "Copertura dei dati",
+    help: "Come leggere i numeri", none: "L’istantanea non contiene risultati finali validi per il confronto.",
+    partial: "La copertura è parziale. Alcune partite, giornate e squadre possono mancare.",
+    unequal: "Le squadre hanno un numero diverso di partite nel campione. Confronta le medie per partita e controlla le avversarie nelle liste dei risultati.",
+    source: "Istantanea dei risultati inclusa in RugbyNow", generated: "Istantanea generata (UTC)", sources: "Fonti e copertura", editorial: "Politica editoriale",
+    labels: ["Giocate", "Vinte", "Pareggiate", "Perse", "Punti fatti", "Punti subiti", "Differenza punti", "Fatti per partita", "Subiti per partita", "Differenza per partita"],
+    outcomes: { win: "Vittoria", draw: "Pareggio", loss: "Sconfitta" },
+    disciplines: { "rugby-union": "Rugby a XV", "rugby-sevens": "Rugby a sette", "rugby-league": "Rugby a XIII" },
+    admitted: "Risultati finali registrati", conflicts: "ID di partite esclusi per dati discordanti (intera istantanea)",
+    method: "Contiamo solo le partite dichiarate concluse, con due squadre identificate e due punteggi validi fino alla data di estrazione. Senza orario, il giorno UTC deve essere precedente. Ogni partita conta una volta. Dati discordanti per lo stesso ID vengono esclusi.",
+    limits: "Vittorie e pareggi qui descrivono il punteggio registrato. La disponibilità della classifica, dei punti bonus e dei criteri a parità di punti dipende dalla competizione e dall’edizione.",
+    guides: [
+      { title: "Parti dalle ultime cinque e allarga il confronto", text: "Leggi i risultati dal più recente. Tre vittorie di fila descrivono quel periodo. Controlla le avversarie e quante partite si sono giocate in casa, poi confronta la serie con il campione dell’intera edizione. Se ci sono tre risultati finali registrati, la lista si ferma a tre." },
+      { title: "Controlla quante partite ci sono dietro ogni totale", text: "Con 90 punti in tre partite si fa una media di 30. Con 100 in cinque si fa una media di 20. Leggi anche i punti subiti: 30–20 e 20–10 hanno la stessa differenza media di +10. Un punteggio molto largo incide di più su un campione breve." },
+      { title: "Porta una domanda alla prossima partita", text: "Scegli cosa osservare, per esempio se una squadra subisce regolarmente meno punti di quanti ne segna. Apri un risultato per ritrovare l’avversaria e il contesto. Consulta il calendario e osserva se la tendenza si conferma. I numeri descrivono le partite passate e non stimano i risultati futuri." },
+    ],
+  },
+};

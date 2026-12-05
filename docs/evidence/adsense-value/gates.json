@@ -1,0 +1,14 @@
+[
+  {
+    "check": "native",
+    "exit": 0
+  },
+  {
+    "check": "types",
+    "exit": 0
+  },
+  {
+    "check": "browser-suite",
+    "exit": 1
+  }
+]

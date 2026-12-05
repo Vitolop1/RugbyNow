@@ -26,6 +26,7 @@ const env = {
   MATCH_CENTER_QA_URL: base,
   STABILITY_QA_URL: base,
   AD_QA_URL: base,
+  INSIGHTS_QA_URL: base,
 };
 const processes = superviseProcesses();
 
@@ -121,6 +122,7 @@ try {
     'verify-simplicity.mjs',
     'verify-match-center.mjs',
     'verify-sevens-calendar.mjs',
+    'verify-adsense-value.mjs',
   ]) {
     serverExit.throwIfAborted();
     await processes.run(process.execPath, ['scripts/' + name], { env });

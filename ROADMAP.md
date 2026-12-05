@@ -39,3 +39,7 @@ Derivada concreta de esta iteración:E06/#115 incorpora metadatos verificados de
 ## Continuidad editorial y navegación
 
 La entrega121 amplía lo publicado por119 sin duplicar85/86/87. Mantener oportunidades de categorías por equipos/competiciones solo con metadatos verificables; traducción móvil y caché compartida pendientes de una solución sin gastos ni dependencia diaria de IA. Estadísticas, fichajes/renovaciones/entrenadores y cuotas exclusivamente informativas siguen en sus fases originales; no crear menú vacío ni habilitar apuestas o integraciones comerciales. Investigación recurrente conserva todos los portales de GLOBAL-RUGBY-MISSION.
+
+## Prioridad transversal — valor original y AdSense (4/12/2026)
+
+Conservar todas las líneas existentes. Priorizar análisis y herramientas útiles de datos registrados, guías originales y transparencia editorial. Reutilizar #46/#41/#47/#81/#100 y docs/MONETIZATION-QUALITY.md; evitar contenido genérico en masa, tráfico artificial y nueva facturación. Incidencias críticas y acontecimientos verificados próximos conservan prioridad.

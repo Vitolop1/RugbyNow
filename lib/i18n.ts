@@ -118,7 +118,7 @@ export const UI_TEXT: Record<Lang, Record<string, string>> = {
     weeklyHubTitle: "Weekly rugby archive",
     weeklyHubBody:
       "Historical digest for the publication period shown below. Results, source stories and scheduled fixtures reflect that archived edition, not the current schedule. Open the agenda for current matches.",
-    weeklyUpdated: "Archive published",
+    weeklyUpdated: "Digest generated",
     weeklyStories: "stories",
     weeklyDigestLabel: "Digest",
     weeklySourceLinks: "Source links",
@@ -338,7 +338,7 @@ export const UI_TEXT: Record<Lang, Record<string, string>> = {
     weeklyHubTitle: "Archivo semanal de rugby",
     weeklyHubBody:
       "Resumen histórico del período de publicación indicado abajo. Los resultados, noticias y partidos previstos corresponden a esa edición archivada, no a la agenda actual. Consultá la agenda para ver partidos actuales.",
-    weeklyUpdated: "Archivo publicado",
+    weeklyUpdated: "Resumen generado",
     weeklyStories: "noticias",
     weeklyDigestLabel: "Resumen",
     weeklySourceLinks: "Fuentes",
@@ -558,7 +558,7 @@ export const UI_TEXT: Record<Lang, Record<string, string>> = {
     weeklyHubTitle: "Archives hebdomadaires du rugby",
     weeklyHubBody:
       "Résumé historique de la période de publication indiquée ci-dessous. Résultats, articles et rencontres prévues correspondent à cette archive, pas au calendrier actuel. Consultez l’agenda pour les matchs actuels.",
-    weeklyUpdated: "Archive publiée",
+    weeklyUpdated: "Résumé généré",
     weeklyStories: "articles",
     weeklyDigestLabel: "Digest",
     weeklySourceLinks: "Sources",
@@ -778,7 +778,7 @@ export const UI_TEXT: Record<Lang, Record<string, string>> = {
     weeklyHubTitle: "Archivio settimanale di rugby",
     weeklyHubBody:
       "Riepilogo storico del periodo di pubblicazione indicato sotto. Risultati, notizie e partite previste si riferiscono a questa edizione archiviata, non al calendario attuale. Consulta l’agenda per le partite attuali.",
-    weeklyUpdated: "Archivio pubblicato",
+    weeklyUpdated: "Riepilogo generato",
     weeklyStories: "notizie",
     weeklyDigestLabel: "Sintesi",
     weeklySourceLinks: "Fonti",

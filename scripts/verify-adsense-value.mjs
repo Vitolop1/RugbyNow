@@ -221,6 +221,9 @@ try {
         const firstEdition = await edition.inputValue();
         await edition.press("End");
         assert.notEqual(await edition.inputValue(), firstEdition);
+        const chosenName=snapshot.seasons.find(row=>row.id===Number(await edition.inputValue())).name;
+        const editionLink=await page.locator('section[aria-labelledby="insights-coverage"] a[href^="/leagues/"]').getAttribute("href");
+        assert.equal(new URL(editionLink,base).searchParams.get("season"),chosenName);
         await compare.selectOption("0");
         assert.equal(await page.locator("[data-insights-recent]").count(), 1);
         await first.press("End");

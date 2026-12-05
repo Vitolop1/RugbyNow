@@ -1,0 +1,7 @@
+{
+  "exit": 0,
+  "variants": 24,
+  "attemptedAds": 0,
+  "server": "owned final compiled artifact on3118",
+  "reason": "Corrected test-only await syntax; other eleven journeys passed in original combined run."
+}

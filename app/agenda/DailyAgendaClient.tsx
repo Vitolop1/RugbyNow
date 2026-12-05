@@ -262,11 +262,11 @@ export default function DailyAgendaClient({initialData,initialDate,serverToday,e
         <div className={`${s.content} rn-sports-content`}>
           <section className={s.board} aria-label={c.agenda}>
             <div className={s.dateBar} data-agenda-day-controls>
-              <button className={s.dayArrow} aria-label={c.previous} onClick={()=>chooseDate(shiftAgendaDate(date,-1))}><Glyph name="left"/></button>
+              <button className={s.dayArrow} aria-label={c.previous} disabled={date==="0001-01-01"} onClick={()=>chooseDate(shiftAgendaDate(date,-1))}><Glyph name="left"/></button>
               <button className={s.todayButton} aria-pressed={followToday} onClick={()=>chooseDate(today,true)}>{c.today}</button>
               <div className={s.dateContext}><strong data-agenda-relative aria-live="polite">{relativeLabel}</strong>{fullCalendar&&<time data-agenda-date dateTime={date}>{formatDay(date,true)}</time>}</div>
               <AgendaCalendar date={date} today={today} lang={lang} recordedDays={data.entries.map(entry=>dailyEntryDate(entry,timeZone))} onChoose={chooseDate}/>
-              <button className={s.dayArrow} aria-label={c.next} onClick={()=>chooseDate(shiftAgendaDate(date,1))}><Glyph name="right"/></button>
+              <button className={s.dayArrow} aria-label={c.next} disabled={date==="9999-12-31"} onClick={()=>chooseDate(shiftAgendaDate(date,1))}><Glyph name="right"/></button>
             </div>
             <div className={u.controlDeck}><details data-date-navigation className={u.optionalControls} open={fullCalendar||undefined}><summary>{c.exploreDates}</summary>
             <div className={s.quickDates}>

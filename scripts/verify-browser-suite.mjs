@@ -125,6 +125,7 @@ try {
     'verify-sevens-calendar.mjs',
     'verify-adsense-value.mjs',
     'verify-smart-calendar.mjs',
+    'verify-live-experience.mjs',
   ]) {
     serverExit.throwIfAborted();
     await processes.run(process.execPath, ['scripts/' + name], { env });

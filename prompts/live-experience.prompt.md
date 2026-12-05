@@ -8,7 +8,7 @@ See [agenda-stability](agenda-stability.prompt.md), [live-health](live-health.pr
 
 ## Public contract
 
-LiveStatusBadge receives state:string, label:string, lang:es|en|fr|it (default en for legacy callers). Only exact LIVE, HT, extra-time and shootout states render a badge. Every other state returns null, including after-extra-time and suspended. Render an inline red status badge with data-live-status equal to state, a decorative dot and a localized live label: EN VIVO / LIVE / EN DIRECT / IN DIRETTA. Preserve the caller's factual label after a separator unless it already contains the localized live phrase (case insensitive), avoiding duplicate live wording. The dot is hidden from assistive technology. No fetching, storage, invented state, minute or score.
+LiveStatusBadge receives state:string, label:string, lang:es|en|fr|it (default en for legacy callers). Only exact LIVE, HT, extra-time and shootout states render a badge. Every other state returns null, including after-extra-time and suspended. Render an inline red status badge with data-live-status equal to state, a decorative dot and a localized live label: EN VIVO / LIVE / EN DIRECT / IN DIRETTA. Preserve the caller's factual label after a separator unless it already contains the localized live phrase (case insensitive), avoiding duplicate live wording. The dot is hidden from assistive technology. No fetching, storage, invented state, minute or score. The shared brownfield dailyEntryState adapter treats after-extra-time and awarded qualifiers as FT; other explicit source qualifiers precede the raw state. This also keeps terminal source labels out of the live outline.
 
 ## Presentation and adapters
 
@@ -25,7 +25,7 @@ Native rendered production-component tests cover all supported languages, exact 
 {
   "kind": "partial",
   "status": "draft",
-  "prose_sha256": "1fcc231459f33343ae7d477bf6ffc87922b7881924f3df990ea8859a5070910f",
+  "prose_sha256": "ff6248e5c5c546a537ffb59b57cdc83d8cf8a696fc06680f0c3b82093eefdfab",
   "limits": { "max_steps": 1, "max_model_calls": 1 },
   "entries": [
     {

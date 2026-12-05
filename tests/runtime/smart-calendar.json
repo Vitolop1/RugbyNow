@@ -8,7 +8,8 @@
       "input": {
         "argv": [
           "tests/agendaCalendar.formal.test.ts",
-          "tests/agendaNavigation.test.ts"
+          "tests/agendaNavigation.test.ts",
+          "tests/calendarBoundaryRegression.test.ts"
         ]
       },
       "checks": {

@@ -8,7 +8,8 @@
       "input": {
         "argv": [
           "tests/liveExperience.test.ts",
-          "tests/liveRefresh.test.ts"
+          "tests/liveRefresh.test.ts",
+          "tests/calendarBoundaryRegression.test.ts"
         ]
       },
       "checks": {

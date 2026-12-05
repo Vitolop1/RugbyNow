@@ -183,6 +183,20 @@
         "needs": [
           "browser"
         ]
+      },
+      {
+        "id": "observed-live-ui",
+        "name": "Local observed live state transitions without production writes",
+        "when": [
+          "app/components/LiveStatusBadge.tsx",
+          "app/agenda/DailyAgendaClient.tsx",
+          "lib/dailyAgenda.ts",
+          "app/globals.css"
+        ],
+        "run": "node scripts/verify-live-experience.mjs",
+        "needs": [
+          "browser"
+        ]
       }
     ]
   },

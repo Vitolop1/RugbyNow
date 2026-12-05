@@ -50,3 +50,5 @@ Browser regressions retain all assertions: await the restored highlight state an
 Run verify-adsense-value.mjs after all previous browser journeys on the same owned server using INSIGHTS_QA_URL. It exercises real default Insights server HTML, snapshot selections, linked match details, localized trust pages and absent advertising requests. No existing journeys are removed.
 
 The local integration suite also runs verify-smart-calendar.mjs against its same owned server, with CALENDAR_QA_URL set to that origin. Preserve every existing journey.
+
+The same local server runs verify-live-experience.mjs with clearly labeled browser-only observed-state fixtures for LIVE zero minute, HT, FT and terminal qualifier transitions. This never establishes production feed latency.

@@ -26,7 +26,7 @@ export type DailyAgendaData = {
 };
 
 export function isAgendaDate(value?: string): value is string {
-  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  if (!value || value.startsWith("0000-") || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T12:00:00Z`);
   return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
@@ -106,7 +106,9 @@ export function matchesForAgendaDate(entries:DailyEntry[],date:string,timeZone:s
   return entries.filter(entry=>entry.kind==='match'&&dailyEntryDate(entry,timeZone)===date);
 }
 export function dailyEntryState(entry: DailyEntry, now: number) {
-  const detail=readSourceStatusDetail(entry.sourceUrl);if(detail&&["postponed","delayed","suspended","abandoned","cancelled","walkover"].includes(detail))return detail;
+  const detail=readSourceStatusDetail(entry.sourceUrl);
+  if(detail==='after-extra-time'||detail==='awarded')return 'FT';
+  if(detail)return detail;
   if (entry.status === "FT" || entry.status === "CANC" || entry.status === "LIVE" || entry.status === "HT") return entry.status;
   if (entry.startsAt && Date.parse(entry.startsAt) < now) return "pending";
   return "NS";

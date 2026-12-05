@@ -31,7 +31,7 @@ try{
   async function poll(){await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));}
   state='HT';await poll();await row.locator('[data-live-status="HT"]').waitFor();assert.match(await row.innerText(),/EN VIVO.*Entretiempo/i);
   state='LIVE';qualifier='#rn_status=extra-time';await poll();await row.locator('[data-live-status="extra-time"]').waitFor();assert.match(await row.innerText(),/Prórroga 0′/);
-  await page.locator('[data-fixture-filters] > summary').click();await page.getByRole('button',{name:/^En vivo/i}).click();await row.waitFor();
+  await page.locator('[data-fixture-filters] > summary').click();await page.getByRole('button',{name:/^En juego/i}).click();await row.waitFor();
   state='FT';qualifier='';await poll();await page.getByRole('button',{name:'Todos',exact:true}).click();await row.locator('.rn-live-badge').waitFor({state:'detached'});assert.equal(await row.getAttribute('data-live-row'),null);
   // Explicit terminal evidence must take precedence even when a provider's base state is stale LIVE.
   state='LIVE';qualifier='#rn_status=after-extra-time';await poll();
@@ -64,7 +64,7 @@ try{
   }
   await page.goto(base+(surface==='team'?'/teams/'+slug:'/leagues/fr-pro-d2'),{waitUntil:'domcontentloaded'});
   const row=page.locator(surface==='team'?`[data-match-id="${fixture.id}"]`:`.rn-league-match`).first();
-  await row.locator('[data-live-status="extra-time"]').waitFor();assert.match(await row.innerText(),/Prórroga 95′/);
+  await row.locator('[data-live-status="extra-time"]').waitFor();await row.getByText('Prórroga 95′',{exact:false}).waitFor();assert.match(await row.innerText(),/Prórroga 95′/);
   status='FT';qualifier='';await page.clock.fastForward(16000);await row.locator('.rn-live-badge').waitFor({state:'detached'});
   status='LIVE';old=true;await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await page.waitForTimeout(500);assert.equal(await row.locator('.rn-live-badge').count(),0);
   results.push(`${surface}: LOCAL FIXTURE exact API route, extra-time minute, automatic FT, rejection of stale LIVE`);

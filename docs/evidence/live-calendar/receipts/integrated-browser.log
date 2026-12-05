@@ -1,0 +1,214 @@
+✔ las noticias preceden al detalle de cobertura y conservan sus datos originales (7332.446183ms)
+✔ búsqueda y filtros se combinan, distinguen vacíos y mantienen el original al cambiar idioma (3096.081087ms)
+✔ cuatro idiomas, cuatro anchos y dos temas mantienen enlaces y controles utilizables (36047.572356ms)
+✔ headline references convert Unicode scalar values in one pass and preserve literal invalid input (0.775816ms)
+✔ publication age changes only at elapsed minute, hour and day boundaries (11.071726ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48004.144658
+
+> rugbynow@0.1.0 build
+> opennextjs-cloudflare build --skipWranglerConfigCheck
+
+
+┌─────────────────────────────┐
+│ OpenNext — Cloudflare build │
+└─────────────────────────────┘
+
+App directory: /home/pc/rugbynow-live-calendar
+Next.js version : 16.1.6
+@opennextjs/cloudflare version: 1.17.1
+@opennextjs/aws version: 3.9.16
+
+┌─────────────────────────────────┐
+│ OpenNext — Building Next.js app │
+└─────────────────────────────────┘
+
+
+> rugbynow@0.1.0 build:next
+> npm run generate:assets && next build --webpack
+
+
+> rugbynow@0.1.0 generate:assets
+> tsx scripts/generate-visual-assets.ts
+
+Visual asset inventory: 212 local files.
+▲ Next.js 16.1.6 (webpack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.6s
+  Running TypeScript ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/23) ...
+  Generating static pages using 1 worker (5/23) 
+  Generating static pages using 1 worker (11/23) 
+  Generating static pages using 1 worker (17/23) 
+✓ Generating static pages using 1 worker (23/23) in 611.6ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /advertise
+├ ƒ /agenda
+├ ƒ /core-sitemap.xml
+├ ○ /editorial
+├ ƒ /games
+├ ○ /insights
+├ ƒ /leagues
+├ ƒ /leagues/[slug]
+├ ƒ /matches/[competition]/[id]
+├ ƒ /news
+├ ○ /opengraph-image
+├ ƒ /players/[slug]
+├ ○ /privacy
+├ ○ /robots.txt
+├ ƒ /rugby-fixtures
+├ ○ /rugby-live-scores
+├ ○ /rugby-matches
+├ ƒ /rugby-results
+├ ○ /settings
+├ ○ /sitemap.xml
+├ ○ /six-nations-standings
+├ ○ /sources
+├ ○ /super-rugby-results
+├ ƒ /teams/[slug]
+├ ○ /terms
+├ ○ /watch
+├ ○ /weekly
+└ ○ /weekly/week-1
+
+Route (pages)
+┌ ƒ /api/agenda
+├ ƒ /api/competitions
+├ ƒ /api/home
+├ ƒ /api/leagues
+├ ƒ /api/leagues/[slug]
+├ ƒ /api/matches/[id]
+├ ƒ /api/preferences-catalog
+└ ƒ /api/teams/[slug]
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+┌──────────────────────────────┐
+│ OpenNext — Generating bundle │
+└──────────────────────────────┘
+
+(node:453472) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Bundling middleware function...
+Bundling static assets...
+Bundling cache assets...
+Building server function: default...
+Applying code patches: 2.815s
+# copyPackageTemplateFiles
+[35m⚙️ Bundling the OpenNext server...
+[0m
+[35mWorker saved in `.open-next/worker.js` 🚀
+[0m
+OpenNext build complete.
+▲ Next.js 16.1.6
+- Local:         http://127.0.0.1:3100
+- Network:       http://127.0.0.1:3100
+
+✓ Starting...
+✓ Ready in 950ms
+✔ current stageTime DOM preserves source-live score and minute, including 0–0 (3.44821ms)
+✔ semantic stageTime fallback, legacy state, scheduled time and empty status remain distinct (0.602062ms)
+✔ red badge requires confirmed state and retains translated text (7.832405ms)
+✔ transient empty standings recover once; persistent emptiness never returns a replacement (1.210547ms)
+✔ backoff honors short cooldowns, never bypasses access restrictions or loops (0.250046ms)
+✔ discovery rotates configured feeds without DB fixtures, deduplicates, and stays bounded (6.330736ms)
+✔ discovery refuses a similarly named club or category outside the exact competition edition (0.18242ms)
+✔ partial feed success and missing artifacts stay degraded, not green (1.012879ms)
+✔ monitor retries a temporary outage, reports the real read and stays shadow (24.697109ms)
+✔ restricted or stale sources preserve the last valid observation and do not fabricate freshness (2.328121ms)
+✔ observation comparison preserves identity and counts score corrections without inventing states (0.941425ms)
+✔ collector status decisions preserve successful and failed evidence through the real health consumer (1.685443ms)
+✔ match API rejects malformed IDs before resolving a fixture (1.238389ms)
+✔ roster metrics use the existing season-squad model, excluding directories and call-ups (0.205423ms)
+✔ match IDs reject numeric prefixes, decimals, arrays and unsafe integers while preserving official negative IDs (0.127257ms)
+✔ bounded probes distinguish HTTP success, empty payload, fallback and stale scheduler (18.336361ms)
+✔ probe failures are bounded and never expose provider exception text (4.241129ms)
+✔ HTTP 200 HTML is not a valid sitemap, robots file or ads.txt (1.392717ms)
+✔ freshness keeps clock skew unknown and separates scheduler timing from source timing (0.65384ms)
+✔ workflow intervals use actual scheduled runs, retaining failures and excluding manual/PR jobs (7.045378ms)
+✔ degradation detects stale backups and delayed active schedules without treating disabled legacy jobs as outages (0.554515ms)
+✔ finite ID grid rejects partial, fractional and unsafe identities before lookup (1.343496ms)
+✔ finite TV grid never spreads confirmation across identities, editions or kickoff instants (0.663067ms)
+✔ bounded discovery accepts only identified scheduled fixtures in the permitted UTC horizon (0.523125ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 387.596224
+{"passed":true,"midnightZones":4,"groupedDay":"2026-11-27","officialViewing":true}
+{"passed":true,"status":"not-approved","attemptedAds":0,"queuePushes":0,"paths":["/news","/","/watch","/leagues/fr-pro-d2","/matches/fr-pro-d2/16913"],"ownershipMetadata":true}
+{"passed":true,"phase":"after","desktop":1440,"mobile":390,"searchWidths":[{"viewport":390,"searchWidth":362}],"agendaFavorites":true,"blockedExternalRequests":211,"pageErrors":0}
+{
+  "passed": true,
+  "report": [
+    {
+      "width": 1440,
+      "rows": 25,
+      "languages": 4,
+      "themes": 2,
+      "crests": 16,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "rows": 25,
+      "languages": 4,
+      "themes": 2,
+      "crests": 16,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "rows": 25,
+      "languages": 4,
+      "themes": 2,
+      "crests": 16,
+      "errors": []
+    }
+  ],
+  "apiMalformedIds": 3,
+  "unknownEntities404": true,
+  "socialPng": true
+}
+{"passed":true,"report":[{"width":1440,"total":456,"loadMoreTurns":16,"languages":4,"themes":2,"errors":[]},{"width":390,"total":456,"loadMoreTurns":16,"languages":4,"themes":2,"errors":[]}]}
+{"passed":true,"reports":[{"width":1440,"retainedRows":33,"loadingAndError":true,"motionPreferences":true,"disciplineSwitch":true,"agenUpcoming":2,"agenPending":15,"roundFixtures":8},{"width":390,"retainedRows":33,"loadingAndError":true,"motionPreferences":true,"disciplineSwitch":true,"agenUpcoming":2,"agenPending":15,"roundFixtures":8}]}
+{"passed":true,"reports":[{"width":1440,"date":"2026-12-06","phase":"after","errors":[]},{"width":390,"date":"2026-12-06","phase":"after","errors":[]},{"width":320,"date":"2026-12-06","phase":"after","errors":[]}]}
+{"passed":true,"reports":[{"width":1440,"personalInclude":true,"reset":true,"filter":true,"isolatedUsers":true,"criteria":true,"languages":4,"themes":3,"sourceFacts":1,"errors":[]},{"width":390,"personalInclude":true,"reset":true,"filter":true,"isolatedUsers":true,"criteria":true,"languages":4,"themes":3,"sourceFacts":1,"errors":[]},{"width":320,"personalInclude":true,"reset":true,"filter":true,"isolatedUsers":true,"criteria":true,"languages":4,"themes":3,"sourceFacts":1,"errors":[]}],"storageBlocked":true}
+{"passed":true,"combinations":36,"translationCache":true,"completeFixtureParity":true,"storageFailure":true}
+Match Center: 24 language/theme/viewport combinations, real final and pending, isolated LIVE fixture
+{"passed":true,"reports":[{"width":1440,"languages":4,"themes":3,"venues":9,"initialHtml":true,"keyboard":true,"search":true,"preservedDirectory":true,"errors":[]},{"width":390,"languages":4,"themes":3,"venues":9,"initialHtml":true,"keyboard":true,"search":true,"preservedDirectory":true,"errors":[]}]}
+{"insights":true,"ssr":true,"trust":true,"variants":24,"attemptedAds":0,"captureDir":".local-qa/adsense-value-after"}
+{"ok":true,"checks":52,"out":".local-qa/calendar-after"}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /^En vivo/i })[22m
+
+    at /home/pc/rugbynow-live-calendar/scripts/verify-live-experience.mjs:34:116 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.13.1
+/home/pc/.local/lib/node-v24.13.1-linux-x64/bin/node scripts/verify-live-experience.mjs exited 1

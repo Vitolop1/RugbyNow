@@ -1,0 +1,52 @@
+✖ calendar rejects year zero consistently at its existing input guard (2.97094ms)
+✖ a terminal source qualifier overrides a stale base LIVE state without inventing play (0.705335ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 304.825845
+
+✖ failing tests:
+
+test at tests/calendarBoundaryRegression.test.ts:2:951
+✖ calendar rejects year zero consistently at its existing input guard (2.97094ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/home/pc/rugbynow-live-calendar/tests/calendarBoundaryRegression.test.ts:5:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.start (node:internal/test_runner/test:1000:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/calendarBoundaryRegression.test.ts:2:1226
+✖ a terminal source qualifier overrides a stale base LIVE state without inventing play (0.705335ms)
+  AssertionError [ERR_ASSERTION]: after-extra-time
+  
+  'LIVE' !== 'FT'
+  
+      at TestContext.<anonymous> (/home/pc/rugbynow-live-calendar/tests/calendarBoundaryRegression.test.ts:10:63)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1103:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:785:18)
+      at Test.postRun (node:internal/test_runner/test:1232:19)
+      at Test.run (node:internal/test_runner/test:1160:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'LIVE',
+    expected: 'FT',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

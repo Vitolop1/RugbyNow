@@ -1,0 +1,15 @@
+{
+  "base": "http://127.0.0.1:3118",
+  "synthetic": true,
+  "productionLiveSpeedVerified": false,
+  "results": [
+    "1440/rugby: LOCAL FIXTURE LIVE minute zero → HT → FT, terminal qualifier, reduced motion",
+    "1440/light: LOCAL FIXTURE LIVE minute zero → HT → FT, terminal qualifier, reduced motion",
+    "1440/dark: LOCAL FIXTURE LIVE minute zero → HT → FT, terminal qualifier, reduced motion",
+    "390/rugby: LOCAL FIXTURE LIVE minute zero → HT → FT, terminal qualifier, reduced motion",
+    "390/light: LOCAL FIXTURE LIVE minute zero → HT → FT, terminal qualifier, reduced motion",
+    "390/dark: LOCAL FIXTURE LIVE minute zero → HT → FT, terminal qualifier, reduced motion",
+    "team: LOCAL FIXTURE exact API route, extra-time minute, automatic FT, rejection of stale LIVE",
+    "league: LOCAL FIXTURE exact API route, extra-time minute, automatic FT, rejection of stale LIVE"
+  ]
+}

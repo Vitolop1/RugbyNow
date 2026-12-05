@@ -116,7 +116,7 @@ export default function InsightsClient({ data }: { data: InsightsData }) {
         {data.generatedAt && <p>{c.generated} <time data-insights-generated dateTime={data.generatedAt}>{timestamp.format(new Date(data.generatedAt))}</time></p>}
         {data.conflictingIds > 0 && <p role="status">{c.conflicts} <strong>{integer.format(data.conflictingIds)}</strong></p>}
         <p>{c.method}</p>
-        <p>{c.limits} {competition && <Link href={"/leagues/" + competition.slug}>{competition.name}</Link>}</p>
+        <p>{c.limits} {competition && <Link href={"/leagues/" + competition.slug + (edition ? "?season=" + encodeURIComponent(edition.name) : "")}>{competition.name}</Link>}</p>
       </section>
       <section className={s.panel} aria-labelledby="insights-guides">
         <h2 id="insights-guides">{c.help}<span className={s.recentSubtitle}>RugbyNow</span></h2>

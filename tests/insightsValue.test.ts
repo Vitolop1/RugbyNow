@@ -7,6 +7,7 @@ import { GET as coreSitemap } from "../app/core-sitemap.xml/route";
 import sitemap from "../app/sitemap";
 import { insightsCopy } from "../app/insights/copy";
 import { trustCopy } from "../app/components/editorial/trustCopy";
+import { t } from "../lib/i18n";
 import { getAdDeliveryStatus } from "../lib/advertising";
 
 test("bundled Pro D2 has real matches, sufficient teams and exact score references", () => {
@@ -61,4 +62,12 @@ test("every supported language offers complete original guides and consent disti
     assert.match(trustCopy[language].adsConsent, /AdSense/);
   }
   assert.equal(getAdDeliveryStatus(), "not-approved");
+});
+
+test("weekly archive is explicit in every language instead of promising current coverage",()=>{
+ for(const lang of ["en","es","fr","it"] as const){
+  assert.match(t(lang,"weeklyHubTitle"),/archive|archivo|archives|archivio/i);
+  assert.doesNotMatch(t(lang,"weeklyHubBody"),/upgraded with AI|mejorar con IA/i);
+  assert.notEqual(t(lang,"weeklyUpcomingMatches"),t(lang,"upcomingMatches"));
+ }
 });

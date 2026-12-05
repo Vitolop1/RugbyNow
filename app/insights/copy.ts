@@ -78,7 +78,7 @@ export const insightsCopy: Record<Lang, typeof en> = {
     disciplines: { "rugby-union": "Rugby a XV", "rugby-sevens": "Rugby a sette", "rugby-league": "Rugby a XIII" },
     admitted: "Risultati finali registrati", conflicts: "ID di partite esclusi per dati discordanti (intera istantanea)",
     method: "Contiamo solo le partite dichiarate concluse, con due squadre identificate e due punteggi validi fino alla data di estrazione. Senza orario, il giorno UTC deve essere precedente. Ogni partita conta una volta. Dati discordanti per lo stesso ID vengono esclusi.",
-    limits: "Vittorie e pareggi qui descrivono il punteggio registrato. Consulta la classifica ufficiale della competizione per posizioni, punti bonus e criteri a parità di punti.",
+    limits: "Vittorie e pareggi qui descrivono il punteggio registrato. La disponibilità della classifica, dei punti bonus e dei criteri a parità di punti dipende dalla competizione e dall’edizione.",
     guides: [
       { title: "Parti dalle ultime cinque e allarga il confronto", text: "Leggi i risultati dal più recente. Tre vittorie di fila descrivono quel periodo. Controlla le avversarie e quante partite si sono giocate in casa, poi confronta la serie con il campione dell’intera edizione. Se ci sono tre risultati finali registrati, la lista si ferma a tre." },
       { title: "Controlla quante partite ci sono dietro ogni totale", text: "Con 90 punti in tre partite si fa una media di 30. Con 100 in cinque si fa una media di 20. Leggi anche i punti subiti: 30–20 e 20–10 hanno la stessa differenza media di +10. Un punteggio molto largo incide di più su un campione breve." },

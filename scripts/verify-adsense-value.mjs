@@ -241,6 +241,8 @@ try {
 
         if (lang === "en" && theme === "light") {
           await visit(page, "/weekly");
+          assert.match(await page.locator("h1").textContent(), /archive/i);
+          assert.equal(await page.getByText(/upgraded with AI/i).count(),0);
           assert.ok(await page.locator("time[datetime]").first().isVisible());
           assert.match(await page.locator("time[datetime]").first().textContent(), /UTC/);
           assert.ok(await page.locator("h2").count() > 1, "archived digest stays populated");

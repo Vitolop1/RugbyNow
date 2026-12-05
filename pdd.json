@@ -19,7 +19,10 @@
       "prompts/sevens-calendar.prompt.md": "node --import tsx --test --test-reporter=dot",
       "prompts/autopilot-discovery.prompt.md": "node --import tsx --test --test-reporter=dot",
       "prompts/insights-results.prompt.md": "node --import tsx --test --test-reporter=dot",
-      "prompts/insights-editorial.prompt.md": "node --import tsx --test --test-reporter=dot"
+      "prompts/insights-editorial.prompt.md": "node --import tsx --test --test-reporter=dot",
+      "prompts/smart-calendar.prompt.md": "node --import tsx --test --test-reporter=dot",
+      "prompts/live-experience.prompt.md": "node --import tsx --test --test-reporter=dot",
+      "prompts/agenda-stability.prompt.md": "node --import tsx --test --test-reporter=dot"
     }
   },
   "verify": {
@@ -165,6 +168,21 @@
         ],
         "run": "node --import tsx --test tests/insightsResults.formal.test.ts tests/insightsValue.test.ts",
         "needs": []
+      },
+      {
+        "id": "smart-calendar",
+        "name": "Interactive calendar, fresh Today and relative dates",
+        "when": [
+          "app/agenda/AgendaCalendar.tsx",
+          "app/agenda/agendaCalendar.module.css",
+          "lib/agendaCalendar.ts",
+          "lib/agendaNavigation.ts",
+          "app/agenda/DailyAgendaClient.tsx"
+        ],
+        "run": "node scripts/verify-smart-calendar.mjs",
+        "needs": [
+          "browser"
+        ]
       }
     ]
   },

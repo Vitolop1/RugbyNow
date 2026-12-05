@@ -442,7 +442,7 @@ function MatchScreen({ competitionSlug, matchId }: { competitionSlug: string; ma
               </div>
               <div className="mt-1 text-sm font-semibold text-white/80">
                 {pending ? tv.window : ["LIVE", "HT", "extra-time", "shootout"].includes(live)
-                  ? <LiveStatusBadge state={live} label={clockLabel}/> : clockLabel}
+                  ? <LiveStatusBadge lang={lang} state={live} label={clockLabel}/> : clockLabel}
               </div>
               {!pending && contextLabel ? <div className="mt-1 text-xs uppercase tracking-[0.16em] text-white/55">{contextLabel}</div> : null}
             </div>

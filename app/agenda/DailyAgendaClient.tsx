@@ -1,4 +1,6 @@
 "use client";
+import AgendaCalendar from "./AgendaCalendar";
+import {relativeAgendaDay} from "@/lib/agendaCalendar";
 import CompetitionGroup from "@/app/components/CompetitionGroup";
 import {AGENDA_CREST_SIZE,competitionGroupKey,competitionRuns,matchesCompetition} from "@/lib/agendaCompetition";
 import FixtureDayList from "@/app/components/FixtureDayList";
@@ -83,9 +85,9 @@ function MatchRow({entry,withDate=false,featured=false,context}:{entry:DailyEntr
     const active=["LIVE","HT","extra-time","shootout"].includes(state);
     const highlighted=context.highlights.decisions.get(highlightIdentity(entry))?.selected;
     const fixture=<><span className={s.homeTeam}><span>{entry.home}</span><Crest slug={entry.homeSlug} name={entry.home}/></span><strong className={`${s.score} ${active?s.liveScore:""}`}>{entry.homeScore!=null&&entry.awayScore!=null?<>{entry.homeScore}<i>–</i>{entry.awayScore}</>:<i>vs</i>}</strong><span className={s.awayTeam}><Crest slug={entry.awaySlug} name={entry.away || ""}/><span>{entry.away}</span></span></>;
-    return <article id={featured?`featured-${entry.id}`:entry.id} className={`${s.matchRow} ${active?s.liveRow:""} ${highlighted?hs.emphasized:""}`}>
+    return <article data-live-row={active||undefined} id={featured?`featured-${entry.id}`:entry.id} className={`${s.matchRow} ${active?s.liveRow:""} ${highlighted?hs.emphasized:""}`}>
       <button className={`${s.star} ${isSaved(entry)?s.saved:""}`} title={isSaved(entry)?c.unsave:c.save} aria-label={`${isSaved(entry)?c.unsave:c.save}: ${entry.home} ${entry.away || ""}`} aria-pressed={isSaved(entry)} onClick={()=>toggleSaved(entry)}><Glyph name="bookmark" filled={isSaved(entry)}/></button>
-      <div className={s.matchTime}><MatchHighlightControl entry={entry} store={context.highlights} lang={lang} hideOnRemove={featured||context.highlightOnly}/>{withDate&&<span className={s.smallDate}>{formatDay(dailyEntryDate(entry,timeZone))}</span>}<time dateTime={entry.startsAt || entry.date}>{formatTime(entry)}</time>{active?<LiveStatusBadge state={state} label={statusLabel(entry)}/>:<span title={state==="pending"?c.noResult:undefined}>{statusLabel(entry)}</span>}{isLiveDataDelayed(entry.status,entry.updatedAt,now)&&<small className="rn-live-delayed" title={entry.updatedAt||undefined}>{({es:"Datos demorados",en:"Delayed data",fr:"Données retardées",it:"Dati in ritardo"})[lang]}</small>}</div>
+      <div className={s.matchTime}><MatchHighlightControl entry={entry} store={context.highlights} lang={lang} hideOnRemove={featured||context.highlightOnly}/>{withDate&&<span className={s.smallDate}>{formatDay(dailyEntryDate(entry,timeZone))}</span>}<time dateTime={entry.startsAt || entry.date}>{formatTime(entry)}</time>{active?<LiveStatusBadge lang={lang} state={state} label={statusLabel(entry)}/>:<span title={state==="pending"?c.noResult:undefined}>{statusLabel(entry)}</span>}{isLiveDataDelayed(entry.status,entry.updatedAt,now)&&<small className="rn-live-delayed" title={entry.updatedAt||undefined}>{({es:"Datos demorados",en:"Delayed data",fr:"Données retardées",it:"Dati in ritardo"})[lang]}</small>}</div>
       {entry.matchId&&entry.competitionSlug?<Link className={s.fixture} title={c.details} href={`/matches/${entry.competitionSlug}/${entry.matchId}`} onClick={()=>trackProductEvent("match_open",{match_id:entry.matchId!,competition:entry.competitionSlug!})}>{fixture}</Link>:<div className={s.fixture}>{fixture}</div>}
       <Watch entry={entry} context={context}/>
       <button className={s.calendar} disabled={!entry.startsAt} title={c.calendar} aria-label={`${c.calendar}: ${entry.home} ${entry.away || ""}`} onClick={()=>calendar(entry)}><Glyph name="calendar"/></button>
@@ -235,11 +237,14 @@ export default function DailyAgendaClient({initialData,initialDate,serverToday,e
     trackProductEvent("agenda_calendar_export",{event_id:entry.id});
   }
   async function share(entry:DailyEntry){try{await navigator.clipboard.writeText(shareUrl(entry));setToast(c.copied);}catch{setToast(c.copyFailed);}}
-  function statusLabel(entry:DailyEntry){const sourceLabel=sourceStatusLabel(entry.sourceUrl,lang);if(sourceLabel)return sourceLabel;const state=dailyEntryState(entry,now);return state==="FT"?c.final:state==="HT"?c.halfTime:state==="LIVE"?`${c.live}${entry.minute ? ` ${entry.minute}′` : ""}`:state==="CANC"?c.cancelled:state==="pending"?c.pending:c.scheduled;}
+  function statusLabel(entry:DailyEntry){const sourceLabel=sourceStatusLabel(entry.sourceUrl,lang);if(sourceLabel)return sourceLabel;const state=dailyEntryState(entry,now);return state==="FT"?c.final:state==="HT"?c.halfTime:state==="LIVE"?`${c.live}${entry.minute!==null&&entry.minute!==undefined ? ` ${entry.minute}′` : ""}`:state==="CANC"?c.cancelled:state==="pending"?c.pending:c.scheduled;}
   function chooseDate(next:string,follow=false){
+    if(follow){const current=Date.now();setNow(current);next=agendaToday(current,timeZone);}
     if(!isAgendaDate(next))return;
     history.replaceState(null,"",agendaDateUrl(location.href,follow ? null : next));setFollowToday(follow);setDate(next);
   }
+  const relativeDay=relativeAgendaDay(date,today);
+  const relativeLabel=relativeDay==='date'?formatDay(date):({es:{yesterday:'Ayer',today:'Hoy',tomorrow:'Mañana'},en:{yesterday:'Yesterday',today:'Today',tomorrow:'Tomorrow'},fr:{yesterday:'Hier',today:'Aujourd’hui',tomorrow:'Demain'},it:{yesterday:'Ieri',today:'Oggi',tomorrow:'Domani'}})[lang][relativeDay];
   const heading = fullCalendar ? c.agenda : date === today ? c.todayMatches : c.selectedDay;
   function renderCompetition(entries: DailyEntry[], upcoming = false) {
     const first = entries[0];
@@ -259,7 +264,8 @@ export default function DailyAgendaClient({initialData,initialDate,serverToday,e
             <div className={s.dateBar} data-agenda-day-controls>
               <button className={s.dayArrow} aria-label={c.previous} onClick={()=>chooseDate(shiftAgendaDate(date,-1))}><Glyph name="left"/></button>
               <button className={s.todayButton} aria-pressed={followToday} onClick={()=>chooseDate(today,true)}>{c.today}</button>
-              {fullCalendar&&<time data-agenda-date className={s.selectedDate} dateTime={date} aria-live="polite">{formatDay(date,true)}</time>}
+              <div className={s.dateContext}><strong data-agenda-relative aria-live="polite">{relativeLabel}</strong>{fullCalendar&&<time data-agenda-date dateTime={date}>{formatDay(date,true)}</time>}</div>
+              <AgendaCalendar date={date} today={today} lang={lang} recordedDays={data.entries.map(entry=>dailyEntryDate(entry,timeZone))} onChoose={chooseDate}/>
               <button className={s.dayArrow} aria-label={c.next} onClick={()=>chooseDate(shiftAgendaDate(date,1))}><Glyph name="right"/></button>
             </div>
             <div className={u.controlDeck}><details data-date-navigation className={u.optionalControls} open={fullCalendar||undefined}><summary>{c.exploreDates}</summary>

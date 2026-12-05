@@ -1,0 +1,58 @@
+{
+  "entry_path": "prompts/live-experience.prompt.md",
+  "initial_world": {},
+  "steps": [
+    {
+      "id": "native-production-contract",
+      "op": "main",
+      "input": {
+        "argv": [
+          "tests/liveExperience.test.ts",
+          "tests/liveRefresh.test.ts"
+        ]
+      },
+      "checks": {
+        "1": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "2": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "3": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "4": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ],
+        "5": [
+          [
+            "result",
+            "/exit_code",
+            "=",
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

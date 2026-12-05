@@ -29,3 +29,12 @@ export function observedMatchReading<T extends {status:string;source_url?:string
  }
  return incoming;
 }
+
+type AgendaObservation={kind:string;matchId?:number;competitionSlug?:string;homeSlug?:string;awaySlug?:string;status:string;minute:number|null;homeScore:number|null;awayScore:number|null;updatedAt?:string|null;sourceUrl?:string|null};
+export function overlayAgendaObservation<T extends {id:number;status:string;source_url?:string|null;updated_at?:string|null;home_team?:{slug:string|null}|null;away_team?:{slug:string|null}|null}>(row:T,entries:readonly AgendaObservation[],competitionSlug:string|undefined):T{
+ if(!competitionSlug)return row;
+ const entry=entries.find(e=>e.kind==='match'&&e.matchId===row.id&&e.competitionSlug===competitionSlug);
+ if(!entry||!['NS','LIVE','HT','FT','CANC'].includes(entry.status))return row;
+ if((row.home_team?.slug&&entry.homeSlug!==row.home_team.slug)||(row.away_team?.slug&&entry.awaySlug!==row.away_team.slug))return row;
+ return observedMatchReading(row,{...row,status:entry.status,minute:entry.minute,home_score:entry.homeScore,away_score:entry.awayScore,updated_at:entry.updatedAt,source_url:entry.sourceUrl} as T);
+}

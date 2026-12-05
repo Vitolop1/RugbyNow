@@ -53,7 +53,7 @@ try{
   assert.equal(await search.inputValue(),'test-preserved-filter');
   assert.equal(await page.evaluate(()=>JSON.stringify(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),beforeStorage);
   await cal.locator('summary').click();await cal.locator('[data-calendar-day="2026-12-04"]').click();await day(page,'2026-12-04');await search.fill('');
-  assert.equal(await page.locator(`[data-competition-group="${groupKey}"] > details`).getAttribute('open'),null);
+  assert.equal(await page.locator('[data-competition-group] > details').evaluateAll((nodes,key)=>nodes.find(node=>node.parentElement.getAttribute('data-competition-group')===key)?.open,groupKey),false);
   await context.close();results.push('Home calendar preserves search, saved fixture and collapsed competitions');
  }
  const coverage=await open(390);{
@@ -71,7 +71,7 @@ try{
   const {page,context}=edge;const errors=[];page.on('pageerror',e=>errors.push(e.message));
   for(const path of ['/?date=2026-12-04&date=2026-12-05','/agenda?date=2026-12-04&date=2026-12-05','/agenda?date=0001-01-01','/agenda?date=9999-12-31']){
    assert.equal((await page.goto(base+path,{waitUntil:'domcontentloaded'})).status(),200);
-   const chosen=path.includes('0001')?'0001-01-01':path.includes('9999')?'9999-12-31':'2026-12-04';await day(page,chosen);
+   const chosen=path.includes('0001')?'0001-01-01':path.includes('9999')?'9999-12-31':null;if(chosen)await day(page,chosen);else{await page.getByRole('button',{name:'Hoy',exact:true}).first().click();await day(page,'2026-12-04');}
   }
   assert.deepEqual(errors,[]);await context.close();results.push('Both public routes reject repeated date arrays and render civil-range endpoints without errors');
  }

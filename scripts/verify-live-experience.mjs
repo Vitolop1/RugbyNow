@@ -55,6 +55,13 @@ try{
    const payload=surface==='league'?{...league,matches:[m]}:{...team,recentMatches:status==='FT'?[m]:[],upcomingMatches:status==='FT'?[]:[m]};
    return route.fulfill({json:payload});
   });
+  if(surface==='team'){
+   // Keep team endpoint static: the changing sports observation must arrive through the real agenda overlay wiring.
+   await context.unroute('**/api/teams/'+slug+'?**');
+   await context.route('**/api/teams/'+slug+'?**',r=>r.fulfill({json:{...team,recentMatches:[],upcomingMatches:[{...fixture,competition:league.competition,status:'NS',minute:null,home_score:null,away_score:null,source_url:null,updated_at:null}]}}));
+   const agenda=await (await page.request.get(base+'/api/agenda?date=2026-12-04')).json();
+   await context.route('**/api/agenda?**',r=>r.fulfill({json:{...agenda,entries:[{kind:'match',id:'match-'+fixture.id,matchId:fixture.id,competitionSlug:'fr-pro-d2',homeSlug:fixture.home_team.slug,awaySlug:fixture.away_team.slug,status,minute:95,homeScore:24,awayScore:24,sourceUrl:'https://example.test/local'+qualifier,updatedAt:old?'2026-12-04T20:00:00Z':new Date(Date.parse('2026-12-04T21:00:00Z')+(++tick)*1000).toISOString()}]}}));
+  }
   await page.goto(base+(surface==='team'?'/teams/'+slug:'/leagues/fr-pro-d2'),{waitUntil:'domcontentloaded'});
   const row=page.locator(surface==='team'?`[data-match-id="${fixture.id}"]`:`.rn-league-match`).first();
   await row.locator('[data-live-status="extra-time"]').waitFor();assert.match(await row.innerText(),/Prórroga 95′/);

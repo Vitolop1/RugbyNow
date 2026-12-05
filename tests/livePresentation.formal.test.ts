@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {isObservedLive,observedMatchState,observedSourceLabel,liveMinuteLabel,observedMatchReading} from '../lib/livePresentation';
+import {isObservedLive,observedMatchState,observedSourceLabel,liveMinuteLabel,observedMatchReading,overlayAgendaObservation} from '../lib/livePresentation';
 import {detectStatusAndMinute} from '../lib/sourceMatchStatus';
 import {detectSourceStatusDetail} from '../lib/sourceStatusDetail';
 import {shiftAgendaDate,isAgendaDate} from '../lib/dailyAgenda';
@@ -35,4 +35,13 @@ test('shared civil range is safe for API windows, arrows, and repeated URL value
  for(let delta=-400;delta<=400;delta++)for(const date of ['0001-01-01','0001-01-07','9999-12-25','9999-12-31'])assert.equal(isAgendaDate(shiftAgendaDate(date,delta)),true);
  assert.equal(shiftAgendaDate('0001-01-01',-7),'0001-01-01');assert.equal(shiftAgendaDate('9999-12-31',7),'9999-12-31');
  for(const value of [null,undefined,['2026-12-04','2026-12-05'],123,{},'0000-12-31'])assert.equal(isAgendaDate(value as string),false);
+});
+
+test('team live overlay uses actual agenda identity and timestamp; snapshot metadata remains intact',()=>{
+ const row={id:7,status:'NS',home_team:{slug:'agen'},away_team:{slug:'brive'},profile:'unchanged'};
+ const entry={kind:'match',matchId:7,competitionSlug:'fr-pro-d2',homeSlug:'agen',awaySlug:'brive',status:'LIVE',minute:0,homeScore:0,awayScore:0,updatedAt:'2026-12-04T21:00:00Z',sourceUrl:'https://example.test/source'};
+ const live=overlayAgendaObservation(row,[entry],'fr-pro-d2');assert.equal(live.status,'LIVE');assert.equal(live.profile,'unchanged');
+ for(const patch of [{kind:'show'},{matchId:8},{competitionSlug:'other'},{homeSlug:'other'},{awaySlug:'other'},{status:'unknown'}])assert.equal(overlayAgendaObservation(row,[{...entry,...patch}],'fr-pro-d2'),row);
+ const final=overlayAgendaObservation(live,[{...entry,status:'FT',updatedAt:'2026-12-04T22:00:00Z'}],'fr-pro-d2');assert.equal(final.status,'FT');assert.equal(overlayAgendaObservation(final,[entry],'fr-pro-d2'),final);
+ assert.equal(overlayAgendaObservation(row,[],'fr-pro-d2'),row);
 });

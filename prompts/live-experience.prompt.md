@@ -17,6 +17,8 @@ LiveStatusBadge receives state:string, label:string, lang:es|en|fr|it (default e
 - observedSourceLabel(status:string,sourceUrl:string|null|undefined,lang:es|en|fr|it):string|null preserves factual localized qualifiers, suppressing active qualifiers when the base observation is explicitly FT/CANC.
 - liveMinuteLabel(label:string,state:string,minute:number|null|undefined):string appends an available nonnegative integer minute only for observed in-play states, including zero. Never infer or advance a clock.
 - observedMatchReading<T>(current:T|undefined,incoming:T):T accepts rows with status:string,source_url?:string|null,updated_at?:string|null. Reuse preferNewerReading to reject older/missing timestamps when a known current timestamp exists. A terminal FT/CANC observation cannot reopen as active without a demonstrably newer incoming timestamp. Source corrections may lower scores. Merge only rows present in the current response by exact match id; do not carry fixtures from another query.
+- overlayAgendaObservation<T>(row:T,entries:readonly AgendaObservation[],competitionSlug:string|undefined):T overlays only a known row with exact numeric matchId, exact competitionSlug and matching available home/away slugs, kind match and allowed raw sporting status NS/LIVE/HT/FT/CANC. AgendaObservation has kind:string,matchId?:number,competitionSlug?:string,homeSlug?:string,awaySlug?:string,status:string,minute:number|null,homeScore:number|null,awayScore:number|null,updatedAt?:string|null,sourceUrl?:string|null. T has id:number,status:string,source_url?:string|null,updated_at?:string|null and optional home_team/away_team:{slug:string|null}|null. Preserve every other row field; copy observed status/minute/scores/timestamp/source through observedMatchReading, without adding fixtures or inventing a timestamp.
+- Team profiles and historical metadata keep their existing bundled snapshot. Each foreground refresh also reads the existing public /api/agenda daily observation endpoint (current UTC date, whose window includes current local days) and overlays only those verified matching fixture identities. Do not claim that polling the static team snapshot alone refreshes sporting observations. On observation failure preserve the last shown data and expose the existing refresh error; no new backend credentials, providers or production writes.
 - Team polling is serialized, abortable, foreground-only, refreshes on focus/visibility, 15 seconds after an active observation and 60 seconds otherwise or after failures. Retain existing data on errors. League polling is serialized with the same visibility/abort controls and frequency selection. Preserve all season/round/date/discipline query parameters.
 
 ## Presentation and adapters
@@ -34,7 +36,7 @@ Native rendered production-component tests cover all supported languages, exact 
 {
   "kind": "partial",
   "status": "draft",
-  "prose_sha256": "37c7e981270ef276354393fd425970bd1d1a96b4590571b080c2fb0f02199fa8",
+  "prose_sha256": "07d9b4df76412f714b507b93364109eb221e65985bf22740863d3d0174667e1f",
   "limits": { "max_steps": 1, "max_model_calls": 1 },
   "entries": [
     {

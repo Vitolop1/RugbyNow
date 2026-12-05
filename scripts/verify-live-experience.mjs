@@ -30,12 +30,37 @@ try{
   await page.screenshot({path:`${out}/live-${width}-${theme}.png`});
   async function poll(){await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));}
   state='HT';await poll();await row.locator('[data-live-status="HT"]').waitFor();assert.match(await row.innerText(),/EN VIVO.*Entretiempo/i);
-  state='FT';await poll();await row.locator('.rn-live-badge').waitFor({state:'detached'});assert.equal(await row.getAttribute('data-live-row'),null);
+  state='LIVE';qualifier='#rn_status=extra-time';await poll();await row.locator('[data-live-status="extra-time"]').waitFor();assert.match(await row.innerText(),/Prórroga 0′/);
+  await page.locator('[data-fixture-filters] > summary').click();await page.getByRole('button',{name:/^En vivo/i}).click();await row.waitFor();
+  state='FT';qualifier='';await poll();await page.getByRole('button',{name:'Todos',exact:true}).click();await row.locator('.rn-live-badge').waitFor({state:'detached'});assert.equal(await row.getAttribute('data-live-row'),null);
   // Explicit terminal evidence must take precedence even when a provider's base state is stale LIVE.
   state='LIVE';qualifier='#rn_status=after-extra-time';await poll();
   await page.waitForFunction(id=>document.getElementById(id)?.textContent.includes('Final tras prórroga'),fixture.id);
   assert.equal(await row.locator('.rn-live-badge').count(),0);assert.equal(await row.getAttribute('data-live-row'),null);
   results.push(`${width}/${theme}: LOCAL FIXTURE LIVE minute zero → HT → FT, terminal qualifier, reduced motion`);
+  await context.close();
+ }
+ for(const surface of ['team','league']){
+  const context=await browser.newContext({viewport:{width:390,height:980},timezoneId:'America/New_York',serviceWorkers:'block'});
+  await context.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+  await context.addInitScript(()=>{localStorage.setItem('lang','es');localStorage.setItem('tz','America/New_York');localStorage.setItem('rn:analytics-consent','denied');});
+  const page=await context.newPage();await page.clock.install({time:new Date('2026-12-04T21:00:00Z')});
+  const league=await (await page.request.get(base+'/api/leagues/fr-pro-d2?view=calendar')).json();
+  const fixture=league.matches.find(m=>m.match_date==='2026-12-04');assert.ok(fixture);
+  const slug=fixture.home_team.slug;
+  const team=surface==='team'?await (await page.request.get(base+'/api/teams/'+slug)).json():null;
+  let status='LIVE',qualifier='#rn_status=extra-time',tick=0,old=false;
+  await context.route(surface==='team'?'**/api/teams/'+slug+'?**':'**/api/leagues/fr-pro-d2?**',route=>{
+   const m={...fixture,competition:league.competition,status,minute:95,home_score:24,away_score:24,source_url:'https://example.test/local'+qualifier,updated_at:old?'2026-12-04T20:00:00Z':new Date(Date.parse('2026-12-04T21:00:00Z')+(++tick)*1000).toISOString()};
+   const payload=surface==='league'?{...league,matches:[m]}:{...team,recentMatches:status==='FT'?[m]:[],upcomingMatches:status==='FT'?[]:[m]};
+   return route.fulfill({json:payload});
+  });
+  await page.goto(base+(surface==='team'?'/teams/'+slug:'/leagues/fr-pro-d2'),{waitUntil:'domcontentloaded'});
+  const row=page.locator(surface==='team'?`[data-match-id="${fixture.id}"]`:`.rn-league-match`).first();
+  await row.locator('[data-live-status="extra-time"]').waitFor();assert.match(await row.innerText(),/Prórroga 95′/);
+  status='FT';qualifier='';await page.clock.fastForward(16000);await row.locator('.rn-live-badge').waitFor({state:'detached'});
+  status='LIVE';old=true;await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));await page.waitForTimeout(500);assert.equal(await row.locator('.rn-live-badge').count(),0);
+  results.push(`${surface}: LOCAL FIXTURE exact API route, extra-time minute, automatic FT, rejection of stale LIVE`);
   await context.close();
  }
  writeFileSync(out+'/receipt.json',JSON.stringify({base,synthetic:true,productionLiveSpeedVerified:false,results},null,2));console.log(JSON.stringify({ok:true,synthetic:true,checks:results.length}));

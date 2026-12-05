@@ -5,7 +5,7 @@
 .calendar>summary::-webkit-details-marker{display:none}
 .calendar>summary:hover{background:#ffffff20}
 .calendar>summary svg{width:21px;height:21px}
-.panel{position:absolute;right:0;top:calc(100% + 7px);z-index:40;width:304px;max-width:calc(100vw - 32px);padding:12px;border:1px solid var(--rn-border);border-radius:9px;background:var(--rn-surface);color:var(--rn-text);box-shadow:0 10px 35px #0004;font-size:13px;text-align:left}
+.panel{position:absolute;right:-44px;top:calc(100% + 7px);z-index:40;width:304px;max-width:calc(100vw - 32px);padding:12px;border:1px solid var(--rn-border);border-radius:9px;background:var(--rn-surface);color:var(--rn-text);box-shadow:0 10px 35px #0004;font-size:13px;text-align:left}
 .monthControls{display:flex;align-items:center;gap:3px;margin-bottom:10px}
 .monthControls button{flex:0 0 32px;font-size:24px}
 .panel button{min-height:36px;border-radius:5px;color:inherit;background:transparent}
@@ -17,7 +17,7 @@
 .days button{position:relative;font-size:13px;font-variant-numeric:tabular-nums}
 .days button:hover,.panel .today:hover{background:var(--rn-surface-soft)}
 .days button[aria-current="date"]{box-shadow:inset 0 0 0 1px var(--rn-accent);font-weight:800}
-.days button[aria-pressed="true"]{background:var(--rn-accent)!important;color:var(--rn-on-accent,#fff)!important;font-weight:800}
+.days button[aria-pressed="true"]{background:#246d3e!important;color:#fff!important;font-weight:800}
 .recorded:after,.legend{content:"";display:block;width:4px;height:4px;border-radius:50%;background:currentColor}
 .recorded:after{position:absolute;bottom:3px;left:calc(50% - 2px)}
 .legend{display:inline-block;vertical-align:middle;margin-right:5px}

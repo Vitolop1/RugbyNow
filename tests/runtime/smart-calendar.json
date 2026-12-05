@@ -9,7 +9,8 @@
         "argv": [
           "tests/agendaCalendar.formal.test.ts",
           "tests/agendaNavigation.test.ts",
-          "tests/calendarBoundaryRegression.test.ts"
+          "tests/calendarBoundaryRegression.test.ts",
+          "tests/livePresentation.formal.test.ts"
         ]
       },
       "checks": {

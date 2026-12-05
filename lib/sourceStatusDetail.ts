@@ -1,6 +1,7 @@
 export type SourceStatusDetail="postponed"|"delayed"|"suspended"|"abandoned"|"cancelled"|"walkover"|"awarded"|"extra-time"|"after-extra-time"|"shootout";
 export function detectSourceStatusDetail(raw:string):SourceStatusDetail|null {
  const text=raw.toUpperCase();
+ if(/(?:AFTER PENALTIES|AFTER PENALTY SHOOT.?OUT|^FINAL\b.*(?:PENALTIES|SHOOT.?OUT)|(?:PENALTIES|SHOOT.?OUT).*\bFINAL$)/.test(text))return null;
  if(/POSTP/.test(text))return "postponed";if(/DELAY/.test(text))return "delayed";
  if(/SUSP|INTERRUPT/.test(text))return "suspended";if(/ABAND|\bABD\b/.test(text))return "abandoned";
  if(/CANC/.test(text))return "cancelled";if(/WALK.?OVER|\bWO\b/.test(text))return "walkover";

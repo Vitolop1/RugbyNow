@@ -9,7 +9,8 @@
         "argv": [
           "tests/liveExperience.test.ts",
           "tests/liveRefresh.test.ts",
-          "tests/calendarBoundaryRegression.test.ts"
+          "tests/calendarBoundaryRegression.test.ts",
+          "tests/livePresentation.formal.test.ts"
         ]
       },
       "checks": {

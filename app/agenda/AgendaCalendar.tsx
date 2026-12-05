@@ -41,7 +41,7 @@ export default function AgendaCalendar({date,today,lang,recordedDays,onChoose}:{
    <div className={s.days}>
     {Array.from({length:7},(_,i)=><abbr key={'w'+i} title={format('2026-11-'+String(2+i).padStart(2,'0'),{weekday:'long'})}>{format('2026-11-'+String(2+i).padStart(2,'0'),{weekday:'narrow'})}</abbr>)}
     {Array.from({length:padding},(_,i)=><span key={'p'+i}/>)}
-    {days.map(day=><button type="button" key={day} data-calendar-day={day} aria-label={format(day,{dateStyle:'full'})} aria-pressed={day===date} aria-current={day===today?'date':undefined} className={records.has(day)?s.recorded:undefined} onClick={()=>choose(day)}>{Number(day.slice(8))}</button>)}
+    {days.map(day=><button type="button" key={day} data-calendar-day={day} aria-label={format(day,{dateStyle:'full'})+(records.has(day)?' · '+c.records:'')} aria-pressed={day===date} aria-current={day===today?'date':undefined} className={records.has(day)?s.recorded:undefined} onClick={()=>choose(day)}>{Number(day.slice(8))}</button>)}
    </div>
    <button type="button" className={s.today} onClick={()=>choose(today,true)}>{c.today}</button>
    <p><span className={s.legend} aria-hidden="true"/>{c.records}. {c.unknown}</p>

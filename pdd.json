@@ -168,35 +168,6 @@
         ],
         "run": "node --import tsx --test tests/insightsResults.formal.test.ts tests/insightsValue.test.ts",
         "needs": []
-      },
-      {
-        "id": "smart-calendar",
-        "name": "Interactive calendar, fresh Today and relative dates",
-        "when": [
-          "app/agenda/AgendaCalendar.tsx",
-          "app/agenda/agendaCalendar.module.css",
-          "lib/agendaCalendar.ts",
-          "lib/agendaNavigation.ts",
-          "app/agenda/DailyAgendaClient.tsx"
-        ],
-        "run": "node scripts/verify-smart-calendar.mjs",
-        "needs": [
-          "browser"
-        ]
-      },
-      {
-        "id": "observed-live-ui",
-        "name": "Local observed live state transitions without production writes",
-        "when": [
-          "app/components/LiveStatusBadge.tsx",
-          "app/agenda/DailyAgendaClient.tsx",
-          "lib/dailyAgenda.ts",
-          "app/globals.css"
-        ],
-        "run": "node scripts/verify-live-experience.mjs",
-        "needs": [
-          "browser"
-        ]
       }
     ]
   },

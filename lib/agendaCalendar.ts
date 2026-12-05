@@ -6,7 +6,7 @@ export function calendarMonth(date:string){
  valid(date);
  const month=date.slice(0,7),days:string[]=[];
  let day=month+'-01';
- while(day.startsWith(month)&&isAgendaDate(day)){days.push(day);day=shiftAgendaDate(day,1);}
+ while(day.startsWith(month)&&isAgendaDate(day)){days.push(day);const next=shiftAgendaDate(day,1);if(next===day)break;day=next;}
  return {month,days};
 }
 export function adjacentMonth(month:string,delta:-1|1):string|null{

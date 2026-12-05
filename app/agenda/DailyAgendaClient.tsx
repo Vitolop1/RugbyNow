@@ -1,4 +1,5 @@
 "use client";
+import {isObservedLive,liveMinuteLabel,observedSourceLabel} from "@/lib/livePresentation";
 import AgendaCalendar from "./AgendaCalendar";
 import {relativeAgendaDay} from "@/lib/agendaCalendar";
 import CompetitionGroup from "@/app/components/CompetitionGroup";
@@ -10,7 +11,6 @@ import {isAgendaDate} from "@/lib/dailyAgenda";
 import {isLiveDataDelayed,preferNewerReading} from "@/lib/liveRefresh";
 
 import {rugbyDiscipline} from "@/lib/headToHead";
-import {sourceStatusLabel} from "@/lib/sourceStatusDetail";
 import Link from "next/link";
 import { EditorialLinks } from "@/app/components/editorial/EditorialFooter";
 import SiteHeader from "@/app/components/SiteHeader";
@@ -82,7 +82,7 @@ function Watch({entry,context}:{entry:DailyEntry;context:AgendaViewContext}){
 function MatchRow({entry,withDate=false,featured=false,context}:{entry:DailyEntry;withDate?:boolean;featured?:boolean;context:AgendaViewContext}){
     const {c,isSaved,toggleSaved,formatDay,formatTime,statusLabel,timeZone,calendar,now,lang}=context;
     const state=dailyEntryState(entry,now);
-    const active=["LIVE","HT","extra-time","shootout"].includes(state);
+    const active=isObservedLive(state);
     const highlighted=context.highlights.decisions.get(highlightIdentity(entry))?.selected;
     const fixture=<><span className={s.homeTeam}><span>{entry.home}</span><Crest slug={entry.homeSlug} name={entry.home}/></span><strong className={`${s.score} ${active?s.liveScore:""}`}>{entry.homeScore!=null&&entry.awayScore!=null?<>{entry.homeScore}<i>–</i>{entry.awayScore}</>:<i>vs</i>}</strong><span className={s.awayTeam}><Crest slug={entry.awaySlug} name={entry.away || ""}/><span>{entry.away}</span></span></>;
     return <article data-live-row={active||undefined} id={featured?`featured-${entry.id}`:entry.id} className={`${s.matchRow} ${active?s.liveRow:""} ${highlighted?hs.emphasized:""}`}>
@@ -153,7 +153,7 @@ export default function DailyAgendaClient({initialData,initialDate,serverToday,e
     url.searchParams.set("date",eventDate);
     history.replaceState(null,"",url);
   },[mounted,timeZone,initialData,initialEventId]);
-  const livePolling=data.entries.some(e=>(e.status==="LIVE"||e.status==="HT")&&dailyEntryDate(e,timeZone)===date);
+  const livePolling=data.entries.some(e=>isObservedLive(dailyEntryState(e,now))&&dailyEntryDate(e,timeZone)===date);
   // Background refresh never replaces a failed request with an empty success.
   useEffect(()=>{
     if(!mounted)return;
@@ -203,7 +203,7 @@ export default function DailyAgendaClient({initialData,initialDate,serverToday,e
     const normalize=(value:string)=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
     if(query && !normalize(`${entry.home} ${entry.away || ""} ${entry.competition} ${getInternationalMatchBroadcasts(dailyBroadcastQuery(entry)).map(p=>p.name).join(" ")}`).includes(normalize(query)))return false;
     const state=dailyEntryState(entry,now);
-    if(filter==="live" && state!=="LIVE" && state!=="HT")return false;
+    if(filter==="live" && !isObservedLive(state))return false;
     if(filter==="upcoming" && state!=="NS")return false;
     if(filter==="finished" && state!=="FT")return false;
     if(filter==="saved" && !isSaved(entry))return false;
@@ -237,7 +237,7 @@ export default function DailyAgendaClient({initialData,initialDate,serverToday,e
     trackProductEvent("agenda_calendar_export",{event_id:entry.id});
   }
   async function share(entry:DailyEntry){try{await navigator.clipboard.writeText(shareUrl(entry));setToast(c.copied);}catch{setToast(c.copyFailed);}}
-  function statusLabel(entry:DailyEntry){const sourceLabel=sourceStatusLabel(entry.sourceUrl,lang);if(sourceLabel)return sourceLabel;const state=dailyEntryState(entry,now);return state==="FT"?c.final:state==="HT"?c.halfTime:state==="LIVE"?`${c.live}${entry.minute!==null&&entry.minute!==undefined ? ` ${entry.minute}′` : ""}`:state==="CANC"?c.cancelled:state==="pending"?c.pending:c.scheduled;}
+  function statusLabel(entry:DailyEntry){const state=dailyEntryState(entry,now);const sourceLabel=observedSourceLabel(entry.status,entry.sourceUrl,lang);if(sourceLabel)return liveMinuteLabel(sourceLabel,state,entry.minute);const label=state==='FT'?c.final:state==='HT'?c.halfTime:isObservedLive(state)?c.live:state==='CANC'?c.cancelled:state==='pending'?c.pending:c.scheduled;return liveMinuteLabel(label,state,entry.minute);}
   function chooseDate(next:string,follow=false){
     if(follow){const current=Date.now();setNow(current);next=agendaToday(current,timeZone);}
     if(!isAgendaDate(next))return;
@@ -265,7 +265,7 @@ export default function DailyAgendaClient({initialData,initialDate,serverToday,e
               <button className={s.dayArrow} aria-label={c.previous} disabled={date==="0001-01-01"} onClick={()=>chooseDate(shiftAgendaDate(date,-1))}><Glyph name="left"/></button>
               <button className={s.todayButton} aria-pressed={followToday} onClick={()=>chooseDate(today,true)}>{c.today}</button>
               <div className={s.dateContext}><strong data-agenda-relative aria-live="polite">{relativeLabel}</strong>{fullCalendar&&<time data-agenda-date dateTime={date}>{formatDay(date,true)}</time>}</div>
-              <AgendaCalendar date={date} today={today} lang={lang} recordedDays={data.entries.map(entry=>dailyEntryDate(entry,timeZone))} onChoose={chooseDate}/>
+              <AgendaCalendar date={date} today={today} lang={lang} recordedDays={data.entries.filter(entry=>entry.kind==="match").map(entry=>dailyEntryDate(entry,timeZone))} onChoose={chooseDate}/>
               <button className={s.dayArrow} aria-label={c.next} disabled={date==="9999-12-31"} onClick={()=>chooseDate(shiftAgendaDate(date,1))}><Glyph name="right"/></button>
             </div>
             <div className={u.controlDeck}><details data-date-navigation className={u.optionalControls} open={fullCalendar||undefined}><summary>{c.exploreDates}</summary>
@@ -273,7 +273,7 @@ export default function DailyAgendaClient({initialData,initialDate,serverToday,e
               <label className={s.calendarInput}>{c.chooseDate} <input type="date" value={date} onChange={event=>{if(event.target.value)chooseDate(event.target.value);}}/></label>
               <label className={s.zone}><span>{c.timeZone}</span><select aria-label={c.timeZone} value={timeZone} onChange={event=>setTZEverywhere(event.target.value)}>{buildTimeZoneOptions(timeZone).map(option=><option key={option.value} value={option.value}>{option.long}</option>)}</select></label>
             </div>
-            </details><details data-fixture-filters className={u.optionalControls}><summary>{c.searchAndFilter}{activeFilters?" · ●":""}</summary><div className={s.filters}><div className={s.statusTabs}>{[["all",c.all],["live",c.live],["upcoming",c.upcoming],["finished",c.finished],["saved",c.saved],["following",lang==="es"?"Siguiendo":lang==="fr"?"Suivis":lang==="it"?"Seguiti":"Following"]].map(([value,label])=><button key={value} aria-pressed={filter===value} className={filter===value?s.activeTab:""} onClick={()=>setFilter(value)}>{value==="live"&&<span className={s.liveDot}/>}{value==="saved"&&<Glyph name="star"/>}{label}{value==="live"&&<small>{dayMatches.filter(entry=>["LIVE","HT"].includes(dailyEntryState(entry,now))).length}</small>}</button>)}</div><label className={s.search}><Glyph name="search"/><input type="search" value={query} placeholder={c.search} aria-label={c.search} onChange={event=>setQuery(event.target.value)}/></label></div>
+            </details><details data-fixture-filters className={u.optionalControls}><summary>{c.searchAndFilter}{activeFilters?" · ●":""}</summary><div className={s.filters}><div className={s.statusTabs}>{[["all",c.all],["live",c.live],["upcoming",c.upcoming],["finished",c.finished],["saved",c.saved],["following",lang==="es"?"Siguiendo":lang==="fr"?"Suivis":lang==="it"?"Seguiti":"Following"]].map(([value,label])=><button key={value} aria-pressed={filter===value} className={filter===value?s.activeTab:""} onClick={()=>setFilter(value)}>{value==="live"&&<span className={s.liveDot}/>}{value==="saved"&&<Glyph name="star"/>}{label}{value==="live"&&<small>{dayMatches.filter(entry=>isObservedLive(dailyEntryState(entry,now))).length}</small>}</button>)}</div><label className={s.search}><Glyph name="search"/><input type="search" value={query} placeholder={c.search} aria-label={c.search} onChange={event=>setQuery(event.target.value)}/></label></div>
             <div className={s.minorFilters}><label><span className={s.srOnly}>{c.allRegions}</span><select aria-label={c.allRegions} value={region} onChange={event=>{setRegion(event.target.value);setCompetition("");}}><option value="all">{c.allRegions}</option><option value="argentina">{c.argentina}</option><option value="international">{c.international}</option><option value="pumas">Los Pumas</option></select></label><span>{matches.length} {matches.length===1?c.match:c.matches}{busy&&<small className={s.loading} role="status"><RugbyBall spinning small/>{c.loading}</small>}</span>{featured.length>0&&<button className={s.featuredToggle} aria-expanded={showFeatured} aria-controls="agenda-featured" onClick={()=>setShowFeatured(value=>!value)}><Glyph name="star"/>{showFeatured?c.hideFeatured:c.showFeatured}<span aria-hidden="true">{showFeatured?"−":"+"}</span></button>}</div>
             </details></div>
             <HighlightPreferences store={highlights} lang={lang} only={highlightOnly} onOnly={setHighlightOnly} onReset={reset} scope={teamFilter?(data.entries.find(e=>e.homeSlug===teamFilter)?.home||data.entries.find(e=>e.awaySlug===teamFilter)?.away||teamFilter):competition?data.entries.find(e=>e.competitionSlug===competition)?.competition:undefined}/>

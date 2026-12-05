@@ -4,7 +4,7 @@ Owns lib/agendaCalendar.ts, app/agenda/AgendaCalendar.tsx and app/agenda/agendaC
 
 ## Domain decisions
 
-- Calendar days are ISO civil dates, never elapsed 24-hour durations. Use UTC noon only as a formatting anchor. Support years 0001 through 9999; invalid input throws before changes. Month arrows cannot escape that range.
+- Calendar days are ISO civil dates, never elapsed 24-hour durations. Use UTC noon only as a formatting anchor. Support years 0001 through 9999; invalid input throws before changes. Month arrows cannot escape that range. Existing shared shiftAgendaDate clamps civil-day arithmetic to these endpoints, including API lookup windows and upcoming-highlight bounds. isAgendaDate rejects non-string values (including repeated URL parameters) and year zero before string operations.
 - The selection stays explicit across midnight and timezone changes. Today reads the actual click-time clock and resumes following the current day in the selected timezone, removing date/event/hash while preserving other URL parameters and preferences. This extends agenda-stability's canonical Today rule.
 - Relative labels use the actual reference civil day: yesterday, today, tomorrow, otherwise a localized weekday/date. Always retain an exact full date. No synthetic sports facts. Marks mean only recorded fixtures in the supplied available data; absence of a mark never claims there are no fixtures.
 - Calendar presentation must not filter or reorder fixtures. The four languages and three themes inherit existing preferences. Targets remain comfortable on mobile and desktop, keyboard focus visible, opening focuses the selected day, Escape and selection close and return focus. Month and year controls allow arbitrary supported dates, and Today is directly accessible.
@@ -22,7 +22,7 @@ See [agenda-stability](agenda-stability.prompt.md), [live-health](live-health.pr
 
 ## Verification
 
-Zero-install finite grids bind real date functions across leap years, month/year edges and relative days. Native browser checks exercise the real route, controls, keyboard and Today with a stale last tick, midnight, timezone changes, themes, languages and viewport sizes. Existing agenda stability and grouping guards remain intact. Real observed LIVE health is not established by calendar tests.
+Zero-install finite grids bind real date functions across leap years, month/year edges and relative days. Native browser checks exercise the real route, controls, keyboard and Today with a stale last tick, midnight, timezone changes, themes, languages and viewport sizes. Existing agenda stability and grouping guards remain intact. Real observed LIVE health is not established by calendar tests. Story AC1/2/3/4/5/6 UI evidence is verify-smart-calendar.mjs within verify-browser-suite.mjs, including both routes, repeated date values, limits, show-only days, keyboard, 320/390/768/1440px, all four languages/three themes and unchanged preferences. Native runtime receipts alone do not establish those UI claims.
 
 <details>
 <summary>Runtime interface</summary>
@@ -31,7 +31,7 @@ Zero-install finite grids bind real date functions across leap years, month/year
 {
   "kind": "partial",
   "status": "draft",
-  "prose_sha256": "8696176e571f2ec65455dd66dc4d7cf0ee32007851aec1e6fb2cb00c51e1ba13",
+  "prose_sha256": "7e3c8f416b7336b5a1f5daadb6b1031d2d0da34a0800c2bfe556dc7f6a49d1ef",
   "limits": { "max_steps": 1, "max_model_calls": 1 },
   "entries": [
     {
